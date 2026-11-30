@@ -1411,6 +1411,14 @@
     offline: "방문판매·오프라인"
   };
 
+  /* v5.1: 요소 참조 (이전 판본에서 누락되어 표·카드가 렌더되지 않던 문제 수정) */
+  var tbodyEl = document.getElementById("tbody");
+  var cardEl  = document.getElementById("cards");
+  var chipsEl = document.getElementById("chips");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+  var qEl     = document.getElementById("q");
+
   var DATA = [
   {
     "id": "chondroitin",
