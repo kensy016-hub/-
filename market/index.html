@@ -407,6 +407,7 @@
   .q.g1{background:#e7f6ee;color:#0b7a45}
   .q.g2{background:#fff4e0;color:#b45309}
   .q.g3{background:#f1f2f4;color:#55606e}
+  .q.g4{background:#fdecec;color:#b91c1c}
 
   .arch-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--teal-soft);border:1px solid #bfe0da;border-radius:12px;padding:13px 16px;margin-top:18px}
   .arch-bar h2{margin:0;font-size:15.5px;font-weight:800;color:var(--teal);white-space:nowrap}
@@ -432,6 +433,36 @@
     .iscout table{font-size:8.6px;min-width:0}
     .arch-bar{padding:2mm 3mm}
   }
+
+  /* ===== v5.1 개편: 소재 지도 / 상태 배지 / MD 링크 ===== */
+  .actions a.mdb{font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);
+    border:1px solid #fff;border-radius:999px;padding:9px 16px}
+  .badge.hold,.tag.hold{background:var(--red-soft);color:var(--red);border-color:#f3c6c6}
+  .badge.focus,.tag.focus{background:var(--amber-soft);color:var(--amber);border-color:#f2dcb8}
+  .badge.md,.tag.md{background:#e8f7ef;color:#166534;border-color:#bbe8cc}
+  .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:980px){.map{grid-template-columns:1fr}}
+  .map-col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .map-col.md{border-color:#bfe0da;background:linear-gradient(180deg,#f4fbf9,#fff)}
+  .map-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .map-h h3{margin:0;font-size:14.5px;font-weight:800}
+  .map-h .cnt{margin-left:auto;font-size:11px;font-weight:800;color:#6b7280;background:#f3f4f6;border-radius:999px;padding:2px 8px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .dot.spec{background:#0e2a47}.dot.md{background:#0f766e}.dot.new{background:#b45309}
+  .map-list{list-style:none;margin:0;padding:0}
+  .map-list li{padding:8px 0;border-top:1px dashed var(--line);font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+  .map-list li:first-child{border-top:0}
+  .map-list b{font-size:13.2px}
+  .map-list small{flex:1 1 100%;color:#6b7280;font-size:11.8px;line-height:1.45}
+  .st{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .st.focus{background:#fef3e2;color:#b45309;border:1px solid #f2dcb8}
+  .st.hold{background:#fdecec;color:#b91c1c;border:1px solid #f3c6c6}
+  .st.keep{background:#eef2f7;color:#374151;border:1px solid #d1d5db}
+  .st.go{background:#e8f7ef;color:#166534;border:1px solid #bbe8cc}
+  .map-more{display:block;margin-top:10px;font-size:12px;font-weight:800;color:#0f766e;text-decoration:none}
+  .r-ok{color:#0f766e;font-weight:800}.r-hold{color:#b91c1c;font-weight:800}
+  .r-cond{color:#b45309;font-weight:800}.r-fast{color:#166534;font-weight:800}.r-keep{color:#374151;font-weight:800}
 </style>
 </head>
 <body>
@@ -446,6 +477,7 @@
           <p class="sub" id="heroSub">2026년 11월 5주차 (11.30 ~ 12.06) · 조사 기준일 2026-11-30 · 실제 웹 검색 및 데이터랩·아이템스카우트 실측 반영</p>
         </div>
         <div class="actions">
+          <a class="mdb" href="https://kensy016-hub.github.io/-/market/md/" target="_blank" rel="noopener">📊 MD 추천 아이템 장표 →</a>
           <button type="button" class="solid" id="btnPrint">인쇄 / PDF</button>
           <button type="button" id="btnCsv">엑셀(CSV) 내보내기</button>
         </div>
@@ -454,23 +486,23 @@
       <div class="kpis" id="kpisW5">
         <div class="kpi">
           <div class="kpi-label">조사 소재 수</div>
-          <div class="kpi-value">10<span class="u">종</span></div>
-          <div class="kpi-sub">지정 4종 + 신규 발굴 3종 + 추적 3종</div>
+          <div class="kpi-value">14<span class="u">종</span></div>
+          <div class="kpi-sub">지정 원료 6 · MD 추천 4 · 써니 추천 4</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">최우선 추천 1순위</div>
-          <div class="kpi-value">삼백초·코유산균<br>복합 코케어</div>
-          <div class="kpi-sub">코엔삼백초 상품수 1주 +15% · 복합 공백 유지</div>
+          <div class="kpi-label">1순위 · 집중</div>
+          <div class="kpi-value">상어연골<br>콘드로이친 2000</div>
+          <div class="kpi-sub">콘드로이친 월 검색 73,900 · 2027년 2g 기준</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">보류 2종</div>
+          <div class="kpi-value">삼백초 ·<br>마그네슘 분말</div>
+          <div class="kpi-sub">쿠팡 MD 의견과 실측 데이터가 일치</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">이번 주 핵심 변화</div>
-          <div class="kpi-value">식약처 행정예고 &amp;<br>올영 베러 웰니스</div>
-          <div class="kpi-sub">상어간유·테아닌 주의사항 신설 / 웰니스샷·마녀스프</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">추천 타깃 채널</div>
-          <div class="kpi-value">올리브영 + 약국</div>
-          <div class="kpi-sub">웰니스·제형 혁신은 올영, 코케어는 약국부터</div>
+          <div class="kpi-value">쿠팡 MD 미팅 &amp;<br>뮤코다당 기준 개정</div>
+          <div class="kpi-sub">액상 마그네슘 집중 / 2027년 1일 2g·상어·돼지·닭만</div>
         </div>
       </div>
 
@@ -761,49 +793,96 @@
     <div class="stat"><b>31.4만원</b><span>TV홈쇼핑 구매가구 연평균<br>협찬·연계방송 고지 의무화법 발의(11/24)</span></div>
   </div>
 
+  <!-- ================= 소재 지도 (v5.1) ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">0</span>
+      <h2>이번 주 소재 구분 — 지정 원료 / MD 추천 / 써니 추천</h2>
+      <span class="hint">대표님이 지정한 원료와, 쿠팡 MD·언론·홈쇼핑에서 뜨는 소재를 분리했습니다</span>
+    </div>
+    <div class="map">
+      <div class="map-col">
+        <div class="map-h"><span class="dot spec"></span><h3>대표님 지정 원료</h3><span class="cnt">6종</span></div>
+        <ul class="map-list">
+          <li><b>상어연골 콘드로이친 1200·1500·2000</b><span class="st focus">집중</span><small>콘드로이친 월 검색 73,900 · 2027년 1일 2g 기준에 맞는 2000 라인</small></li>
+          <li><b>액상 젖산마그네슘</b><span class="st focus">집중</span><small>MD “액상으로만” · 검색 184,000 · 경쟁 0.09</small></li>
+          <li><b>여주 효소 · 미숙여주</b><span class="st keep">유지</span><small>혈당+유산균 복합화 지속 · 건기식 트랙만</small></li>
+          <li><b>상어간유(알콕시글리세롤)</b><span class="st keep">유지</span><small>B2B·방판 · 513호 주의문구 대비</small></li>
+          <li><b>마그네슘 분말·정</b><span class="st hold">보류</span><small>MD “정·분말 진행하지 말 것” · ‘마그네슘 분말’ 경쟁 63.17</small></li>
+          <li><b>삼백초</b><span class="st hold">보류</span><small>MD “시장 규모 작음” · 1년 새 -18% · 신규 상품 1주 +15%</small></li>
+        </ul>
+      </div>
+      <div class="map-col md">
+        <div class="map-h"><span class="dot md"></span><h3>쿠팡 MD 추천 4종</h3><span class="cnt">장표 연결</span></div>
+        <ul class="map-list">
+          <li><b>그린아세로라 비타민C</b><span class="st go">강력추천</span><small>알레 20,950원 · 검색 11,840 · 경쟁 0.75</small></li>
+          <li><b>저속노화 NMN</b><span class="st focus">조건부</span><small>건기식 원료 아님 · 검색 38,670 · 일반식품만</small></li>
+          <li><b>샐러드 젤리</b><span class="st go">빠른 진행</span><small>메디슨벨 PPL · 검색 10,530 · 경쟁 0.21</small></li>
+          <li><b>뮤코다당 (콘드로이친)</b><span class="st go">키워드 가능</span><small>제품명 병기 신고 328개 · 상세는 MD 장표</small></li>
+        </ul>
+        <a class="map-more" href="https://kensy016-hub.github.io/-/market/md/" target="_blank" rel="noopener">MD 추천 아이템 장표에서 자세히 보기 →</a>
+      </div>
+      <div class="map-col">
+        <div class="map-h"><span class="dot new"></span><h3>써니 추천 · PPL 화제 소재</h3><span class="cnt">4종</span></div>
+        <ul class="map-list">
+          <li><b>아커만시아(근력)</b><span class="st keep">추적</span><small>삼양 스핀들 · 소지섭 광고 4편 · 홈쇼핑 3사 확대</small></li>
+          <li><b>올영 베러 웰니스</b><span class="st go">신규 축</span><small>진저샷 22,900원 · 마녀스프 29,900원 · 올리브오일 캡슐</small></li>
+          <li><b>수면 구미 · 멜라토닌</b><span class="st keep">추적</span><small>멜라토닌 검색 115,800 · 경쟁 0.36 · 라임과피 대안</small></li>
+          <li><b>이너뷰티 롱제비티</b><span class="st keep">추적</span><small>구미·필름·PDRN 제형 확산 (샐러드 젤리와 겹침)</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PRIORITY ================= -->
   <section>
     <div class="sec-head">
       <span class="sec-num">1</span>
-      <h2>실행 우선순위</h2>
+      <h2>실행 우선순위 — MD 미팅 반영</h2>
       <span class="hint">경쟁 공백 · 규제 변화 · 검색/상품 증감 · 기존 거래망 활용도를 함께 본 판단</span>
     </div>
     <div class="prio">
       <div class="prio-row p1">
         <div class="prio-rank">1</div>
-        <div class="prio-name">삼백초 · 코유산균 복합 코케어<small>코·호흡기 / 개별인정 2종</small></div>
-        <div class="prio-why">아이템스카우트 ‘코엔삼백초’ 상품수가 1주일 새 1,801→<em>2,072개(+15%)</em>로 늘고 토스쇼핑 일반 삼백초(60정 9,350원·180정 12,300원) 초저가 공세와 일반 시럽 신제품(파이테라)이 붙고 있습니다. 반면 식약처 인정 2원료 복합 건기식은 여전히 공백입니다. <em>메디오젠(NVP-1703)</em> 라인과 연계한 차별화가 유효합니다.</div>
-        <div class="diff low">실행 난이도 중</div>
+        <div class="prio-name">상어연골 콘드로이친 2000<small>관절·연골 / 뮤코다당·단백 고시형</small></div>
+        <div class="prio-why">콘드로이친은 월 검색 <em>73,900회</em>·등록 상품 11.6만 개로 관절 카테고리 최대어인데, 뮤코다당이라는 원료명으로는 <em>190회</em> 검색밖에 안 됩니다. 소비자 언어는 ‘콘드로이친’이고, 제품명 병기는 종근당·종근당건강·JW중외 등 328개 신고 제품이 이미 쓰고 있습니다. 1200은 1정 219원까지 내려갔지만 <em>2000은 3만원대</em>로 프리미엄이 남아 있고, 2027-01-01부터 1일 섭취량이 2g으로 바뀌어 2000이 기준에 맞습니다.</div>
+        <div class="diff mid">실행 난이도 중</div>
       </div>
       <div class="prio-row p2">
         <div class="prio-rank">2</div>
-        <div class="prio-name">마그네슘 액상 · 글리시네이트·테아닌<small>활력·수면 / 젖산·글리시네이트</small></div>
-        <div class="prio-why">‘젖산마그네슘’ 월 검색 18.4만 회 대비 상품수가 1주 새 15,385→<em>16,098개(+713)</em>로 급증했고, 쿠팡 폴딜 특가(14포×6박스 38,750원, <em>1포 461원</em>)까지 등장해 저가 분말 경쟁이 치열합니다. 식약처 행정예고(테아닌 <em>영·유아·어린이 섭취 금지</em> 추가)를 라벨에 선반영해 250mg 액상 9중 복합 또는 글리시네이트+테아닌 수면/휴식 타깃으로 차별화해야 합니다.</div>
+        <div class="prio-name">액상 젖산마그네슘<small>활력·수면 / 액상만</small></div>
+        <div class="prio-why">MD 의견대로 <em>액상만</em> 갑니다. 젖산마그네슘은 월 검색 <em>184,000회</em>·경쟁 <em>0.09</em>로 전체 조사에서 가장 좋은 조합이지만, 분말은 14포×6박스 38,750원(<em>1포 461원</em>)까지 내려가 수익이 없습니다. 250mg 액상 + B군·테아닌으로 홈쇼핑·약국을 노리고, 테아닌 주의문구는 513호 개정을 라벨에 선반영합니다.</div>
         <div class="diff low">실행 난이도 낮음</div>
       </div>
       <div class="prio-row p3">
         <div class="prio-rank">3</div>
-        <div class="prio-name">올영 베러 웰니스형 간편 루틴<small>웰니스샷 · 마녀스프 · 올리브캡슐</small></div>
-        <div class="prio-why">11/29 발표 ‘2026 올리브영 어워즈’에서 <em>베러 웰니스</em> 부문이 신설됐습니다. 타이거모닝 진저샷(스타터 22,900원), 플라이밀 마녀스프(패키지 29,900원), 올더베러 올리브오일 캡슐이 수상하며 11/29~12/5 올영세일을 주도 중입니다. 편의점 소용량(CU 매출 +25.5%)·다이소 2~5천원 입문 채널과 맞물린 RDT·파우치형 기획이 빠릅니다.</div>
+        <div class="prio-name">샐러드 젤리<small>식이섬유 간식 / MD 빠른 진행</small></div>
+        <div class="prio-why">‘샐러드 젤리’는 월 검색 <em>10,530회</em>에 상품 2,173개·경쟁 <em>0.21</em>로 가장 열려 있습니다. 메디슨벨 샐러디컬(25g·식이섬유 6g·30kcal·당류 0·유기가공식품)이 최화정 PPL과 tvN 전참시로 기준을 잡았고, 젤리 시장이 -12%인데 <em>저당·제로만 +37%</em>입니다. 제형 테스트와 올리브영 입점이 목적이면 가장 빠릅니다.</div>
         <div class="diff low">실행 난이도 낮음</div>
       </div>
       <div class="prio-row p3">
         <div class="prio-rank">4</div>
-        <div class="prio-name">아커만시아 (근력 유지) · 롱제비티<small>시니어 근력 / 이너뷰티</small></div>
-        <div class="prio-why">삼양식품 스핀들이 11/23 소지섭 광고 4편 공개 후 CJ온스타일·GS샵·현대홈쇼핑으로 확대 중입니다. 뷰티·이너뷰티에선 NAD·NMN·PDRN 롱제비티 성분과 구미·젤리·필름 제형이 대세이나, 11/24 발의된 <em>협찬·연계방송 고지 의무화법</em>으로 홈쇼핑 연계 마케팅 규제는 점검이 필요합니다.</div>
-        <div class="diff mid">실행 난이도 중</div>
+        <div class="prio-name">그린아세로라 비타민C<small>비타민C / MD 강력추천</small></div>
+        <div class="prio-why">알레 그린아세로라 비타민C가 공식몰 20,950원·쿠팡 19,890원(30회분, 리뷰 2,575)으로 가격대를 만들었고, 검색은 1년 새 <em>1.7→4.9</em>로 3배 늘었습니다. 시중 제품이 대부분 과·채가공품(일반식품)이라 <em>건기식 비타민C</em>로 신고하면 ‘비타민C’ 기능성을 달 수 있습니다. 다만 고려은단류 초저가와 붙지 않도록 천연 아세로라·스틱·맛으로 차별화가 필요합니다.</div>
+        <div class="diff low">실행 난이도 낮음</div>
       </div>
       <div class="prio-row p3">
         <div class="prio-rank">5</div>
-        <div class="prio-name">여주 혈당 케어<small>혈당 / 지정 소재</small></div>
-        <div class="prio-why">11/25 뉴팜 ‘유한m 메가 당케어 혈당&amp;유산균’ 품목신고 등 복합화가 계속됩니다. 한편 메디피디아 등 최근 팩트체크에서 일반 여주즙·환의 혈당 근거 부족·저혈당 주의가 부각돼, 일반식품 ‘여주 효소’보다 식약처 인증 <em>미숙여주</em> 건기식 포지셔닝이 필수입니다.</div>
-        <div class="diff high">실행 난이도 높음</div>
+        <div class="prio-name">써니 추천 — 아커만시아 · 베러 웰니스<small>홈쇼핑·올리브영 PPL 화제 소재</small></div>
+        <div class="prio-why">삼양 스핀들 아커만시아는 소지섭 광고 후 CJ온스타일·GS샵·현대홈쇼핑으로 확대 중이고, 올리브영은 ‘2026 어워즈’에 <em>베러 웰니스</em> 부문을 신설했습니다. 검색 규모는 작지만 홈쇼핑·올영 편성이 곧 매출이라, 기존 제조망으로 샷·구미·간편식을 얹는 테스트가 유효합니다. 11/24 발의된 협찬·연계방송 고지법은 계속 주시합니다.</div>
+        <div class="diff mid">실행 난이도 중</div>
       </div>
       <div class="prio-row p3">
         <div class="prio-rank">6</div>
-        <div class="prio-name">상어간유 알콕시글리세롤<small>면역·시니어 / 지정 소재</small></div>
-        <div class="prio-why">세모 가격은 동일하나, 식약처 공고 제2026-513호로 <em>영·유아·어린이·임산부·수유부 섭취 금지</em> 및 알레르기 과민반응 주의사항이 신설 예고(2028년 시행안)됐습니다. 시니어 B2B·방판 트랙을 유지하되 포장재 주의문구 사전 대비가 필요합니다.</div>
-        <div class="diff mid">B2B 트랙 분리</div>
+        <div class="prio-name">저속노화 NMN<small>MD 추천 · 규제 조건부</small></div>
+        <div class="prio-why">검색 <em>38,670회</em>·경쟁 1.39로 시장은 살아 있지만, NMN은 식약처 고시·개별인정 원료가 아니어서 <em>건기식 불가·기능성 표시 불가</em>입니다. 저스트글로우는 캐나다 직구 브랜드이고 국내 제품은 전부 일반식품(기타가공품·혼합음료)입니다. 하려면 일반식품 소량 테스트로만 하고, ‘노화 방지·회춘’ 표현은 쓰지 않습니다.</div>
+        <div class="diff high">실행 난이도 높음</div>
+      </div>
+      <div class="prio-row p3">
+        <div class="prio-rank">7</div>
+        <div class="prio-name">보류 — 삼백초 · 마그네슘 분말<small>MD 판단 = 데이터</small></div>
+        <div class="prio-why">삼백초는 검색 35,150회로 작지 않지만 1년 새 <em>-18%</em>이고 코엔삼백초 상품이 1주에 <em>+15%</em>(1,801→2,072), 일반 삼백초 60정 9,350원 초저가까지 붙어 단가 경쟁입니다. ‘마그네슘 분말’은 월 검색 <em>270회</em>에 상품 17,056개로 경쟁 <em>63.17</em> — 검색은 없고 상품만 있는 시장입니다. 둘 다 홀드하고 기존 거래처 요청만 대응합니다.</div>
+        <div class="diff high">홀드</div>
       </div>
     </div>
   </section>
@@ -838,6 +917,36 @@
       <strong>읽는 점</strong> — ① 마그네슘(79.66, ▼10.8)·삼백초(53.48, ▼15.3)·여주 효소(0.86, ▼0.99) 모두 11월 4주차에 검색 지수가 한 단계 숨 고르기에 들어갔습니다. 블랙프라이데이·연말 쇼핑 시즌으로 일반 검색이 분산된 반면, 아이템스카우트 상품 수는 젖산마그네슘(+713개)·코엔삼백초(+271개)가 오히려 급증해 <b>공급자 진입 경쟁</b>이 더 치열해졌습니다. ② 상어간유(0.112, ▲0.033)는 소폭 반등했으나 절대 모수가 마그네슘의 1/700 수준이라 B2B·방판 중심 구도는 변함없습니다.
     </div>
 
+    <div class="sec-head" style="margin-top:22px">
+      <span class="sec-num">2-1</span>
+      <h2>신규 5소재 주간 지수 — 콘드로이친 · NMN · 아세로라 · 샐러드 젤리 · 뮤코다당</h2>
+      <span class="hint">네이버 데이터랩 주간 · 2025-11~2026-11 조회 · 조회 내 최다 주=100</span>
+    </div>
+    <div class="tablewrap trend-tbl">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:180px">주차</th>
+            <th>콘드로이친</th>
+            <th>NMN</th>
+            <th>아세로라</th>
+            <th>샐러드 젤리</th>
+            <th>뮤코다당</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-name" data-label="주차"><div class="c-name">10월 4주차<small>10.26~11.1</small></div></td><td data-label="콘드로이친"><span class="num">47.5</span></td><td data-label="NMN"><span class="num">22.2</span></td><td data-label="아세로라"><span class="num">13.6</span></td><td data-label="샐러드 젤리"><span class="num">7.9</span></td><td data-label="뮤코다당"><span class="num">1.6</span></td></tr>
+          <tr><td class="cell-name" data-label="주차"><div class="c-name">11월 1주차<small>11.2~11.8</small></div></td><td data-label="콘드로이친"><span class="num">48.6</span></td><td data-label="NMN"><span class="num">26.7</span></td><td data-label="아세로라"><span class="num">7.8</span></td><td data-label="샐러드 젤리"><span class="num">4.8</span></td><td data-label="뮤코다당"><span class="num">1.6</span></td></tr>
+          <tr><td class="cell-name" data-label="주차"><div class="c-name">11월 2주차<small>11.9~11.15</small></div></td><td data-label="콘드로이친"><span class="num">50.6</span></td><td data-label="NMN"><span class="num">26.6</span></td><td data-label="아세로라"><span class="num">13.2</span></td><td data-label="샐러드 젤리"><span class="num">1.6</span></td><td data-label="뮤코다당"><span class="num">1.6</span></td></tr>
+          <tr><td class="cell-name" data-label="주차"><div class="c-name">11월 3주차<small>11.16~11.22</small></div></td><td data-label="콘드로이친"><span class="num">48.0</span></td><td data-label="NMN"><span class="num">20.8</span></td><td data-label="아세로라"><span class="num">12.8</span></td><td data-label="샐러드 젤리"><span class="num">4.6</span></td><td data-label="뮤코다당"><span class="num">1.3</span></td></tr>
+          <tr><td class="cell-name" data-label="주차"><div class="c-name">11월 4주차<small>11.23~11.29</small></div></td><td data-label="콘드로이친"><span class="num">47.5</span><span class="d-down">▼3.1</span></td><td data-label="NMN"><span class="num">22.7</span><span class="d-up">▲1.8</span></td><td data-label="아세로라"><span class="num">4.9</span><span class="d-down">▼7.9</span></td><td data-label="샐러드 젤리"><span class="num">9.2</span><span class="d-up">▲4.6</span></td><td data-label="뮤코다당"><span class="num">1.0</span><span class="d-down">▼0.3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trend-src">
+      <strong>1년 전 같은 주 대비</strong> — 콘드로이친 76.0 → <b>47.5</b>(▼38%) · NMN 48.1 → <b>22.7</b>(▼53%) · 뮤코다당 2.3 → <b>1.0</b>(▼54%) · 아세로라 1.7 → <b>4.9</b>(▲3배) · 샐러드 젤리 0 → <b>9.2</b>(신규).
+      <span class="src2"><strong>읽는 점</strong> — ① 콘드로이친·NMN은 광고 열기와 달리 검색이 1년 새 크게 줄었습니다(성숙·거품 빠짐). ② 아세로라와 샐러드 젤리는 작지만 3배·신규로 올라오는 중입니다. ③ 원료명 ‘뮤코다당’은 1.0으로 사실상 검색되지 않아, 소비자 언어는 ‘콘드로이친’ 하나입니다.</span>
+    </p>
     <!-- 아이템스카우트 실측 (2026-11-30 조회) -->
     <div class="iscout">
       <div class="iscout-head">
@@ -897,6 +1006,69 @@
               <td class="isc-sub" data-label="상품수">1,195개 (+20)</td>
               <td class="isc-num" data-label="경쟁강도">7.97</td>
               <td class="qcol" data-label="판정"><span class="q g3">보통</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">콘드로이친<small>뮤코다당·단백 대표 검색어 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">73,900회</td>
+              <td class="isc-sub" data-label="상품수">116,419개</td>
+              <td class="isc-num" data-label="경쟁강도">1.58</td>
+              <td class="qcol" data-label="판정"><span class="q g1">아주좋음</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">콘드로이친 2000<small>고함량 신제품 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">300회</td>
+              <td class="isc-sub" data-label="상품수">데이터 부족</td>
+              <td class="isc-num" data-label="경쟁강도">–</td>
+              <td class="qcol" data-label="판정"><span class="q g3">형성 초기</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">뮤코다당<small>원료명 검색 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">190회</td>
+              <td class="isc-sub" data-label="상품수">26,571개</td>
+              <td class="isc-num" data-label="경쟁강도">139.85</td>
+              <td class="qcol" data-label="판정"><span class="q g4">아주나쁨</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">상어연골<small>원료 강조 검색어 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">1,430회</td>
+              <td class="isc-sub" data-label="상품수">30,858개</td>
+              <td class="isc-num" data-label="경쟁강도">21.58</td>
+              <td class="qcol" data-label="판정"><span class="q g4">나쁨</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">NMN<small>저속노화 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">38,670회</td>
+              <td class="isc-sub" data-label="상품수">53,654개</td>
+              <td class="isc-num" data-label="경쟁강도">1.39</td>
+              <td class="qcol" data-label="판정"><span class="q g1">아주좋음</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">그린아세로라<small>천연 비타민C (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">11,840회</td>
+              <td class="isc-sub" data-label="상품수">8,897개</td>
+              <td class="isc-num" data-label="경쟁강도">0.75</td>
+              <td class="qcol" data-label="판정"><span class="q g1">아주좋음</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">샐러드 젤리<small>PPL 신제형 (11/17)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">10,530회</td>
+              <td class="isc-sub" data-label="상품수">2,173개</td>
+              <td class="isc-num" data-label="경쟁강도">0.21</td>
+              <td class="qcol" data-label="판정"><span class="q g1">아주좋음</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">마그네슘 분말<small>분말 제형 (11/16)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">270회</td>
+              <td class="isc-sub" data-label="상품수">17,056개</td>
+              <td class="isc-num" data-label="경쟁강도">63.17</td>
+              <td class="qcol" data-label="판정"><span class="q g4">아주나쁨</span></td>
+            </tr>
+            <tr>
+              <td class="isc-name" data-label="소재">멜라토닌<small>수면 구미 (11/28)</small></td>
+              <td class="isc-num" data-label="한 달 검색수">115,800회</td>
+              <td class="isc-sub" data-label="상품수">41,923개</td>
+              <td class="isc-num" data-label="경쟁강도">0.36</td>
+              <td class="qcol" data-label="판정"><span class="q g1">아주좋음</span></td>
             </tr>
           </tbody>
         </table>
@@ -1056,12 +1228,136 @@
     </div>
   </section>
 
-  <!-- ================= SOURCES ================= -->
+  <!-- ================= SUMMARY (v5.1 마지막 요약) ================= -->
   <section>
     <div class="sec-head">
       <span class="sec-num">7</span>
+      <h2>품목별 한눈 요약 — 쿠팡 · 네이버 · 경쟁지수 · 추천 여부</h2>
+      <span class="hint">2026-11-30 조회 · 숫자 하나로 비교하려고 만든 마지막 표입니다</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:172px">품목</th>
+            <th style="width:96px">구분</th>
+            <th style="width:250px">쿠팡 (가격·신호)</th>
+            <th class="r" style="width:96px">네이버 지수</th>
+            <th class="r" style="width:84px">경쟁강도</th>
+            <th style="width:150px">추천 여부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">상어연골 콘드로이친 2000<small>뮤코다당·단백</small></div></td>
+            <td data-label="구분">지정·집중</td>
+            <td data-label="쿠팡">1200 13,140~21,900원 (1정 219~365원) / 2000 31,900원</td>
+            <td class="r num" data-label="네이버 지수">47.5</td>
+            <td class="r num" data-label="경쟁강도">1.58</td>
+            <td data-label="추천"><span class="r-ok">강력 추천 · 1순위</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">액상 젖산마그네슘<small>액상만</small></div></td>
+            <td data-label="구분">지정·집중</td>
+            <td data-label="쿠팡">홈쇼핑 누적 180만 샷 / 분말 1포 461~497원</td>
+            <td class="r num" data-label="네이버 지수">76.2<small>마그네슘</small></td>
+            <td class="r num" data-label="경쟁강도">0.09</td>
+            <td data-label="추천"><span class="r-ok">추천 · 액상만</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">샐러드 젤리<small>식이섬유 젤리</small></div></td>
+            <td data-label="구분">MD 추천</td>
+            <td data-label="쿠팡">7+1포 18,510원 / 14개 26,900원·32개 59,270원</td>
+            <td class="r num" data-label="네이버 지수">9.2</td>
+            <td class="r num" data-label="경쟁강도">0.21</td>
+            <td data-label="추천"><span class="r-fast">빠른 진행</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">그린아세로라 비타민C<small>천연 비타민C</small></div></td>
+            <td data-label="구분">MD 추천</td>
+            <td data-label="쿠팡">19,890원 (30회분, 리뷰 2,575) / 1포 약 1,119원</td>
+            <td class="r num" data-label="네이버 지수">4.9</td>
+            <td class="r num" data-label="경쟁강도">0.75</td>
+            <td data-label="추천"><span class="r-ok">추천</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">저속노화 NMN<small>저스트글로우형</small></div></td>
+            <td data-label="구분">MD 추천</td>
+            <td data-label="쿠팡">1정 1,046원(직구) / 국내 31,600원 (일반식품)</td>
+            <td class="r num" data-label="네이버 지수">22.7</td>
+            <td class="r num" data-label="경쟁강도">1.39</td>
+            <td data-label="추천"><span class="r-cond">조건부 · 일반식품만</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">삼백초<small>코엔삼백초</small></div></td>
+            <td data-label="구분">지정·보류</td>
+            <td data-label="쿠팡">코엔삼백초 39,010원 / 일반 60정 9,350원</td>
+            <td class="r num" data-label="네이버 지수">48.3</td>
+            <td class="r num" data-label="경쟁강도">0.63</td>
+            <td data-label="추천"><span class="r-hold">보류</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">마그네슘 분말<small>분말·정</small></div></td>
+            <td data-label="구분">지정·보류</td>
+            <td data-label="쿠팡">분말 1포 461~497원 (14포×6 38,750원)</td>
+            <td class="r num" data-label="네이버 지수">–</td>
+            <td class="r num" data-label="경쟁강도">63.17</td>
+            <td data-label="추천"><span class="r-hold">보류</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">여주 효소<small>미숙여주</small></div></td>
+            <td data-label="구분">지정·유지</td>
+            <td data-label="쿠팡">애터미 52,800원 / 당찬여주 19,690원</td>
+            <td class="r num" data-label="네이버 지수">0.9</td>
+            <td class="r num" data-label="경쟁강도">3.77</td>
+            <td data-label="추천"><span class="r-keep">유지 · 관찰</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">상어간유<small>알콕시글리세롤</small></div></td>
+            <td data-label="구분">지정·유지</td>
+            <td data-label="쿠팡">세모 2g×50캡슐·5g×20캡슐 각 160,000원</td>
+            <td class="r num" data-label="네이버 지수">0.1</td>
+            <td class="r num" data-label="경쟁강도">7.97</td>
+            <td data-label="추천"><span class="r-keep">B2B 유지</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">수면 구미 · 멜라토닌<small>써니 추천</small></div></td>
+            <td data-label="구분">PPL 화제</td>
+            <td data-label="쿠팡">멜라메이트 20구미 10,945~16,900원</td>
+            <td class="r num" data-label="네이버 지수">–</td>
+            <td class="r num" data-label="경쟁강도">0.36</td>
+            <td data-label="추천"><span class="r-ok">추천 · 라임과피</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">아커만시아<small>써니 추천</small></div></td>
+            <td data-label="구분">PPL 화제</td>
+            <td data-label="쿠팡">스핀들 6+1개월 339,000원 / 1개월 65,600원</td>
+            <td class="r num" data-label="네이버 지수">–</td>
+            <td class="r num" data-label="경쟁강도">–</td>
+            <td data-label="추천"><span class="r-keep">추적</span></td>
+          </tr>
+          <tr>
+            <td class="cell-name" data-label="품목"><div class="c-name">베러 웰니스<small>써니 추천</small></div></td>
+            <td data-label="구분">PPL 화제</td>
+            <td data-label="쿠팡">진저샷 22,900원 / 마녀스프 29,900원</td>
+            <td class="r num" data-label="네이버 지수">–</td>
+            <td class="r num" data-label="경쟁강도">–</td>
+            <td data-label="추천"><span class="r-ok">추천 · 올리브영</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trend-src" style="border-radius:0 0 12px 12px">
+      <strong>읽는 법</strong> — 네이버 지수는 데이터랩 주간(11.23~11.29) 상대지수이고, ‘–’는 이번 주에 따로 조회하지 않은 항목입니다. 경쟁강도는 아이템스카우트 값으로 낮을수록 진입이 쉽습니다. 쿠팡 가격은 2026-11-30 조회 시점입니다.
+    </p>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">8</span>
       <h2>출처</h2>
-      <span class="hint">11월 5주차 신규 확인 자료 포함</span>
+      <span class="hint">11월 5주차 신규 확인 자료 포함 (MD 미팅·콘드로이친·NMN·샐러드 젤리)</span>
     </div>
     <div class="sources">
       <ol>
@@ -1080,6 +1376,14 @@
         <li>K뷰티·이너뷰티 롱제비티 성분(NAD·NMN·PDRN) — <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03585046645649328" target="_blank" rel="noopener">이데일리 2026-11-25</a></li>
         <li>협찬·연계방송 화면 고지 의무화법 발의 — <a href="https://www.goodkyung.com/news/articleView.html?idxno=293831" target="_blank" rel="noopener">굿모닝경제 2026-11-24</a></li>
         <li>네이버 데이터랩(2026-08-03~11-29 주간, 11/30 조회) 및 아이템스카우트(11/25~28 기준, 11/30 실측) — <a href="https://datalab.naver.com/" target="_blank" rel="noopener">네이버 데이터랩</a> / <a href="https://itemscout.io/" target="_blank" rel="noopener">아이템스카우트</a></li>
+        <li>뮤코다당·단백 고시형 원료 기준(공전 2-32) 및 2027-01-01 개정(원재료 돼지·닭·상어, 1일 2g, 주의사항) — <a href="https://ffhub.kr/posts/chondroitin-mucopolysaccharide-vs-recognized/" target="_blank" rel="noopener">Functional Food Hub 2026-11-16</a> / 식약처 고시 제2026-43호</li>
+        <li>뮤코다당·단백 신고 제품 328개·업소 70곳, 2026-11 신고 제품명(유한m 상어연골 2000 등) — <a href="https://proteinfact.com/ingredients/mucopolysaccharide-protein" target="_blank" rel="noopener">프로틴팩트(식약처 데이터 2026-11-25)</a></li>
+        <li>콘드로이친 건기식 시험·평가 및 ‘뮤코다당·단백 = 콘드로이친의 기능성분’ — <a href="https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/80/selectInfoCmprDetail.do?infoId=A1081270" target="_blank" rel="noopener">소비자24 2026-02-10</a></li>
+        <li>NMN 국내 건기식 원료 미인정·일반식품 유통(한미 엔플·동아 에블리·조아 텔로X2) — <a href="https://daily.hankooki.com/news/articleView.html?idxno=1393512" target="_blank" rel="noopener">데일리한국 2026-08-07</a></li>
+        <li>알레 그린 아세로라 비타민C 분말 20,950원 — <a href="https://allekr.com/" target="_blank" rel="noopener">알레 공식몰</a> / 쿠팡 19,890원·리뷰 2,575건 — <a href="https://www.lowchart.com/9642226174-28811940970" target="_blank" rel="noopener">로우차트 2026-11-29</a></li>
+        <li>메디슨벨 샐러디컬 한입 샐러드젤리(25g·식이섬유 6g·30kcal·유기가공식품) — <a href="https://prod.danawa.com/list/?cate=16317798" target="_blank" rel="noopener">다나와</a> / <a href="https://kaydotnote.com/entry/%EC%B5%9C%ED%99%94%EC%A0%95-%EC%83%90%EB%9F%AC%EB%93%9C-%EC%A0%A4%EB%A6%AC-%EC%96%B4%EB%94%94%EA%BA%BC-%EB%A9%94%EB%94%94%EC%8A%A8%EB%B2%A8-%EC%83%90%EB%9F%AC%EB%94%94%EC%BB%AC-%EA%B0%80%EA%B2%A9-%EC%82%B4-%EB%A7%8C%ED%95%A0%EA%B9%8C" target="_blank" rel="noopener">최화정 PPL 정리 2026-10-09</a></li>
+        <li>젤리 시장 3,314억(-12.3%)·저당·제로 128억(+37.1%) — <a href="https://www.trendmonitor.co.kr/tmweb/trend/etcTrend/detail.do?bIdx=107&code=DDB&trendType=deepview" target="_blank" rel="noopener">트렌드모니터 2026-09-17</a></li>
+        <li>상어연골 콘드로이친 가격(메가 13,140원·종근당 21,900원·닥터가든 2000 31,900원) — <a href="https://www.lowchart.com/9738914928-29147530860" target="_blank" rel="noopener">로우차트</a> / <a href="https://fallcent.com/product/F6YlpNf0ovNeTzHuYqtW8DJOnUVs4hw3/" target="_blank" rel="noopener">할인알림</a></li>
       </ol>
       <div class="note">
         <strong>읽는 법</strong> — 이 대시보드의 가격은 2026-11-30 검색 시점의 판매가(할인가 포함)이며, 프로모션·묶음 구성에 따라 변동됩니다. 기존 11월 3·4주차 자료는 상단 ‘주차 선택’ 탭에서 그대로 열어볼 수 있습니다.
@@ -1109,9 +1413,190 @@
 
   var DATA = [
   {
+    "id": "chondroitin",
+    "name": "상어연골 콘드로이친 1200·1500·2000",
+    "tag": "지정·집중",
+    "cat": "관절·연골",
+    "channels": [
+      "online",
+      "offline",
+      "homeshop"
+    ],
+    "channelLabel": "약국·B2B + 쿠팡",
+    "rank": 1,
+    "appeal": "뮤코다당·단백 1일 2g 시대, 상어연골 고함량 콘드로이친",
+    "price": "상어연골 1200 60정 13,140원(메가)~21,900원(종근당·안국) / 2000 60정 31,900원(닥터가든) / 유한m 2000 신고(11/24)",
+    "plan": "1200은 1정 219원까지 내려가 저가 경쟁이 끝났습니다. 2027-01-01부터 1일 섭취량이 2g으로 바뀌므로 2000을 주력으로 세우고, 상어연골·무부형제·식약처 인정 문구로 프리미엄을 만드세요.",
+    "caution": "기능성 문구는 '관절 및 연골건강에 도움을 줄 수 있음'만. 2027-01-01부터 원재료 돼지·닭·상어만, 1일 2g, 어린이·임산부·수유부 주의문구 신설.",
+    "bg": "11월 넷째 주에만 유한m 상어연골 뮤코다당단백(콘드로이친) 2000 골드(11/24), 뉴트리플래닛 2000(11/13), 비타블로썸 2000(11/16)이 잇달아 신고됐습니다. 1200은 메가 철갑상어 13,140원(1정 219원)·종근당 21,900원까지 내려와 저가 경쟁이 끝난 구간이고, 2000은 닥터가든 31,900원 수준으로 프리미엄이 남아 있습니다. 2027-01-01부터 뮤코다당·단백은 1일 2g으로 바뀌고 원재료도 돼지·닭·상어만 남아, 상어연골 2000이 새 기준에 가장 잘 맞습니다.",
+    "products": [
+      [
+        "종근당 관절연골건강365 뮤코다당단백 콘드로이친 1200 상어연골",
+        "쿠팡 21,900원 (60정, 1정 365원)",
+        "로켓배송 · 상어연골 · 비타민D/K/망간 복합"
+      ],
+      [
+        "메가 철갑상어 콘드로이친 1200 MBP 비타테미",
+        "쿠팡 13,140원 (60정, 1정 219원)",
+        "리뷰 179건 · 1정 200원대 가격 하한"
+      ],
+      [
+        "닥터가든 콘드로이친 2000 고함량 MBP 상어연골",
+        "31,900원 (60정)",
+        "2000 고함량 프리미엄 구간"
+      ],
+      [
+        "유한m 상어연골 뮤코다당단백(콘드로이친) 2000 골드",
+        "2,000mg/2정 · 2026-11-24 신고",
+        "아오스 제조 · 2000 라인 확산"
+      ]
+    ],
+    "needs": [
+      "40~60대가 관절·연골을 오래 챙긴다는 인식으로 매일 2정 루틴을 찾습니다.",
+      "소연골보다 상어연골·고함량을 프리미엄으로 인식합니다.",
+      "소비자는 '콘드로이친'으로 검색하고 '뮤코다당'은 모릅니다."
+    ],
+    "strategy": [
+      "2000을 주력으로 상어연골·무부형제·식약처 인정 문구를 전면에 세웁니다.",
+      "제품명에 뮤코다당단백(콘드로이친)을 병기해 검색 키워드를 확보합니다.",
+      "2027년 기준 변경 전에 소연골 라인 전환 여부를 정리합니다."
+    ]
+  },
+  {
+    "id": "greenc",
+    "name": "그린아세로라 비타민C (알레)",
+    "tag": "MD추천",
+    "cat": "비타민C·면역",
+    "channels": [
+      "online",
+      "offline"
+    ],
+    "channelLabel": "쿠팡·올리브영 + 약국",
+    "rank": null,
+    "appeal": "천연 아세로라로 챙기는 매일 비타민C, 물에 타 먹는 스틱",
+    "price": "알레 공식몰 20,950원 / 쿠팡 19,890원(45g·30회분, 리뷰 2,575) / 데이즈온 8박스 125,300원(1포 약 1,119원)",
+    "plan": "시중 제품이 과·채가공품(일반식품)이라 기능성 문구가 없습니다. 건기식 비타민C로 신고해 '비타민C' 기능성을 달고, 천연 아세로라·스틱·맛으로 고려은단류 초저가와 분리하세요.",
+    "caution": "비타민C 1일 상한 2,000mg, 과량 섭취 시 설사·복통. 일반식품으로 만들면 '비타민C 기능성' 표기 불가.",
+    "bg": "그린아세로라 검색은 1년 전 1.7에서 11월 4주차 4.9로 3배 늘었고, 아이템스카우트 검색 11,840회·상품 8,897개·경쟁 0.75입니다. 알레가 공식몰 20,950원·쿠팡 19,890원(리뷰 2,575건)으로 대표 가격대를 만들었고, 데이즈온·액티뮨이 1포 1,000원 안팎으로 따라붙습니다. 대부분 과·채가공품이라 기능성 표기가 없어, 건기식으로 신고하면 같은 가격에 기능성 차이가 생깁니다.",
+    "products": [
+      [
+        "알레 그린 아세로라 비타민C 분말",
+        "공식몰 20,950원 / 쿠팡 19,890원 (45g·30회분)",
+        "리뷰 2,575건 · 로켓배송 · 천연 비타민C"
+      ],
+      [
+        "데이즈온 그린 아세로라C",
+        "1.5g×14포×8박스 125,300원",
+        "과·채가공품 · 1포 약 1,119원"
+      ],
+      [
+        "액티뮨 그린 아세로라C",
+        "21g×2 17,900원",
+        "로켓배송 최저가 라인"
+      ]
+    ],
+    "needs": [
+      "합성 비타민C보다 천연·과일 유래를 선호합니다.",
+      "물에 타 먹는 스틱·분말의 간편함을 원합니다.",
+      "가족·아이까지 같이 먹는 2만원대를 찾습니다."
+    ],
+    "strategy": [
+      "건기식 비타민C로 신고해 기능성을 확보합니다.",
+      "아세로라 원료량과 비타민C 함량을 나눠 표시합니다.",
+      "맛·용해도 테스트 후 스틱·구미로 확장합니다."
+    ]
+  },
+  {
+    "id": "nmn",
+    "name": "저속노화 NMN (저스트글로우형)",
+    "tag": "MD추천",
+    "cat": "저속노화·항산화",
+    "channels": [
+      "online"
+    ],
+    "channelLabel": "쿠팡·직구 + 스마트스토어",
+    "rank": null,
+    "appeal": "NAD+ 전구체 NMN 500mg, 하루 1캡슐 저속노화 루틴",
+    "price": "저스트글로우 NMN 500mg 60정 3병 188,200원(1정 1,046원) / 덴프스 NMN250 60정 31,600원 / 국내 제품은 과채가공품·기타가공품·혼합음료",
+    "plan": "NMN은 식약처 고시·개별인정 원료가 아니라 건기식으로 만들 수 없습니다. 일반식품으로 소량 테스트하거나, 비타민C·글루타치온 등 인정 원료를 주역으로 두고 NMN을 부원료로 얹는 구성이 안전합니다.",
+    "caution": "NMN 기능성 표시 불가. '노화 방지·회춘·세포 재생' 표현 금지(표시광고법 제8조). 함량은 완제품 시험으로 입증.",
+    "bg": "NMN 검색은 1년 전 48.1에서 22.7로 절반으로 줄었지만 여전히 월 38,670회(아이템스카우트)·경쟁 1.39입니다. 저스트글로우는 캐나다 브랜드로 국내에는 구매대행·직구로 들어오고, 한미사이언스 엔플 NMN-C(기타가공품), 동아제약 에블리(혼합음료), 조아제약 텔로X2(기타가공품)처럼 국내 대기업도 일반식품으로만 냅니다.",
+    "products": [
+      [
+        "저스트글로우 UTHEVER NMN 500mg",
+        "60정 3병 188,200원 (1정 1,046원)",
+        "쿠팡 리뷰 889건 · 캐나다 제조"
+      ],
+      [
+        "덴프스 엠엔엠 NMN 250",
+        "60정 31,600원 (1일 2정)",
+        "국내 제조 · 과채가공품 · 1일 1,053원"
+      ],
+      [
+        "동아제약 에블리 타임마스터",
+        "혼합음료 (NMN+레스베라트롤)",
+        "액상+정제 이중제형"
+      ]
+    ],
+    "needs": [
+      "노화·세포 에너지에 대한 관심이 큽니다.",
+      "고함량·해외 브랜드에 신뢰를 둡니다.",
+      "하루 1캡슐 간편함을 원합니다."
+    ],
+    "strategy": [
+      "일반식품 소량 테스트 여부를 먼저 결정합니다.",
+      "기능성은 비타민C·글루타치온으로 확보합니다.",
+      "함량 시험성적서 공개로 신뢰를 만듭니다."
+    ]
+  },
+  {
+    "id": "saladjelly",
+    "name": "샐러드 젤리 (한입 채소 젤리)",
+    "tag": "MD추천",
+    "cat": "식이섬유·간편간식",
+    "channels": [
+      "online",
+      "offline"
+    ],
+    "channelLabel": "올리브영·쿠팡 + 편의점",
+    "rank": null,
+    "appeal": "씹어 먹는 샐러드, 1포 식이섬유 6g·30kcal·당류 0",
+    "price": "메디슨벨 샐러디컬 7+1포 18,510~19,900원 / 쿠팡 14개 26,900원·32개 59,270원 / 코스맥스바이오 14개 39,600원",
+    "plan": "유기농 채소 46종·식이섬유 6g·당류 0이 현재 기준점입니다. 젤리 시장은 -12%지만 저당·제로는 +37%라 '제로·식이섬유' 축으로만 붙어야 하고, 올리브영·편의점 소용량으로 먼저 테스트하세요.",
+    "caution": "샐러드 대체로 오인시키면 안 됩니다(일반식품). 유기농 인증·원료 46종은 원가와 유통기한 부담. 젤리 전체 시장은 역성장.",
+    "bg": "최화정 PPL(10/8)과 tvN 전참시로 메디슨벨 샐러디컬이 뜨면서 '샐러드 젤리' 검색이 1년 전 0에서 9.2까지 올라왔습니다. 아이템스카우트 검색 10,530회·상품 2,173개·경쟁 0.21로 아직 열려 있고, 올리브영 카테고리 인기 20위·리뷰 595건(4.9점)입니다. 코스맥스바이오가 제조해 위탁 생산도 가능합니다.",
+    "products": [
+      [
+        "메디슨벨 샐러디컬 한입 샐러드젤리",
+        "올리브영 7+1포 18,510원 / 쿠팡 32개 59,270원",
+        "25g·식이섬유 6g·30kcal·당류 0·유기가공식품"
+      ],
+      [
+        "코스맥스바이오 한입 샐러드젤리",
+        "14개 39,600원",
+        "가성비 대안 · 위탁 생산 가능"
+      ],
+      [
+        "곰곰·닥터리브 곤약젤리",
+        "1만원대 중반 (30개입)",
+        "식이섬유는 낮지만 가격 대안"
+      ]
+    ],
+    "needs": [
+      "야채를 못 챙기는 직장인이 찾습니다.",
+      "출출할 때 가벼운 간식을 원합니다.",
+      "차 안·사무실에서 간편하게 먹기를 원합니다."
+    ],
+    "strategy": [
+      "유기농·식이섬유 6g을 벤치마크해 시제를 만듭니다.",
+      "올리브영·편의점 소용량으로 먼저 입문합니다.",
+      "제로·식이섬유 축으로만 소구합니다."
+    ]
+  },
+  {
     "id": "sambaek",
     "name": "삼백초 · 코유산균 복합",
-    "tag": "지정",
+    "tag": "지정·보류",
     "cat": "코·호흡기",
     "channels": [
       "online",
@@ -1119,7 +1604,7 @@
       "homeshop"
     ],
     "channelLabel": "약국 + 온라인 (복합 공백)",
-    "rank": 1,
+    "rank": null,
     "appeal": "환절기 코막힘·콧물, '약 대신 매일' 챙기는 코 면역 루틴",
     "price": "코엔삼백초 GS샵 6개월 309,000원·쿠팡 39,010원 / 일반 삼백초 토스핫딜 60정 9,350원 / 바이크롬 코 유산균 74,900~98,000원",
     "plan": "코엔삼백초 상품수가 1주 새 +15%(1,801→2,072개) 늘고 일반 삼백초 초저가·시럽 신제품이 붙었습니다. 메디오젠(NVP-1703)과 삼백초(LHF618) 복합 건기식은 여전히 없어 유일한 프리미엄 차별화 자리입니다.",
@@ -1161,7 +1646,7 @@
   {
     "id": "magnesium",
     "name": "마그네슘 (젖산·글리시네이트)",
-    "tag": "지정",
+    "tag": "지정·집중",
     "cat": "활력·수면",
     "channels": [
       "homeshop",
@@ -1328,7 +1813,7 @@
   {
     "id": "yeoju",
     "name": "여주 효소 · 미숙여주 혈당",
-    "tag": "지정",
+    "tag": "지정·유지",
     "cat": "혈당",
     "channels": [
       "online",
@@ -1371,7 +1856,7 @@
   {
     "id": "shark",
     "name": "상어간유 (알콕시글리세롤)",
-    "tag": "지정",
+    "tag": "지정·유지",
     "cat": "면역·시니어",
     "channels": [
       "offline",
@@ -1520,8 +2005,11 @@
     return String(s);
   }
   function tagClass(tag){
+    if (tag.indexOf("보류") !== -1) return "hold";
+    if (tag.indexOf("집중") !== -1) return "focus";
+    if (tag.indexOf("MD") !== -1) return "md";
     if (tag === "지정") return "spec";
-    if (tag === "추적관찰") return "watch";
+    if (tag === "추적관찰" || tag === "추적") return "watch";
     return "new";
   }
 
@@ -1565,7 +2053,7 @@
       html += '<article class="card" data-id="' + item.id + '">' +
         '<div class="card-head">' +
           '<div class="card-title"><h3>' + esc(item.name) + '</h3>' +
-            (item.rank ? '<span class="tag rank1">' + (item.rank === 1 ? '1순위 추천' : '우선순위 ' + item.rank) + '</span>' : '') +
+            (item.rank === 1 ? '<span class="tag rank1">1순위 추천</span>' : '') +
           '</div>' +
           '<div class="card-meta">' +
             '<span class="tag ' + tagClass(item.tag) + '">' + esc(item.tag) + '</span>' +
@@ -1627,7 +2115,7 @@
     var csv = "\uFEFF" + buildCSV(list);
     var a = document.createElement("a");
     a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
-    a.download = "라온젠_건기식_시장조사_2026-11-4주차.csv";
+    a.download = "라온젠_건기식_시장조사_2026-11-5주차.csv";
     a.style.display = "none";
     document.body.appendChild(a);
     a.click();
@@ -1677,8 +2165,8 @@
   /* ================= 주차 전환 ================= */
   var META = {
     w5: {week:"(2026년 11월 5주차)",
-         sub:"2026년 11월 5주차 (11.30 ~ 12.06) · 조사 기준일 2026-11-30 · 실제 웹 검색 및 데이터랩·아이템스카우트 실측 반영",
-         title:"라온젠 · 더존케이 주간 건기식 시장조사 대시보드 (2026년 11월 5주차)"},
+         sub:"2026년 11월 5주차 (11.30 ~ 12.06) · v5.1 · 조사 기준일 2026-11-30 · 지정 원료·MD 추천·써니 추천 분리 개편",
+         title:"라온젠 · 더존케이 주간 건기식 시장조사 대시보드 v5.1 (2026년 11월 5주차)"},
     w4: {week:"(2026년 11월 4주차 · 백업)",
          sub:"2026년 11월 4주차 (11.23 ~ 11.29) 백업 아카이브 · 조사 기준일 2026-11-23 · 당시 판본 요약 보관",
          title:"라온젠 · 더존케이 주간 건기식 시장조사 대시보드 (2026년 11월 4주차 · 백업)"},
