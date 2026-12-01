@@ -607,6 +607,7 @@ function monthPanelHTML(mk){
   +     '<div class="stat"><div class="k">달성률</div><div class="v" id="msRate">–</div></div>'
   +   '</div>'
   +   '<div class="bars" id="msBars"></div>'
+  +   '<p class="adj-note" id="msTip"></p>'
   +   '<details class="adj"><summary>금액 조정 · 이월 누적 / 월 목표 직접 입력</summary>'
   +     '<div class="adj-grid">'
   +       '<label>이월 누적 실적 (이 달 이전 주차)'
@@ -634,6 +635,10 @@ function updateMonthNums(){
   setText("msRate", s.rate==null ? "—" : s.rate.toFixed(1)+"%");
   var el=document.getElementById("msBars");
   if(el) el.innerHTML=barsHTML(mk);
+  var tip=document.getElementById("msTip");
+  if(tip) tip.textContent = s.target>0
+    ? ""
+    : "이 달 주차의 ‘주간 매출 계획’을 넣으면 월 목표가 자동으로 잡힙니다.";
 }
 
 /* ================= 시트 ================= */
@@ -732,7 +737,9 @@ function renderMain(){
     + '</div>';
 
   var planNote = n
-    ? '이번 주(<b>'+w.label+'</b>) 계획은 <a data-act="gotoPrev">'+(p?p.label+' 보고서':'전주 보고서')+'</a>의 ‘차주 업무 계획’에서 작성합니다. 아래 계획 칸은 <b>'+n.label+'</b> 계획입니다.'
+    ? (p
+        ? '아래 계획 칸은 <b>'+n.label+'</b> 계획입니다. <b>'+w.label+'</b> 계획은 <a data-act="gotoPrev">'+p.label+' 보고서</a>의 ‘차주 업무 계획’에 있습니다.'
+        : '아래 계획 칸은 <b>'+n.label+'</b> 계획입니다. '+w.label+' 계획은 이 범위 이전(47주차) 보고서에서 작성된 내용입니다.')
     : '다음 주차가 없습니다(2027년 12월 마지막 주).';
 
   h+=sheetHTML(w,"actual");
@@ -804,14 +811,25 @@ var SC_FIELDS=[
   {k:"important",label:"중요사항"},
   {k:"etc",      label:"기타"}
 ];
-function sideCardHTML(week, isPrev){
-  if(!week) return "";
-  var r=rec(week.id);
-  var hasActual = sumRev(r.actual.revenue) || TEXT_FIELDS.some(function(k){ return (r.actual[k]||"").trim(); });
-  var hasPlan = sumRev(r.plan.revenue) || TEXT_FIELDS.some(function(k){ return (r.plan[k]||"").trim(); });
-  var tab=sideTabs[week.id];
-  if(!tab) tab = (isPrev && hasPlan) ? "plan" : (hasActual ? "actual" : "plan");
-  var data=r[tab];
+function hasContent(r){
+  return !!r && (sumRev(r.revenue) || TEXT_FIELDS.some(function(k){ return (r[k]||"").trim(); }));
+}
+function sideRecord(reportId, mode){
+  var rw=WEEKS[IDX[reportId]];
+  if(!rw) return null;
+  if(mode==="actual") return rec(rw.id).actual;
+  var nw=WEEKS[IDX[reportId]+1];
+  return nw ? rec(nw.id).plan : null;
+}
+function sideCardHTML(report, isPrev){
+  if(!report) return "";
+  var actual=rec(report.id).actual;
+  var planWeek=WEEKS[IDX[report.id]+1]||null;
+  var planData=planWeek ? rec(planWeek.id).plan : null;
+  var tab=sideTabs[report.id];
+  if(!tab) tab = (isPrev && planData && hasContent(planData)) ? "plan" : (hasContent(actual) ? "actual" : "plan");
+  var data = tab==="actual" ? actual : (planData || blankRec());
+  var dataWeek = tab==="actual" ? report : planWeek;
   var rows=SC_FIELDS.map(function(f){
     var v=(data[f.k]||"").trim();
     var label=f.k==="proposal" ? (tab==="plan"?"제안서 예정":"제안서 완료")
@@ -821,26 +839,30 @@ function sideCardHTML(week, isPrev){
       + '<div class="sc-v'+(v?"":" empty")+'">'+(v?esc(v):"—")+'</div></div>';
   }).join("");
   var rev=sumRev(data.revenue);
+  var badge = tab==="actual"
+    ? report.label+" 실적"
+    : (planWeek ? planWeek.label+" 계획" : "계획") + (isPrev ? " · 이번 주" : "");
   return '<div class="side-card">'
     + '<div class="sc-head">'
-    +   '<div><span class="sc-week">'+week.label+' 보고서</span><span class="sc-period">'+week.short+'</span></div>'
+    +   '<div><span class="sc-week">'+report.label+' 보고서</span><span class="sc-period">'+report.short+'</span></div>'
     +   '<div class="sc-tabs">'
-    +     '<button type="button" data-side-tab="'+week.id+'" data-mode="actual" class="'+(tab==="actual"?"on":"")+'">실적</button>'
-    +     '<button type="button" data-side-tab="'+week.id+'" data-mode="plan" class="'+(tab==="plan"?"on":"")+'">계획</button>'
+    +     '<button type="button" data-side-tab="'+report.id+'" data-mode="actual" class="'+(tab==="actual"?"on":"")+'">실적</button>'
+    +     '<button type="button" data-side-tab="'+report.id+'" data-mode="plan" class="'+(tab==="plan"?"on":"")+'">계획</button>'
     +   '</div>'
     + '</div>'
-    + (tab==="plan" && isPrev ? '<span class="sc-sub">이 계획 = 이번 주 계획</span>' : '')
+    + '<span class="sc-sub">'+esc(badge)+'</span>'
     + '<div class="sc-body">'+rows+'</div>'
     + '<div class="sc-rev"><span>주간 매출</span><b>'+(rev?fmtM(rev):"—")+'</b></div>'
-    + '<div class="sc-foot"><button type="button" class="btn tiny" data-copy="'+week.id+'" data-copy-mode="'+tab+'">이 내용을 이번 주 실적에 복사</button></div>'
+    + '<div class="sc-foot"><button type="button" class="btn tiny" data-copy="'+report.id+'" data-copy-mode="'+tab+'">이 내용을 이번 주 실적에 복사</button></div>'
     + '</div>';
 }
 function renderSide(){
-  var w=curWeek(), p1=prevWeek(), p2=WEEKS[curIdx()-2]||null;
+  var p1=prevWeek(), p2=WEEKS[curIdx()-2]||null;
   var h='<div class="side-head"><h2>지난 기록 모아보기</h2>'
-    + '<p>전주·저번 주에 쓴 내용을 옆에 두고 이어서 씁니다. ‘실적 / 계획’을 눌러 바꿔 볼 수 있습니다.</p></div>';
+    + '<p>전주·저번 주에 쓴 실적과 계획을 옆에 두고 이어서 씁니다. ‘실적 / 계획’을 눌러 바꿔 볼 수 있습니다.</p></div>';
   if(!p1){
-    h+='<div class="side-empty">이 주차 앞에는 보고서가 없습니다. 처음 시작 주차입니다.</div>';
+    h+='<div class="side-empty">이 주차 앞에는 보고서가 없습니다. 처음 시작 주차입니다.'
+      + '<div style="margin-top:9px"><button type="button" class="btn tiny" data-goto-this="1">이번 주 보고서 열기</button></div></div>';
   }else{
     h+=sideCardHTML(p1, true);
     h+=sideCardHTML(p2, false);
@@ -961,12 +983,20 @@ document.getElementById("sideCol").addEventListener("click", function(e){
   }
   var cp=e.target.closest ? e.target.closest("[data-copy]") : null;
   if(cp){
-    copyIntoActual(cp.getAttribute("data-copy"), cp.getAttribute("data-copy-mode"));
+    copyIntoActual(sideRecord(cp.getAttribute("data-copy"), cp.getAttribute("data-copy-mode")));
+    return;
+  }
+  var go=e.target.closest ? e.target.closest("[data-goto-this]") : null;
+  if(go){
+    sel.weekId=currentWeekId();
+    var w=curWeek(), tk=mKey(todayUTC());
+    sel.month = inMonth(w,tk) ? tk : w.months[0].key;
+    renderAll();
   }
 });
 
-function copyIntoActual(fromWeekId, mode){
-  var src=rec(fromWeekId)[mode];
+function copyIntoActual(src){
+  if(!src){ toast("복사할 내용이 없습니다"); return; }
   var dst=rec(curWeek().id).actual;
   var hasText=TEXT_FIELDS.some(function(k){ return (dst[k]||"").trim(); });
   if(hasText && !confirm("이번 주 실적 칸에 이미 내용이 있습니다.\n복사하면 덮어씁니다. 계속할까요?")) return;
@@ -979,7 +1009,7 @@ function copyIntoActual(fromWeekId, mode){
 function copyPrevPlan(){
   var p=prevWeek();
   if(!p){ toast("전주 보고서가 없습니다"); return; }
-  copyIntoActual(p.id,"plan");
+  copyIntoActual(sideRecord(p.id, "plan"));
 }
 
 document.getElementById("btnToday").addEventListener("click", function(){
