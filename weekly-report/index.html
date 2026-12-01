@@ -213,7 +213,9 @@ td.val.money-auto.pos{color:#0B6B33}
   .topbar,.monthbar,.monthpanel,.hint,.sidecol,.side-toggle,.weeknav,.footnote,.toast,.errbar{display:none !important}
   .layout{display:block;margin:0;padding:0;max-width:none}
   .sheetcard{border:0;box-shadow:none;border-radius:0;margin:0}
-  .sheetcard + .sheetcard{page-break-before:always}
+  #mainCol section.sheetcard{page-break-before:always}
+  #mainCol section.sheetcard:first-of-type{page-break-before:auto}
+  .cell-input::placeholder,.money-input::placeholder{color:transparent}
   table.sheet col.c-label{width:34mm}
   td.sheet-title{font-size:15px;padding:8px}
   td.label{font-size:10px;padding:5px 3px}
