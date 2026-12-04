@@ -95,7 +95,7 @@ footer ul{padding-left:18px}
 .src{font-size:11.5px;line-height:1.75}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:6px 0 10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.bar{height:7px;border-radius:4px;background:#e9eef4;position:relative;min-width:44px}
+.bar{height:7px;border-radius:4px;background:#e9eef4;position:relative;min-width:34px}
 .bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--navy2)}
 @media (max-width:640px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -538,9 +538,9 @@ function cls(p){return p==='up'?'up':(p==='down'?'down':'flat');}
   tb.innerHTML = D.trend.rows.map(function(r){
     const cells=r.v.map(function(v){
       const w=Math.max(3,Math.min(100,v));
-      return '<td class="num"><div style="display:flex;align-items:center;gap:6px;justify-content:flex-end">'
-        + '<div class="bar" style="width:46px"><i style="width:'+w+'%"></i></div>'
-        + '<span>'+v+'</span></div></td>';
+      return '<td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">'
+        + '<div class="bar" style="width:34px"><i style="width:'+w+'%"></i></div>'
+        + '<span style="min-width:38px;text-align:right">'+v+'</span></div></td>';
     }).join('');
     return '<tr><td><b>'+esc(r.n)+'</b></td><td style="color:#6b7280;font-size:11px">'+setNames[r.set]+'</td>'+cells
       + '<td class="num '+cls(r.w.charAt(0)==='+'?'up':(r.w.charAt(0)==='−'?'down':'flat'))+'"><b>'+esc(r.w)+'</b></td>'
