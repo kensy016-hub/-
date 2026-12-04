@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파이버맥싱 포켓한입샐러드젤리6100 | B2B 3장 제안서 (PC·모바일 공유용)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .landscape-sheet {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .editable-field {
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .edit-mode .editable-field:hover {
+      background-color: rgba(248, 250, 252, 0.18);
+      box-shadow: inset 0 0 0 1px #94a3b8;
+    }
+    .edit-mode .editable-field:focus {
+      outline: none;
+      background-color: rgba(239, 246, 255, 0.96);
+      color: #0f172a !important;
+      box-shadow: inset 0 0 0 2px #3b82f6;
+    }
+
+    input.inline-num, input.inline-text, select.inline-select {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 2px 4px;
+      width: 100%;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .edit-mode input.inline-num:hover,
+    .edit-mode input.inline-text:hover,
+    .edit-mode select.inline-select:hover {
+      border-color: #cbd5e1;
+      background-color: #f8fafc;
+    }
+    .edit-mode input.inline-num:focus,
+    .edit-mode input.inline-text:focus,
+    .edit-mode select.inline-select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .landscape-sheet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0 !important;
+      }
+      .landscape-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .sheet-hidden-view {
+        display: block !important;
+      }
+      input, select {
+        border: none !important;
+        background: transparent !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.max-h-80{max-height:20rem}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-\[105px\]{min-width:105px}.min-w-\[110px\]{min-width:110px}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[165px\]{min-width:165px}.min-w-\[200px\]{min-width:200px}.min-w-\[240px\]{min-width:240px}.max-w-2xl{max-width:42rem}.max-w-\[1340px\]{max-width:1340px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-tl-md{border-top-left-radius:0.375rem}.rounded-tr-md{border-top-right-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-400\/30{border-color:rgb(52 211 153 / 0.3)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-900\/50{border-color:rgb(6 78 59 / 0.5)}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-teal-100{--tw-border-opacity:1;border-color:rgb(204 251 241 / var(--tw-border-opacity, 1))}.border-teal-400\/30{border-color:rgb(45 212 191 / 0.3)}.border-teal-900\/50{border-color:rgb(19 78 74 / 0.5)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/60{background-color:rgb(255 251 235 / 0.6)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/60{background-color:rgb(236 253 245 / 0.6)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/60{background-color:rgb(238 242 255 / 0.6)}.bg-indigo-50\/80{background-color:rgb(238 242 255 / 0.8)}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950{--tw-bg-opacity:1;background-color:rgb(30 27 75 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-50\/60{background-color:rgb(240 249 255 / 0.6)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-teal-50\/60{background-color:rgb(240 253 250 / 0.6)}.bg-teal-500\/20{background-color:rgb(20 184 166 / 0.2)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-950{--tw-gradient-from:#022c22 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-950{--tw-gradient-from:#042f2e var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 47 46 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-950{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e1b4b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-950{--tw-gradient-to:#022c22 var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-teal-950{--tw-gradient-to:#042f2e var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-200{--tw-text-opacity:1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-950{--tw-text-opacity:1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-100:hover{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:h-9{height:2.25rem}.sm\:w-48{width:12rem}.sm\:w-9{width:2.25rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:border-b-0{border-bottom-width:0px}.lg\:border-r{border-right-width:1px}.lg\:pb-0{padding-bottom:0px}.lg\:pr-3{padding-right:0.75rem}}</style></head>
+<body class="min-h-screen edit-mode">
+
+  <!-- TOPMOST SAVE LINE (맨 위 저장 라인) -->
+  <div class="no-print bg-slate-950 text-slate-200 border-b border-slate-800 px-3 sm:px-4 py-1.5 text-xs">
+    <div class="max-w-[1340px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1 font-semibold text-emerald-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hard-drive" class="lucide lucide-hard-drive w-3.5 h-3.5"><line x1="22" x2="2" y1="12" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" x2="6.01" y1="16" y2="16"></line><line x1="10" x2="10.01" y1="16" y2="16"></line></svg> 저장 라인
+        </span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span id="saveBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">자동 저장 ON</span>
+        <span id="lastSavedTime" class="text-[11px] text-slate-400">마지막 저장: 방금 전</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <input type="text" id="topSaveMemoInput" placeholder="버전 메모 입력" class="bg-slate-900 border border-slate-700 rounded-md px-2.5 py-1 text-xs text-white placeholder-slate-500 flex-1 sm:w-48 focus:outline-none focus:border-emerald-500">
+        <button type="button" id="topQuickSaveBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save w-3 h-3"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+          <span>즉시 저장</span>
+        </button>
+        <button type="button" id="topOpenHistoryBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-open" class="lucide lucide-folder-open w-3 h-3 text-sky-400"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>
+          <span>불러오기</span>
+        </button>
+        <button type="button" id="exportShareHtmlBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition" title="수정된 데이터가 담긴 PC/모바일 공유용 HTML 파일 저장">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" class="lucide lucide-share-2 w-3 h-3"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+          <span>공유용 HTML 저장</span>
+        </button>
+        <button type="button" id="resetSampleBtn" class="px-2 py-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Dashboard Toolbar -->
+  <header class="no-print sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-[1340px] mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-600 flex items-center justify-center font-bold text-white shadow-inner text-xs sm:text-sm">
+          FM
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight">신규제품 B2B 제안양식 대시보드 (3장)</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">1. 시장현황 트렌드 · 2. 소재강점 및 제품설명 · 3. 판매제안/수식/판단의견 (PC·모바일 반응형)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- 3-Page View Tabs -->
+        <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700 text-[11px] sm:text-xs overflow-x-auto max-w-full">
+          <button type="button" data-view="all" class="view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium bg-indigo-600 text-white whitespace-nowrap">전체 3장</button>
+          <button type="button" data-view="page1" class="view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium text-slate-300 hover:text-white whitespace-nowrap">1장: 시장·트렌드</button>
+          <button type="button" data-view="page2" class="view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium text-slate-300 hover:text-white whitespace-nowrap">2장: 소재·제품</button>
+          <button type="button" data-view="page3" class="view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium text-slate-300 hover:text-white whitespace-nowrap">3장: 제안·수식</button>
+        </div>
+
+        <button type="button" id="toggleEditBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" class="lucide lucide-pencil w-3.5 h-3.5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+          <span id="editModeLabel">편집 ON</span>
+        </button>
+
+        <button type="button" id="openImportBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-spreadsheet" class="lucide lucide-file-spreadsheet w-3.5 h-3.5 text-amber-400"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg>
+          <span class="hidden sm:inline">견적·원료 붙여넣기</span>
+          <span class="sm:hidden">붙여넣기</span>
+        </button>
+
+        <button type="button" id="saveHistoryBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save w-3.5 h-3.5"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+          <span class="hidden sm:inline">히스토리 저장</span>
+        </button>
+        <button type="button" id="openHistoryBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" class="lucide lucide-history w-3.5 h-3.5 text-sky-400"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+          <span>(<span id="historyCount">0</span>)</span>
+        </button>
+
+        <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700">
+          <button type="button" id="exportExcelBtn" class="flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium text-emerald-300 hover:bg-slate-700 transition" title="Excel(.xlsx) 저장">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sheet" class="lucide lucide-sheet w-3.5 h-3.5"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="3" x2="21" y1="15" y2="15"></line><line x1="9" x2="9" y1="9" y2="21"></line><line x1="15" x2="15" y1="9" y2="21"></line></svg>
+            <span>Excel</span>
+          </button>
+          <button type="button" id="exportPdfBtn" class="flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium text-rose-300 hover:bg-slate-700 transition" title="가로형 PDF 파일 바로 다운로드">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-down" class="lucide lucide-file-down w-3.5 h-3.5"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg>
+            <span>PDF</span>
+          </button>
+          <button type="button" id="printDashboardBtn" class="flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium text-slate-200 hover:bg-slate-700 transition" title="대시보드 그대로 인쇄">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="printer" class="lucide lucide-printer w-3.5 h-3.5"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
+            <span>인쇄</span>
+          </button>
+          <button type="button" id="exportPptBtn" class="flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium text-orange-300 hover:bg-slate-700 transition" title="PowerPoint(.pptx) 저장">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="presentation" class="lucide lucide-presentation w-3.5 h-3.5"><path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="m7 21 5-5 5 5"></path></svg>
+            <span>PPT</span>
+          </button>
+        </div>
+
+        <button type="button" id="openEmailBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail w-3.5 h-3.5"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          <span>이메일</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="print-container max-w-[1340px] mx-auto px-3 sm:px-4 py-5 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: 시장현황 트렌드 (쿠파일럿 · PPL · 주간 연관키워드)  -->
+    <!-- ========================================================= -->
+    <section id="sheetPage1" class="landscape-sheet">
+      <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/50">
+        <div class="space-y-1 flex-1 min-w-[240px]">
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30">PAGE 01 · 시장현황 &amp; 트렌드 분석</span>
+            <span class="editable-field px-1.5 py-0.5" data-bind="p1.date" contenteditable="true">2026.12.04</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight editable-field px-1 -mx-1" data-bind="p1.productName" contenteditable="true">파이버맥싱 포켓한입샐러드젤리 6100 (25g × 14포 / 1set)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 editable-field px-1 -mx-1" data-bind="p1.conceptSummary" contenteditable="true">"샐러드 6접시 3초면 끝!" — 2026 메가트렌드 '파이버맥싱(Fibermaxxing)' 기반 식이섬유 6,100mg 고함량 식전·일상 관리 젤리</p>
+        </div>
+
+        <!-- Header KPI Cards (with Dropdown Channel Selector!) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto text-center">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg px-2.5 py-2 min-w-[165px]">
+            <div class="text-[10px] text-emerald-200 uppercase mb-1 editable-field" data-bind="p1.channelLabel" contenteditable="true">타깃 유통 채널 (선택)</div>
+            <select id="targetChannelSelect" class="w-full bg-slate-900/90 text-white text-xs font-bold border border-emerald-400/40 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+              <option value="B2B · 쿠팡 · 홈쇼핑">B2B · 쿠팡 · 홈쇼핑</option>
+              <option value="쿠팡 로켓배송 / 그로스">쿠팡 로켓배송 / 그로스</option>
+              <option value="홈쇼핑 (TV · T커머스)">홈쇼핑 (TV · T커머스)</option>
+              <option value="올리브영 · H&amp;B 스토어">올리브영 · H&amp;B 스토어</option>
+              <option value="자사몰 · 인플루언서 공구">자사몰 · 인플루언서 공구</option>
+              <option value="백화점 · 대형마트 · 편의점">백화점 · 대형마트 · 편의점</option>
+              <option value="약국 · 병의원 · 웰니스샵">약국 · 병의원 · 웰니스샵</option>
+              <option value="해외수출 · 글로벌 역직구">해외수출 · 글로벌 역직구</option>
+            </select>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-2 min-w-[130px]">
+            <div class="text-[10px] text-emerald-200 uppercase editable-field" data-bind="p1.priceLabel" contenteditable="true">쿠팡 추천/벤치마크가</div>
+            <div class="text-xs sm:text-sm font-bold text-amber-300 mt-1 editable-field" data-bind="p1.targetPrice" contenteditable="true">26,700~27,870원</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-2 min-w-[125px]">
+            <div class="text-[10px] text-emerald-200 uppercase editable-field" data-bind="p1.specLabel" contenteditable="true">핵심 스펙 우위</div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-300 mt-1 editable-field" data-bind="p1.certification" contenteditable="true">식이섬유 6,100mg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 1 Main 3-Column Market & Trend Grid -->
+      <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-3 gap-4 bg-slate-50/60">
+
+        <!-- Col 1: 2026 시장 메가트렌드 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flame" class="lucide lucide-flame w-3.5 h-3.5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+                </span>
+                <h3 class="font-bold text-xs sm:text-sm text-slate-900">1. 2026 파이버맥싱 메가트렌드</h3>
+              </div>
+              <span class="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Macro Trend</span>
+            </div>
+            <div class="space-y-2.5 text-xs leading-relaxed text-slate-700">
+              <div class="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100">
+                <div class="font-bold text-emerald-950 mb-0.5 editable-field" data-bind="p1.t1Title" contenteditable="true">단백질·제로슈거 다음은 '식이섬유(파이버맥싱)'</div>
+                <p class="editable-field" data-bind="p1.t1Desc" contenteditable="true">국내 식이섬유 구매 언급량이 2025년 대비 29.5% 급증(35.8만 건). "체중 감량은 위고비로, 체중 유지는 파이버맥싱으로" 흐름 속 장건강·혈당관리·포만감 수요가 폭발 중입니다.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-teal-50/60 border border-teal-100">
+                <div class="font-bold text-teal-950 mb-0.5 editable-field" data-bind="p1.t2Title" contenteditable="true">'양(量)'에서 '질(質)'로 — 트리플 식이섬유 믹싱</div>
+                <p class="editable-field" data-bind="p1.t2Desc" contenteditable="true">단순 1종 섬유질이 아닌 수용성(난소화성말토덱스트린)+불용성(치아씨드)+프리바이오틱스(프락토올리고당) 복합 배합 제품이 시장을 주도하고 있습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <span>트렌드 핵심</span>
+            <span class="font-semibold text-emerald-700 editable-field" data-bind="p1.tFooter" contenteditable="true">파이버맥싱 검색 7일 +45% 급증</span>
+          </div>
+        </div>
+
+        <!-- Col 2: 쿠파일럿 실측 & PPL 현황 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-3.5 h-3.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                </span>
+                <h3 class="font-bold text-xs sm:text-sm text-slate-900">2. 쿠파일럿 실측 &amp; PPL 현황</h3>
+              </div>
+              <span class="text-[10px] font-medium text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Coupilot &amp; PPL</span>
+            </div>
+            <div class="space-y-2.5 text-xs leading-relaxed text-slate-700">
+              <div class="p-2.5 rounded-lg bg-sky-50/60 border border-sky-100">
+                <div class="font-bold text-sky-950 mb-0.5 editable-field" data-bind="p1.mktTitle1" contenteditable="true">샐러드젤리 TOP 10 매출 9.1억 · 전환율 5.35%</div>
+                <p class="editable-field" data-bind="p1.mktDesc1" contenteditable="true">쿠파일럿 기준 '샐러드젤리' 월 8,740회(유튜브 2026.06 주 4,084배↑), TOP 10 28일 평균 매출 9,135만원(최대 4.9억). 로켓 전환율 6.7%, 그로스 평균매출 1.2억 기록.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-indigo-50/60 border border-indigo-100">
+                <div class="font-bold text-indigo-950 mb-0.5 editable-field" data-bind="p1.mktTitle2" contenteditable="true">TV 예능(전참시)·유튜브 숏폼 PPL 시너지</div>
+                <p class="editable-field" data-bind="p1.mktDesc2" contenteditable="true">쿠팡 1~5위 제품이 TV PPL 효과로 28일 18,306개 판매 중. '파이버맥싱' 키워드는 월 22,540회에도 경쟁강도 '보통'이라 신규 진입 시 상위 노출에 매우 유리합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <span>핵심 PPL 후킹</span>
+            <span class="font-semibold text-sky-700 editable-field" data-bind="p1.mktHook" contenteditable="true">"식전 3초 파이버맥싱 · 샐러드 대신 한입 젤리"</span>
+          </div>
+        </div>
+
+        <!-- Col 3: 타깃 소비자 & 홈쇼핑/쿠팡 벤치마크 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="lucide lucide-users w-3.5 h-3.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+                <h3 class="font-bold text-xs sm:text-sm text-slate-900">3. 타깃 소비자 &amp; 채널 시세</h3>
+              </div>
+              <span class="text-[10px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Target &amp; Price</span>
+            </div>
+            <div class="space-y-2.5 text-xs leading-relaxed text-slate-700">
+              <div class="p-2.5 rounded-lg bg-amber-50/70 border border-amber-100">
+                <div class="font-bold text-amber-950 mb-0.5 editable-field" data-bind="p1.mktTitle3" contenteditable="true">핵심 구매층: 여성 85~89% · 4050세대 79%</div>
+                <p class="editable-field" data-bind="p1.mktDesc3" contenteditable="true">50대(47%)·40대(32%) 여성이 압도적 비중을 차지해 쿠팡 로켓·그로스뿐만 아니라 TV홈쇼핑·공동구매 채널과 타깃 적합도가 매우 높습니다.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 mb-0.5 editable-field" data-bind="p1.hsTitle1" contenteditable="true">경쟁사 시세 (14포 25,900~33,930원)</div>
+                <p class="editable-field" data-bind="p1.hsDesc1" contenteditable="true">메디슨벨 쿠팡 27,870원, 비타민마을 3박스 69,900원 / 홈쇼핑 4박스 82,780원 형성. 쿠파일럿 추천가(26,700~27,700원) 기준 예상 마진율 44.9~66.2%.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <span>시장 기회</span>
+            <span class="font-semibold text-amber-700 editable-field" data-bind="p1.hsUsp" contenteditable="true">6,100mg 스펙 우위 + 고마진 B2B 진입</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Coupilot & ItemScout Weekly Keyword Strip -->
+      <div class="px-4 sm:px-5 pb-4 bg-slate-50/60">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center text-xs">
+          <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-100 pb-2 lg:pb-0 lg:pr-3">
+            <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5 text-[11.5px]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" class="lucide lucide-bar-chart-3 w-3.5 h-3.5 text-indigo-600"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+              쿠파일럿 실측 요약 (28일 TOP10 · 최근 주간 추이)
+            </div>
+            <p class="text-[11px] text-slate-600 leading-snug editable-field" data-bind="p1.coupilotSummary" contenteditable="true">• 샐러드젤리: 월 8,740회 | 합산 9.1억(평균 9,135만) | 전환 5.35%(로켓 6.7%)  • 식이섬유젤리: 월 2,100회(11월 3.1배↑) | 합산 6.1억 | 로켓 전환 8.3%  • 파이버맥싱: 월 22,540회(7일 +45%↑) | 경쟁 '보통' · 추천가 27,700원</p>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5 text-[11.5px]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hash" class="lucide lucide-hash w-3.5 h-3.5 text-emerald-600"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+              최근 주단위 연관키워드 (쿠파일럿 · 아이템스카우트 SEO/상품명 활용)
+            </div>
+            <div class="space-y-1 text-[11px] text-slate-700">
+              <div class="editable-field px-1 -mx-1" data-bind="p1.weeklyKw1" contenteditable="true">[파이버맥싱 계열] 푸드올로지(47,500) · 파이버 맥싱(23,130) · 지중해오일만클렌즈(4,080) · 마시는파이버맥스 · 파이버맥싱30g식이섬유</div>
+              <div class="editable-field px-1 -mx-1" data-bind="p1.weeklyKw2" contenteditable="true">[샐러드·식이섬유 젤리 계열] 샐러드 젤리(8,740) · 한입샐러드 젤리(2,410) · 쾌변젤리(590) · 푸딩젤리(310) · 샐러드 젤리스틱 · 야채 식이섬유 젤리</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-slate-700">출처:</span>
+          <a href="https://www.coupilot.net/report?keyword=%ED%8C%8C%EC%9D%B4%EB%B2%84%EB%A7%A5%EC%8B%B1" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">쿠파일럿(파이버맥싱)</a> ·
+          <a href="https://www.coupilot.net/report?keyword=%EC%83%90%EB%9F%AC%EB%93%9C%EC%A0%A4%EB%A6%AC" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">쿠파일럿(샐러드젤리)</a> ·
+          <a href="https://www.tapacross.co.kr/datamarketdetail?productId=213" target="_blank" rel="noopener" class="text-emerald-700 hover:underline">TAPACROSS 2026</a> ·
+          <a href="https://www.coupang.com/vp/products/9568389781" target="_blank" rel="noopener" class="text-emerald-700 hover:underline">쿠팡 유사제품</a>
+        </div>
+        <span class="text-slate-400">Page 1 / 3 · 시장현황 트렌드</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: 소재강점 및 제품 설명 (핵심원료 · 15종 배합표 · 시연) -->
+    <!-- ========================================================= -->
+    <section id="sheetPage2" class="landscape-sheet">
+      <div class="bg-gradient-to-r from-teal-950 via-slate-900 to-emerald-950 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-teal-900/50">
+        <div class="space-y-1 flex-1 min-w-[240px]">
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-teal-300">
+            <span class="px-2 py-0.5 rounded bg-teal-500/20 border border-teal-400/30">PAGE 02 · 소재강점 및 제품 상세 스펙</span>
+            <span class="editable-field px-1.5 py-0.5" data-bind="p2spec.maker" contenteditable="true">제조사: 농업회사법인㈜힐링팜</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight editable-field px-1 -mx-1" data-bind="p2spec.title" contenteditable="true">포켓한입샐러드젤리 6100 — 소재 강점 및 원료 배합 설계서</h2>
+          <p class="text-xs sm:text-sm text-slate-300 editable-field px-1 -mx-1" data-bind="p2spec.subtitle" contenteditable="true">식품유형: 캔디류 · 제형: 삼방파우치 · 내용량: 25g × 14포(350g)/set · 섭취량: 1일 1회, 1회 1포(식이섬유 6,100mg)</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center w-full lg:w-auto">
+          <div class="bg-white/10 border border-white/15 rounded-lg px-3 py-2 min-w-[105px]">
+            <div class="text-[10px] text-teal-200">1포 단위중량</div>
+            <div class="text-xs sm:text-sm font-bold text-white mt-0.5 editable-field" data-bind="p2spec.unitWeight" contenteditable="true">25,000 mg</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-lg px-3 py-2 min-w-[105px]">
+            <div class="text-[10px] text-teal-200">1포 원료비</div>
+            <div class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 editable-field" data-bind="p2spec.pouchMatCost" contenteditable="true">129원 / 포</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-lg px-3 py-2 min-w-[105px]">
+            <div class="text-[10px] text-teal-200">1set 원료비(14포)</div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-300 mt-0.5 editable-field" data-bind="p2spec.setMatCost" contenteditable="true">1,809원 / set</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50/60">
+        <!-- Left (5 cols): 핵심 소재 강점 & 제형/시연 포인트 -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="leaf" class="lucide lucide-leaf w-3.5 h-3.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                </span>
+                <h3 class="font-bold text-xs sm:text-sm text-slate-900">핵심 소재 강점 3대 포인트</h3>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs leading-relaxed text-slate-700">
+              <div class="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100">
+                <div class="font-bold text-emerald-950 mb-0.5 editable-field" data-bind="p1.ingTitle1" contenteditable="true">화이바솔-2 (난소화성말토덱스트린 28.71%)</div>
+                <p class="editable-field" data-bind="p1.ingDesc1" contenteditable="true">수용성 식이섬유 핵심 원료로 식후 혈당 상승 억제·배변활동 원활 컨셉에 부합하며, 1포 6,100mg 고함량으로 시중 6,000mg 제품 대비 스펙 우위를 확보했습니다.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-teal-50/60 border border-teal-100">
+                <div class="font-bold text-teal-950 mb-0.5 editable-field" data-bind="p1.ingTitle2" contenteditable="true">알룰로스시럽 (13.0%) + 효소처리스테비아 (0.9%)</div>
+                <p class="editable-field" data-bind="p1.ingDesc2" contenteditable="true">설탕 대신 제로 칼로리 대체 감미료인 알룰로스와 스테비아를 배합해 당류 부담 없는 달콤한 사과·키위맛 젤리 제형을 구현합니다.</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 mb-0.5 editable-field" data-bind="p1.ingTitle3" contenteditable="true">치아씨드 (1.5%) + 27종 과일야채혼합농축분말</div>
+                <p class="editable-field" data-bind="p1.ingDesc3" contenteditable="true">불용성 식이섬유·포만감의 치아씨드와 27종 과일야채·프락토올리고당·복합황금추출물을 더해 '수용성+불용성+프리바이오틱스' 파이버믹싱을 완성했습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm text-xs space-y-2">
+            <div class="font-bold text-slate-900 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-3.5 h-3.5 text-amber-600"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> 제품 제형 · 홈쇼핑/SNS 시연 강점
+            </div>
+            <p class="text-slate-600 leading-relaxed editable-field" data-bind="p1.hsDesc2" contenteditable="true">삼방파우치 휴대성과 치아씨드가 콕콕 박힌 탱글한 젤리 단면, 상큼한 키위·사과 맛으로 '맛있는 식이섬유 루틴'을 화면으로 직관적 소구 가능합니다.</p>
+            <div class="p-2.5 rounded-lg bg-amber-50/60 border border-amber-100 text-[11px] text-slate-700">
+              <span class="font-bold text-amber-900">부자재 구성 (소계 898원/set):</span>
+              <span class="editable-field" data-bind="p2.formulaNote" contenteditable="true">삼면파우치(37원×14=518원) + 단케이스 14포입(280원) + 카톤 20개입(1,800원/20=90원) + 마감스티커(10원)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (7 cols): 1. 성분 및 배합비율 전체 15종 표 -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" class="lucide lucide-layers w-4 h-4"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>
+                </span>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">성분 및 배합비율 상세표 (투입량 총 2,394kg · 91,000포 기준)</h3>
+                  <p class="text-[11px] text-slate-500">배합비율 합계: <span id="totalFormulaPct" class="font-bold text-emerald-700">100.000%</span> (클릭해 수정 가능)</p>
+                </div>
+              </div>
+              <button type="button" id="addIngredientRowBtn" class="no-print text-[11px] px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium border border-emerald-200 transition">
+                + 원료 추가
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-left">
+                    <th class="py-1.5 px-2 rounded-tl-md font-semibold">원료명</th>
+                    <th class="py-1.5 px-2 font-semibold w-20 text-right">비율(%)</th>
+                    <th class="py-1.5 px-2 font-semibold w-20 text-right">함량(mg)</th>
+                    <th class="py-1.5 px-2 font-semibold w-20 text-right">원료(set)</th>
+                    <th class="no-print py-1.5 px-1 rounded-tr-md w-7"></th>
+                  </tr>
+                </thead>
+                <tbody id="ingredientTableBody" class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="0" data-ing-key="name" class="inline-text font-medium text-slate-900" value="화이바솔-2(난소화성말토덱스트린)">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="0" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="28.71">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="0" data-ing-key="mg" class="inline-num text-right text-slate-600" value="7178">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="0" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="744">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="0" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="1" data-ing-key="name" class="inline-text font-medium text-slate-900" value="알룰로스시럽">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="1" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="13">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="1" data-ing-key="mg" class="inline-num text-right text-slate-600" value="3250">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="1" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="201">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="1" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="2" data-ing-key="name" class="inline-text font-medium text-slate-900" value="푸드겔">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="2" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="2.1">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="2" data-ing-key="mg" class="inline-num text-right text-slate-600" value="525">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="2" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="447">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="2" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="3" data-ing-key="name" class="inline-text font-medium text-slate-900" value="치아씨드">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="3" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="1.5">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="3" data-ing-key="mg" class="inline-num text-right text-slate-600" value="375">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="3" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="81">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="3" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="4" data-ing-key="name" class="inline-text font-medium text-slate-900" value="효소처리스테비아">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="4" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.9">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="4" data-ing-key="mg" class="inline-num text-right text-slate-600" value="225">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="4" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="87">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="4" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="5" data-ing-key="name" class="inline-text font-medium text-slate-900" value="키위향">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="5" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="1.5">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="5" data-ing-key="mg" class="inline-num text-right text-slate-600" value="375">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="5" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="197">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="5" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="6" data-ing-key="name" class="inline-text font-medium text-slate-900" value="무수구연산">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="6" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.8">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="6" data-ing-key="mg" class="inline-num text-right text-slate-600" value="200">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="6" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="6">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="6" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="7" data-ing-key="name" class="inline-text font-medium text-slate-900" value="사과향">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="7" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.3">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="7" data-ing-key="mg" class="inline-num text-right text-slate-600" value="75">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="7" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="39">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="7" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="8" data-ing-key="name" class="inline-text font-medium text-slate-900" value="27종과일야채혼합농축분말">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="8" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.01">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="8" data-ing-key="mg" class="inline-num text-right text-slate-600" value="3">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="8" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="1">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="8" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="9" data-ing-key="name" class="inline-text font-medium text-slate-900" value="구연산삼나트륨">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="9" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.45">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="9" data-ing-key="mg" class="inline-num text-right text-slate-600" value="113">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="9" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="3">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="9" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="10" data-ing-key="name" class="inline-text font-medium text-slate-900" value="복합황금추출물">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="10" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.01">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="10" data-ing-key="mg" class="inline-num text-right text-slate-600" value="3">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="10" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="2">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="10" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="11" data-ing-key="name" class="inline-text font-medium text-slate-900" value="사과농축액">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="11" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.01">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="11" data-ing-key="mg" class="inline-num text-right text-slate-600" value="3">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="11" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="0">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="11" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="12" data-ing-key="name" class="inline-text font-medium text-slate-900" value="키위농축액">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="12" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.01">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="12" data-ing-key="mg" class="inline-num text-right text-slate-600" value="3">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="12" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="0">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="12" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="13" data-ing-key="name" class="inline-text font-medium text-slate-900" value="프락토올리고당">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="13" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="0.001">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="13" data-ing-key="mg" class="inline-num text-right text-slate-600" value="0">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="13" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="0">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="13" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="14" data-ing-key="name" class="inline-text font-medium text-slate-900" value="정제수">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="14" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="50.699">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="14" data-ing-key="mg" class="inline-num text-right text-slate-600" value="12675">
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="14" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="0">
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="14" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>* 1포당 식이섬유 6,100mg (난소화성말토덱스트린 + 치아씨드 + 27종 과일야채혼합농축분말 + 프락토올리고당)</span>
+        <span class="text-slate-400">Page 2 / 3 · 소재강점 및 제품 설명</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: 판매제안 및 수식, 그 외 판단의견 강점               -->
+    <!-- ========================================================= -->
+    <section id="sheetPage3" class="landscape-sheet">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-slate-700">
+        <div class="space-y-1 flex-1 min-w-[240px]">
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/30">PAGE 03 · 판매제안 · 수식 · 판단의견</span>
+            <span class="editable-field px-1.5 py-0.5" data-bind="p2.docNo" contenteditable="true">견적기준: 힐링팜 (2026-11-30) · 유효 30일</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight editable-field px-1 -mx-1" data-bind="p2.proposalTitle" contenteditable="true">[B2B 판매제안서] 파이버맥싱 포켓한입샐러드젤리 6100 공급·마진 제안</h2>
+          <p class="text-xs sm:text-sm text-slate-300 editable-field px-1 -mx-1" data-bind="p2.proposalSubtitle" contenteditable="true">제안사: (주)더존케이 · 제조사: 농업회사법인(주)힐링팜 · 규격: 25g × 14포 / 1set (91,000포 · 수율 95%)</p>
+        </div>
+
+        <!-- 4 Editable KPI Cards (Labels Editable + Unit Cost Directly Editable!) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center w-full lg:w-auto">
+          <div class="bg-white/10 border border-amber-400/40 rounded-lg px-2.5 py-1.5 min-w-[115px]">
+            <div class="text-[10px] text-amber-200 editable-field" data-bind="p3.kpiLabel1" contenteditable="true">SET당 원가(수정가능)</div>
+            <div class="flex items-center justify-center gap-0.5 mt-0.5">
+              <input type="number" id="inputUnitCostOverride" step="10" min="0" class="w-20 bg-slate-900/80 border border-amber-400/50 rounded px-1.5 py-0.5 text-right text-xs sm:text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400" value="4400">
+              <span class="text-xs font-bold text-slate-200">원</span>
+            </div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 min-w-[115px]">
+            <div class="text-[10px] text-slate-300 editable-field" data-bind="p3.kpiLabel2" contenteditable="true">총 발주금액(VAT별도)</div>
+            <div id="kpiTotalCost" class="text-xs sm:text-sm font-bold text-amber-300 mt-1">28,600,000원</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 min-w-[105px]">
+            <div class="text-[10px] text-slate-300 editable-field" data-bind="p3.kpiLabel3" contenteditable="true">당사 B2B 마진율</div>
+            <div id="kpiMarginRate" class="text-xs sm:text-sm font-bold text-emerald-300 mt-1">55.6%</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 min-w-[110px]">
+            <div class="text-[10px] text-slate-300 editable-field" data-bind="p3.kpiLabel4" contenteditable="true">바이어 예상 마진율</div>
+            <div id="kpiBuyerMarginRate" class="text-xs sm:text-sm font-bold text-sky-300 mt-1">42.6%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50/60">
+        <!-- Left (6 cols): 제조 견적 내역 -->
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="receipt" class="lucide lucide-receipt w-4 h-4"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 17.5v-11"></path></svg>
+                </span>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">제조 견적 내역 (6,500 set 기준 · VAT별도)</h3>
+                  <p class="text-[11px] text-slate-500">항목 수정 시 위 SET당 원가와 총 발주금액이 자동 연동됩니다</p>
+                </div>
+              </div>
+              <button type="button" id="addQuoteRowBtn" class="no-print text-[11px] px-2.5 py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium border border-indigo-200 transition">
+                + 견적 항목 추가
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-left">
+                    <th class="py-1.5 px-2 rounded-tl-md font-semibold">항목</th>
+                    <th class="py-1.5 px-2 font-semibold">세부 내역</th>
+                    <th class="py-1.5 px-2 font-semibold w-20 text-right">SET단가</th>
+                    <th class="py-1.5 px-2 font-semibold w-16 text-right">수량</th>
+                    <th class="py-1.5 px-2 font-semibold w-24 text-right">금액(원)</th>
+                    <th class="no-print py-1.5 px-1 rounded-tr-md w-6"></th>
+                  </tr>
+                </thead>
+                <tbody id="quoteTableBody" class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="0" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="원료비용">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="0" data-qt-key="spec" class="inline-text text-slate-600" value="15종 배합 원료 (포당 129원)">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="0" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="1809">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="0" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="0">
+                11,758,500원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="0" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="1" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="부자재비용">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="1" data-qt-key="spec" class="inline-text text-slate-600" value="삼면파우치+단케이스+카톤+스티커">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="1" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="898">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="1" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="1">
+                5,837,000원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="1" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="2" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="제조비용">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="2" data-qt-key="spec" class="inline-text text-slate-600" value="삼방파우치 충진·포장 (91,000포)">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="2" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="1509">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="2" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="2">
+                9,808,500원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="2" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="3" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="일반관리비용">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="3" data-qt-key="spec" class="inline-text text-slate-600" value="1회 운반비, (자품)검사성적서 비용">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="3" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="100">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="3" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="3">
+                650,000원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="3" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="4" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="기업이윤">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="4" data-qt-key="spec" class="inline-text text-slate-600" value="제조사 이윤">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="4" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="86">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="4" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="4">
+                559,000원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="4" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="5" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="NEGO 할인조정">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="5" data-qt-key="spec" class="inline-text text-slate-600" value="최종 NEGO 단가(4,400원/set) 맞춤">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="5" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="-2">
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="5" data-qt-key="qty" class="inline-num text-right text-slate-700" value="6500">
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="5">
+                -13,000원
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="5" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+            <span class="font-bold text-slate-800">제조사 특약 (비고):</span>
+            <span class="editable-field" data-bind="p2.timeline" contenteditable="true">수지목형비 1회(약 30만원)·필름동판비(1도당 약 25만원) 별도 / 공인기관검사비 1회 무상 / 결제: 발주시 50%, 납기 전(후) 50% / 필름재고 0.9롤</span>
+          </div>
+        </div>
+
+        <!-- Right (6 cols): B2B 공급가 · 판매가 수식 시뮬레이터 (모든 라벨 텍스트 수정 가능!) -->
+        <div class="lg:col-span-6 bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 shadow-sm flex flex-col justify-between space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-indigo-200/70 pb-2">
+            <span class="font-bold text-sm text-indigo-950 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders-horizontal" class="lucide lucide-sliders-horizontal w-4 h-4 text-indigo-600"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>
+              B2B 판매제안 &amp; 마진 수식 시뮬레이터
+            </span>
+            <span class="text-[11px] text-indigo-700 font-medium">라벨명·숫자 모두 수정 가능</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1 editable-field" data-bind="p3.lblMoq" contenteditable="true">발주수량 (set)</label>
+              <input type="number" id="inputMoq" min="1" step="100" class="inline-num font-bold text-blue-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-right" value="6500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1 editable-field" data-bind="p3.lblSupply" contenteditable="true">B2B 제안 공급가 (원)</label>
+              <input type="number" id="inputSupplyPrice" min="0" step="100" class="inline-num font-bold text-blue-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-right" value="9900">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1 editable-field" data-bind="p3.lblRetail" contenteditable="true">쿠팡/소비자 판매가 (원)</label>
+              <input type="number" id="inputRetailPrice" min="0" step="100" class="inline-num font-bold text-blue-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-right" value="27800">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1 editable-field" data-bind="p3.lblFee" contenteditable="true">플랫폼 수수료 (%)</label>
+              <input type="number" id="inputFeeRate" min="0" max="90" step="0.5" class="inline-num font-bold text-blue-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-right" value="11">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1 editable-field" data-bind="p3.lblLogistics" contenteditable="true">택배·물류비 (원/set)</label>
+              <input type="number" id="inputLogisticsCost" min="0" step="100" class="inline-num font-bold text-blue-700 bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-right" value="3000">
+            </div>
+            <div class="bg-white/70 rounded-lg border border-indigo-200 px-2.5 py-1.5 flex flex-col justify-center">
+              <div class="text-[10px] text-slate-500 editable-field" data-bind="p3.lblPerPouch" contenteditable="true">1포(25g)당 소비자가</div>
+              <div id="kpiPerPouchRetail" class="font-bold text-slate-800 text-xs sm:text-sm">1,986원 / 포</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="bg-white rounded-lg border border-indigo-200 px-3 py-2">
+              <div class="text-[10px] text-slate-500 editable-field" data-bind="p3.lblOutProfit" contenteditable="true">당사 B2B 개당 이익</div>
+              <div id="kpiProfitPerUnit" class="font-bold text-emerald-700 text-sm">+5,500원</div>
+            </div>
+            <div class="bg-white rounded-lg border border-indigo-200 px-3 py-2">
+              <div class="text-[10px] text-slate-500 editable-field" data-bind="p3.lblOutTotalProfit" contenteditable="true">당사 예상 총이익 (MOQ)</div>
+              <div id="kpiTotalSellerProfit" class="font-bold text-emerald-700 text-sm">+35,750,000원</div>
+            </div>
+            <div class="bg-white rounded-lg border border-indigo-200 px-3 py-2">
+              <div class="text-[10px] text-slate-500 editable-field" data-bind="p3.lblOutBuyerProfit" contenteditable="true">바이어(쿠팡) 개당 순익</div>
+              <div id="kpiBuyerProfit" class="font-bold text-sky-700 text-sm">+11,842원</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3 Bottom: 판매제안 패키지 + 그 외 판단의견 및 강점 -->
+      <div class="px-4 sm:px-5 pb-5 bg-slate-50/60">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div>
+            <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package-check" class="lucide lucide-package-check w-3.5 h-3.5 text-emerald-600"><path d="m16 16 2 2 4-4"></path><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line></svg> B2B 채널별 판매 제안 패키지
+            </div>
+            <p class="text-slate-600 leading-relaxed editable-field" data-bind="p2.bundlePlan" contenteditable="true">[쿠팡/온라인 벤더] 1set(14포) 27,800원대 / [홈쇼핑·공동구매] 3set(42포) 69,900원 · 4set(56포) 82,780원 번들 공급 제안</p>
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lightbulb" class="lucide lucide-lightbulb w-3.5 h-3.5 text-indigo-600"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> 그 외 판단의견 (리스크 및 실행 전략)
+            </div>
+            <p class="text-slate-600 leading-relaxed editable-field" data-bind="p3.judgmentOpinion" contenteditable="true">1) '파이버맥싱' 키워드는 경쟁강도 '보통'으로 초기 SEO 선점 효과 극대화 가능 2) 4050 여성 타깃 맞춰 식전 혈당·장건강 이중 소구 및 PPL 연계 권장 3) 필름재고 0.9롤 활용으로 초도 리드타임 단축.</p>
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" class="lucide lucide-award w-3.5 h-3.5 text-amber-600"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg> 최종 강점 요약 &amp; Next Step
+            </div>
+            <p class="text-slate-600 leading-relaxed editable-field" data-bind="p2.conclusion" contenteditable="true">시중 6,000mg 대비 식이섬유 6,100mg 스펙 우위 및 SET당 4,400원 NEGO 원가 확보. 바이어 마진 40% 이상 설계 가능하여 쿠팡·홈쇼핑 동시 입점 제안.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>* 견적 기준: 농업회사법인㈜힐링팜 (담당자 심지예) · 업체명: 더존케이 · 최종 NEGO가 4,400원/set (VAT별도)</span>
+        <span class="text-slate-400">Page 3 / 3 · 판매제안 · 수식 · 판단의견</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: 히스토리 관리 -->
+  <div id="historyModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" class="lucide lucide-history w-4 h-4 text-sky-400"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+          <h3 class="font-bold text-sm">제안서 히스토리 관리</h3>
+        </div>
+        <button type="button" id="closeHistoryModalBtn" class="text-slate-400 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <input type="text" id="historyMemoInput" placeholder="버전 메모 입력 (예: B2B 공급가 9,900원안, 홈쇼핑 MD 제출용)" class="flex-1 min-w-[200px] border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button type="button" id="confirmSaveHistoryBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+            현재 상태 저장
+          </button>
+        </div>
+        <div id="historyListContainer" class="max-h-80 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 견적서 / 원료자료 붙여넣기 & 업로드 -->
+  <div id="importModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-spreadsheet" class="lucide lucide-file-spreadsheet w-4 h-4 text-amber-400"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg>
+          <h3 class="font-bold text-sm">견적서 · 원료자료 빠르게 불러오기</h3>
+        </div>
+        <button type="button" id="closeImportModalBtn" class="text-slate-400 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="font-semibold text-slate-700">적용 대상:</label>
+          <select id="importTargetType" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="quote">3장 견적 내역표 (항목, 세부내역, SET단가, 수량)</option>
+            <option value="ingredient">2장 원료 배합표 (원료명, 비율%, 함량mg, 원료set)</option>
+          </select>
+          <label class="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+            <span>CSV/TSV 파일 선택</span>
+            <input type="file" id="importFileInput" accept=".csv,.tsv,.txt" class="hidden">
+          </label>
+        </div>
+        <div>
+          <p class="text-slate-500 mb-1.5">엑셀에서 복사한 표를 그대로 붙여넣으세요 (쉼표 `,` 또는 탭 구분 지원):</p>
+          <textarea id="importTextarea" rows="7" class="w-full border border-slate-300 rounded-xl p-3 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="원료비용, 15종 원료 배합 합계, 1809, 6500
+부자재비용, 파우치+단케이스+카톤+스티커, 898, 6500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelImportBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">취소</button>
+          <button type="button" id="applyImportBtn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">표에 즉시 반영</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 이메일 연동 -->
+  <div id="emailModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail w-4 h-4 text-indigo-300"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          <h3 class="font-bold text-sm">B2B 제안 이메일 연동 (본문 자동 생성 &amp; 첨부파일 준비)</h3>
+        </div>
+        <button type="button" id="closeEmailModalBtn" class="text-slate-300 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">받는 사람 이메일</label>
+            <input type="email" id="emailToInput" placeholder="buyer@partner.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">이메일 제목</label>
+            <input type="text" id="emailSubjectInput" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">자동 생성된 B2B 제안 요약 본문 (수정 가능)</label>
+          <textarea id="emailBodyInput" rows="10" class="w-full border border-slate-300 rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-600">직원/바이어 공유용 파일 다운로드 후 첨부하세요:</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="emailDownloadHtmlBtn" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold">공유용 HTML</button>
+            <button type="button" id="emailDownloadPdfBtn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold">PDF(.pdf)</button>
+            <button type="button" id="emailDownloadPptBtn" class="px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-semibold">PPT(.pptx)</button>
+            <button type="button" id="emailDownloadExcelBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold">Excel(.xlsx)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2 pt-1">
+          <button type="button" id="copyEmailBodyBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold">본문 복사</button>
+          <a id="mailtoLinkBtn" href="#" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold inline-flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-3.5 h-3.5"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+            <span>기본 메일 앱으로 열기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="no-print hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 border border-slate-700">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle w-4 h-4 text-emerald-400"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+    <span id="toastMessage">저장되었습니다.</span>
+  </div>
+
+  <script id="embeddedStateScript">window.__EMBEDDED_STATE__ = null;</script>
+  <script>
+    (function () {
+      const STORAGE_KEY_CURRENT = 'np_proposal_fibermaxxing_v4_3pages';
+      const STORAGE_KEY_HISTORY = 'np_proposal_history_v1';
+
+      function getDefaultState() {
+        return {
+          p1: {
+            date: '2026.12.04',
+            productName: '파이버맥싱 포켓한입샐러드젤리 6100 (25g × 14포 / 1set)',
+            conceptSummary: '"샐러드 6접시 3초면 끝!" — 2026 메가트렌드 \'파이버맥싱(Fibermaxxing)\' 기반 식이섬유 6,100mg 고함량 식전·일상 관리 젤리',
+            channelLabel: '타깃 유통 채널 (선택)',
+            targetChannel: 'B2B · 쿠팡 · 홈쇼핑',
+            priceLabel: '쿠팡 추천/벤치마크가',
+            targetPrice: '26,700~27,870원',
+            specLabel: '핵심 스펙 우위',
+            certification: '식이섬유 6,100mg',
+            t1Title: "단백질·제로슈거 다음은 '식이섬유(파이버맥싱)'",
+            t1Desc: '국내 식이섬유 구매 언급량이 2025년 대비 29.5% 급증(35.8만 건). "체중 감량은 위고비로, 체중 유지는 파이버맥싱으로" 흐름 속 장건강·혈당관리·포만감 수요가 폭발 중입니다.',
+            t2Title: "'양(量)'에서 '질(質)'로 — 트리플 식이섬유 믹싱",
+            t2Desc: '단순 1종 섬유질이 아닌 수용성(난소화성말토덱스트린)+불용성(치아씨드)+프리바이오틱스(프락토올리고당) 복합 배합 제품이 시장을 주도하고 있습니다.',
+            tFooter: '파이버맥싱 검색 7일 +45% 급증',
+            mktTitle1: '샐러드젤리 TOP 10 매출 9.1억 · 전환율 5.35%',
+            mktDesc1: "쿠파일럿 기준 '샐러드젤리' 월 8,740회(유튜브 2026.06 주 4,084배↑), TOP 10 28일 평균 매출 9,135만원(최대 4.9억). 로켓 전환율 6.7%, 그로스 평균매출 1.2억 기록.",
+            mktTitle2: 'TV 예능(전참시)·유튜브 숏폼 PPL 시너지',
+            mktDesc2: "쿠팡 1~5위 제품이 TV PPL 효과로 28일 18,306개 판매 중. '파이버맥싱' 키워드는 월 22,540회에도 경쟁강도 '보통'이라 신규 진입 시 상위 노출에 매우 유리합니다.",
+            mktTitle3: '핵심 구매층: 여성 85~89% · 4050세대 79%',
+            mktDesc3: '50대(47%)·40대(32%) 여성이 압도적 비중을 차지해 쿠팡 로켓·그로스뿐만 아니라 TV홈쇼핑·공동구매 채널과 타깃 적합도가 매우 높습니다.',
+            mktHook: '"식전 3초 파이버맥싱 · 샐러드 대신 한입 젤리"',
+            hsTitle1: '경쟁사 시세 (14포 25,900~33,930원)',
+            hsDesc1: '메디슨벨 쿠팡 27,870원, 비타민마을 3박스 69,900원 / 홈쇼핑 4박스 82,780원 형성. 쿠파일럿 추천가(26,700~27,700원) 기준 예상 마진율 44.9~66.2%.',
+            hsUsp: '6,100mg 스펙 우위 + 고마진 B2B 진입',
+            ingTitle1: '화이바솔-2 (난소화성말토덱스트린 28.71%)',
+            ingDesc1: '수용성 식이섬유 핵심 원료로 식후 혈당 상승 억제·배변활동 원활 컨셉에 부합하며, 1포 6,100mg 고함량으로 시중 6,000mg 제품 대비 스펙 우위를 확보했습니다.',
+            ingTitle2: '알룰로스시럽 (13.0%) + 효소처리스테비아 (0.9%)',
+            ingDesc2: "설탕 대신 제로 칼로리 대체 감미료인 알룰로스와 스테비아를 배합해 당류 부담 없는 달콤한 사과·키위맛 젤리 제형을 구현합니다.",
+            ingTitle3: '치아씨드 (1.5%) + 27종 과일야채혼합농축분말',
+            ingDesc3: "불용성 식이섬유·포만감의 치아씨드와 27종 과일야채·프락토올리고당·복합황금추출물을 더해 '수용성+불용성+프리바이오틱스' 파이버믹싱을 완성했습니다.",
+            hsDesc2: "삼방파우치 휴대성과 치아씨드가 콕콕 박힌 탱글한 젤리 단면, 상큼한 키위·사과 맛으로 '맛있는 식이섬유 루틴'을 화면으로 직관적 소구 가능합니다.",
+            coupilotSummary: '• 샐러드젤리: 월 8,740회 | 합산 9.1억(평균 9,135만) | 전환 5.35%(로켓 6.7%)  • 식이섬유젤리: 월 2,100회(11월 3.1배↑) | 합산 6.1억 | 로켓 전환 8.3%  • 파이버맥싱: 월 22,540회(7일 +45%↑) | 경쟁 \'보통\' · 추천가 27,700원',
+            weeklyKw1: '[파이버맥싱 계열] 푸드올로지(47,500) · 파이버 맥싱(23,130) · 지중해오일만클렌즈(4,080) · 마시는파이버맥스 · 파이버맥싱30g식이섬유',
+            weeklyKw2: '[샐러드·식이섬유 젤리 계열] 샐러드 젤리(8,740) · 한입샐러드 젤리(2,410) · 쾌변젤리(590) · 푸딩젤리(310) · 샐러드 젤리스틱 · 야채 식이섬유 젤리'
+          },
+          p2spec: {
+            maker: '제조사: 농업회사법인㈜힐링팜',
+            title: '포켓한입샐러드젤리 6100 — 소재 강점 및 원료 배합 설계서',
+            subtitle: '식품유형: 캔디류 · 제형: 삼방파우치 · 내용량: 25g × 14포(350g)/set · 섭취량: 1일 1회, 1회 1포(식이섬유 6,100mg)',
+            unitWeight: '25,000 mg',
+            pouchMatCost: '129원 / 포',
+            setMatCost: '1,809원 / set'
+          },
+          p2: {
+            docNo: '견적기준: 힐링팜 (2026-11-30) · 유효 30일',
+            proposalTitle: '[B2B 판매제안서] 파이버맥싱 포켓한입샐러드젤리 6100 공급·마진 제안',
+            proposalSubtitle: '제안사: (주)더존케이 · 제조사: 농업회사법인(주)힐링팜 · 규격: 25g × 14포 / 1set (91,000포 · 수율 95%)',
+            formulaNote: '삼면파우치(37원×14=518원) + 단케이스 14포입(280원) + 카톤 20개입(1,800원/20=90원) + 마감스티커(10원)',
+            timeline: '수지목형비 1회(약 30만원)·필름동판비(1도당 약 25만원) 별도 / 공인기관검사비 1회 무상 / 결제: 발주시 50%, 납기 전(후) 50% / 필름재고 0.9롤',
+            bundlePlan: '[쿠팡/온라인 벤더] 1set(14포) 27,800원대 / [홈쇼핑·공동구매] 3set(42포) 69,900원 · 4set(56포) 82,780원 번들 공급 제안',
+            conclusion: '시중 6,000mg 대비 식이섬유 6,100mg 스펙 우위 및 SET당 4,400원 NEGO 원가 확보. 바이어 마진 40% 이상 설계 가능하여 쿠팡·홈쇼핑 동시 입점 제안.',
+            moq: 6500,
+            unitCostOverride: 4400,
+            useManualUnitCost: false,
+            supplyPrice: 9900,
+            retailPrice: 27800,
+            feeRate: 11,
+            logisticsCost: 3000,
+            ingredients: [
+              { name: '화이바솔-2(난소화성말토덱스트린)', pct: 28.710, mg: 7178, setCost: 744 },
+              { name: '알룰로스시럽', pct: 13.000, mg: 3250, setCost: 201 },
+              { name: '푸드겔', pct: 2.100, mg: 525, setCost: 447 },
+              { name: '치아씨드', pct: 1.500, mg: 375, setCost: 81 },
+              { name: '효소처리스테비아', pct: 0.900, mg: 225, setCost: 87 },
+              { name: '키위향', pct: 1.500, mg: 375, setCost: 197 },
+              { name: '무수구연산', pct: 0.800, mg: 200, setCost: 6 },
+              { name: '사과향', pct: 0.300, mg: 75, setCost: 39 },
+              { name: '27종과일야채혼합농축분말', pct: 0.010, mg: 3, setCost: 1 },
+              { name: '구연산삼나트륨', pct: 0.450, mg: 113, setCost: 3 },
+              { name: '복합황금추출물', pct: 0.010, mg: 3, setCost: 2 },
+              { name: '사과농축액', pct: 0.010, mg: 3, setCost: 0 },
+              { name: '키위농축액', pct: 0.010, mg: 3, setCost: 0 },
+              { name: '프락토올리고당', pct: 0.001, mg: 0, setCost: 0 },
+              { name: '정제수', pct: 50.699, mg: 12675, setCost: 0 }
+            ],
+            quotes: [
+              { item: '원료비용', spec: '15종 배합 원료 (포당 129원)', unitCost: 1809, qty: 6500 },
+              { item: '부자재비용', spec: '삼면파우치+단케이스+카톤+스티커', unitCost: 898, qty: 6500 },
+              { item: '제조비용', spec: '삼방파우치 충진·포장 (91,000포)', unitCost: 1509, qty: 6500 },
+              { item: '일반관리비용', spec: '1회 운반비, (자품)검사성적서 비용', unitCost: 100, qty: 6500 },
+              { item: '기업이윤', spec: '제조사 이윤', unitCost: 86, qty: 6500 },
+              { item: 'NEGO 할인조정', spec: '최종 NEGO 단가(4,400원/set) 맞춤', unitCost: -2, qty: 6500 }
+            ]
+          },
+          p3: {
+            kpiLabel1: 'SET당 원가(수정가능)',
+            kpiLabel2: '총 발주금액(VAT별도)',
+            kpiLabel3: '당사 B2B 마진율',
+            kpiLabel4: '바이어 예상 마진율',
+            lblMoq: '발주수량 (set)',
+            lblSupply: 'B2B 제안 공급가 (원)',
+            lblRetail: '쿠팡/소비자 판매가 (원)',
+            lblFee: '플랫폼 수수료 (%)',
+            lblLogistics: '택배·물류비 (원/set)',
+            lblPerPouch: '1포(25g)당 소비자가',
+            lblOutProfit: '당사 B2B 개당 이익',
+            lblOutTotalProfit: '당사 예상 총이익 (MOQ)',
+            lblOutBuyerProfit: '바이어(쿠팡) 개당 순익',
+            judgmentOpinion: "1) '파이버맥싱' 키워드는 경쟁강도 '보통'으로 초기 SEO 선점 효과 극대화 가능 2) 4050 여성 타깃 맞춰 식전 혈당·장건강 이중 소구 및 PPL 연계 권장 3) 필름재고 0.9롤 활용으로 초도 리드타임 단축."
+          }
+        };
+      }
+
+      let state = getDefaultState();
+      let isEditMode = true;
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function nowTimeStr() {
+        const now = new Date();
+        return String(now.getHours()).padStart(2, '0') + ':' +
+          String(now.getMinutes()).padStart(2, '0') + ':' +
+          String(now.getSeconds()).padStart(2, '0');
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        const txt = document.getElementById('toastMessage');
+        txt.textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => banner.classList.add('hidden'), 2600);
+      }
+
+      function formatKRW(num) {
+        const n = Number(num) || 0;
+        return Math.round(n).toLocaleString('ko-KR') + '원';
+      }
+
+      function getByPath(obj, path) {
+        return path.split('.').reduce((acc, k) => (acc ? acc[k] : ''), obj);
+      }
+      function setByPath(obj, path, value) {
+        const keys = path.split('.');
+        let cur = obj;
+        for (let i = 0; i < keys.length - 1; i++) {
+          if (!cur[keys[i]]) cur[keys[i]] = {};
+          cur = cur[keys[i]];
+        }
+        cur[keys[keys.length - 1]] = value;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderBoundFields() {
+        document.querySelectorAll('[data-bind]').forEach((el) => {
+          const path = el.getAttribute('data-bind');
+          const val = getByPath(state, path);
+          if (document.activeElement !== el) {
+            el.textContent = val ?? '';
+          }
+          el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        });
+
+        const chSelect = document.getElementById('targetChannelSelect');
+        if (chSelect) {
+          const exists = Array.from(chSelect.options).some((o) => o.value === state.p1.targetChannel);
+          if (!exists && state.p1.targetChannel) {
+            const opt = document.createElement('option');
+            opt.value = state.p1.targetChannel;
+            opt.textContent = state.p1.targetChannel;
+            chSelect.appendChild(opt);
+          }
+          chSelect.value = state.p1.targetChannel;
+          chSelect.disabled = !isEditMode;
+        }
+
+        document.getElementById('inputMoq').value = state.p2.moq;
+        document.getElementById('inputSupplyPrice').value = state.p2.supplyPrice;
+        document.getElementById('inputRetailPrice').value = state.p2.retailPrice;
+        document.getElementById('inputFeeRate').value = state.p2.feeRate ?? 11;
+        document.getElementById('inputLogisticsCost').value = state.p2.logisticsCost ?? 3000;
+      }
+
+      function renderIngredientTable() {
+        const tbody = document.getElementById('ingredientTableBody');
+        let totalPct = 0;
+        tbody.innerHTML = state.p2.ingredients.map((row, idx) => {
+          totalPct += Number(row.pct) || 0;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-1 px-1.5">
+                <input type="text" data-ing-idx="${idx}" data-ing-key="name" class="inline-text font-medium text-slate-900" value="${escapeHtml(row.name)}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="0.001" min="0" max="100" data-ing-idx="${idx}" data-ing-key="pct" class="inline-num text-right font-semibold text-emerald-700" value="${Number(row.pct) || 0}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="${idx}" data-ing-key="mg" class="inline-num text-right text-slate-600" value="${Number(row.mg) || 0}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1 px-1.5">
+                <input type="number" step="1" min="0" data-ing-idx="${idx}" data-ing-key="setCost" class="inline-num text-right text-slate-700" value="${Number(row.setCost) || 0}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="no-print py-1 px-1 text-center">
+                <button type="button" data-del-ing="${idx}" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        const pctEl = document.getElementById('totalFormulaPct');
+        pctEl.textContent = totalPct.toFixed(3) + '%';
+        pctEl.className = Math.abs(totalPct - 100) < 0.05 ? 'font-bold text-emerald-700' : 'font-bold text-rose-600';
+      }
+
+      function renderQuoteTableAndKpis() {
+        const tbody = document.getElementById('quoteTableBody');
+        let grandTotal = 0;
+        tbody.innerHTML = state.p2.quotes.map((row, idx) => {
+          const lineTotal = (Number(row.unitCost) || 0) * (Number(row.qty) || 0);
+          grandTotal += lineTotal;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="${idx}" data-qt-key="item" class="inline-text font-semibold text-slate-900" value="${escapeHtml(row.item)}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="text" data-qt-idx="${idx}" data-qt-key="spec" class="inline-text text-slate-600" value="${escapeHtml(row.spec)}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="1" data-qt-idx="${idx}" data-qt-key="unitCost" class="inline-num text-right font-medium text-slate-900" value="${Number(row.unitCost) || 0}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1.5 px-1.5">
+                <input type="number" step="100" min="0" data-qt-idx="${idx}" data-qt-key="qty" class="inline-num text-right text-slate-700" value="${Number(row.qty) || 0}" ${isEditMode ? '' : 'readonly'} />
+              </td>
+              <td class="py-1.5 px-2 text-right font-bold text-slate-900 whitespace-nowrap" data-qt-total="${idx}">
+                ${formatKRW(lineTotal)}
+              </td>
+              <td class="no-print py-1.5 px-1 text-center">
+                <button type="button" data-del-qt="${idx}" class="text-slate-400 hover:text-rose-600 p-0.5" title="삭제">×</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        updateKpiSummary(grandTotal);
+      }
+
+      function updateKpiSummary(grandTotalOverride) {
+        const quoteGrandTotal = typeof grandTotalOverride === 'number'
+          ? grandTotalOverride
+          : state.p2.quotes.reduce((sum, r) => sum + (Number(r.unitCost) || 0) * (Number(r.qty) || 0), 0);
+
+        const moq = Math.max(1, Number(state.p2.moq) || 1);
+        const calcUnitCost = Math.round(quoteGrandTotal / moq);
+
+        if (!state.p2.useManualUnitCost) {
+          state.p2.unitCostOverride = calcUnitCost;
+        }
+        const activeUnitCost = Number(state.p2.unitCostOverride) || 0;
+        const activeGrandTotal = state.p2.useManualUnitCost ? activeUnitCost * moq : quoteGrandTotal;
+
+        const unitInput = document.getElementById('inputUnitCostOverride');
+        if (document.activeElement !== unitInput) {
+          unitInput.value = activeUnitCost;
+        }
+        unitInput.readOnly = !isEditMode;
+
+        const supplyPrice = Number(state.p2.supplyPrice) || 0;
+        const retailPrice = Number(state.p2.retailPrice) || 0;
+        const feeRate = Number(state.p2.feeRate) || 0;
+        const logisticsCost = Number(state.p2.logisticsCost) || 0;
+
+        const sellerProfitPerUnit = supplyPrice - activeUnitCost;
+        const sellerMarginRate = supplyPrice > 0 ? (sellerProfitPerUnit / supplyPrice) * 100 : 0;
+        const sellerTotalProfit = sellerProfitPerUnit * moq;
+
+        const platformFee = retailPrice * (feeRate / 100);
+        const buyerProfitPerUnit = retailPrice - supplyPrice - platformFee - logisticsCost;
+        const buyerMarginRate = retailPrice > 0 ? (buyerProfitPerUnit / retailPrice) * 100 : 0;
+        const perPouchRetail = retailPrice / 14;
+
+        document.getElementById('kpiTotalCost').textContent = formatKRW(activeGrandTotal);
+        document.getElementById('kpiMarginRate').textContent = sellerMarginRate.toFixed(1) + '%';
+        document.getElementById('kpiBuyerMarginRate').textContent = buyerMarginRate.toFixed(1) + '%';
+
+        const profitEl = document.getElementById('kpiProfitPerUnit');
+        profitEl.textContent = (sellerProfitPerUnit >= 0 ? '+' : '') + formatKRW(sellerProfitPerUnit);
+        profitEl.className = sellerProfitPerUnit >= 0 ? 'font-bold text-emerald-700 text-sm' : 'font-bold text-rose-600 text-sm';
+
+        const totalProfitEl = document.getElementById('kpiTotalSellerProfit');
+        totalProfitEl.textContent = (sellerTotalProfit >= 0 ? '+' : '') + formatKRW(sellerTotalProfit);
+        totalProfitEl.className = sellerTotalProfit >= 0 ? 'font-bold text-emerald-700 text-sm' : 'font-bold text-rose-600 text-sm';
+
+        const buyerProfitEl = document.getElementById('kpiBuyerProfit');
+        buyerProfitEl.textContent = (buyerProfitPerUnit >= 0 ? '+' : '') + formatKRW(buyerProfitPerUnit);
+        buyerProfitEl.className = buyerProfitPerUnit >= 0 ? 'font-bold text-sky-700 text-sm' : 'font-bold text-rose-600 text-sm';
+
+        document.getElementById('kpiPerPouchRetail').textContent = formatKRW(perPouchRetail) + ' / 포';
+      }
+
+      function persistCurrent() {
+        writeStorage(STORAGE_KEY_CURRENT, state);
+        document.getElementById('lastSavedTime').textContent = '마지막 저장: ' + nowTimeStr();
+      }
+
+      function renderAll() {
+        renderBoundFields();
+        renderIngredientTable();
+        renderQuoteTableAndKpis();
+        updateHistoryCount();
+      }
+
+      function applyView(view) {
+        const p1 = document.getElementById('sheetPage1');
+        const p2 = document.getElementById('sheetPage2');
+        const p3 = document.getElementById('sheetPage3');
+        [p1, p2, p3].forEach((el) => el.classList.add('hidden', 'sheet-hidden-view'));
+        if (view === 'all') {
+          [p1, p2, p3].forEach((el) => el.classList.remove('hidden', 'sheet-hidden-view'));
+        } else if (view === 'page1') {
+          p1.classList.remove('hidden', 'sheet-hidden-view');
+        } else if (view === 'page2') {
+          p2.classList.remove('hidden', 'sheet-hidden-view');
+        } else {
+          p3.classList.remove('hidden', 'sheet-hidden-view');
+        }
+        document.querySelectorAll('.view-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-view') === view;
+          btn.className = active
+            ? 'view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium bg-indigo-600 text-white whitespace-nowrap'
+            : 'view-tab px-2 sm:px-2.5 py-1.5 rounded-md font-medium text-slate-300 hover:text-white whitespace-nowrap';
+        });
+      }
+
+      function getHistoryList() {
+        return readStorage(STORAGE_KEY_HISTORY, []);
+      }
+      function updateHistoryCount() {
+        document.getElementById('historyCount').textContent = String(getHistoryList().length);
+      }
+      function saveHistorySnapshot(memo) {
+        const list = getHistoryList();
+        const now = new Date();
+        const ts = now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0') + ' ' +
+          String(now.getHours()).padStart(2, '0') + ':' +
+          String(now.getMinutes()).padStart(2, '0');
+        list.unshift({
+          id: 'ver_' + Date.now(),
+          timestamp: ts,
+          productName: state.p1.productName,
+          memo: (memo || '').trim() || 'B2B 3장 제안 스냅샷',
+          snapshot: JSON.parse(JSON.stringify(state))
+        });
+        writeStorage(STORAGE_KEY_HISTORY, list.slice(0, 30));
+        persistCurrent();
+        updateHistoryCount();
+        renderHistoryList();
+        document.getElementById('saveBadge').textContent = '저장됨 (' + ts + ')';
+        showToast('히스토리에 현재 제안서 버전이 저장되었습니다.');
+      }
+
+      function renderHistoryList() {
+        const container = document.getElementById('historyListContainer');
+        const list = getHistoryList();
+        if (!list.length) {
+          container.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">저장된 히스토리가 없습니다. 상단 "즉시 저장" 버튼을 눌러 버전을 기록하세요.</div>';
+          return;
+        }
+        container.innerHTML = list.map((item) => `
+          <div class="p-3 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 text-xs">
+            <div class="min-w-[200px] flex-1">
+              <div class="font-bold text-slate-900">${escapeHtml(item.productName)}</div>
+              <div class="text-slate-500 mt-0.5">
+                <span class="font-medium text-indigo-600">${escapeHtml(item.memo)}</span> · ${escapeHtml(item.timestamp)}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-load-hist="${item.id}" class="px-2.5 py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200">불러오기</button>
+              <button type="button" data-del-hist="${item.id}" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">삭제</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Shareable Standalone HTML Export (embeds current edited state so team opens exact version on Phone/PC!)
+      function exportShareableHtml() {
+        const docClone = document.documentElement.cloneNode(true);
+        const stateScript = docClone.querySelector('#embeddedStateScript');
+        if (stateScript) {
+          const safeJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
+          stateScript.textContent = 'window.__EMBEDDED_STATE__ = ' + safeJson + ';';
+        }
+        const htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = '파이버맥싱_샐러드젤리6100_공유용제안서.html';
+        a.click();
+        showToast('직원·바이어 공유용 HTML 파일(PC·폰 열람 가능)이 저장되었습니다.');
+      }
+
+      function renderSheetToFallbackCanvas(pageIdx) {
+        const c = document.createElement('canvas');
+        c.width = 1654;
+        c.height = 1170;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        const drawText = (text, x, y, maxW, lineH, font, color) => {
+          ctx.font = font || '20px sans-serif';
+          ctx.fillStyle = color || '#0f172a';
+          const chars = String(text || '').split('');
+          let line = '';
+          let curY = y;
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            if (ch === '\n') {
+              ctx.fillText(line, x, curY);
+              line = '';
+              curY += lineH;
+              continue;
+            }
+            const test = line + ch;
+            if (ctx.measureText(test).width > maxW && line.length > 0) {
+              ctx.fillText(line, x, curY);
+              line = ch;
+              curY += lineH;
+            } else {
+              line = test;
+            }
+          }
+          if (line) ctx.fillText(line, x, curY);
+          return curY + lineH;
+        };
+
+        // Header Banner
+        const colors = ['#064e3b', '#134e4a', '#0f172a'];
+        ctx.fillStyle = colors[pageIdx] || '#0f172a';
+        ctx.fillRect(0, 0, c.width, 165);
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillStyle = '#ffffff';
+        const titles = [
+          'PAGE 01 · 시장현황 트렌드 | ' + state.p1.productName,
+          'PAGE 02 · 소재강점 및 제품 스펙 | ' + state.p2spec.title,
+          'PAGE 03 · 판매제안 · 수식 · 판단의견 | ' + state.p2.proposalTitle
+        ];
+        ctx.fillText(titles[pageIdx], 50, 75);
+        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        const subs = [state.p1.conceptSummary, state.p2spec.subtitle, state.p2.proposalSubtitle];
+        ctx.fillText(subs[pageIdx], 50, 125);
+
+        if (pageIdx === 0) {
+          const cols = [
+            { t: '1. 2026 파이버맥싱 메가트렌드', b: state.p1.t1Title + '\n' + state.p1.t1Desc + '\n\n' + state.p1.t2Title + '\n' + state.p1.t2Desc },
+            { t: '2. 쿠파일럿 실측 & PPL 현황', b: state.p1.mktTitle1 + '\n' + state.p1.mktDesc1 + '\n\n' + state.p1.mktTitle2 + '\n' + state.p1.mktDesc2 },
+            { t: '3. 타깃 소비자 & 채널 시세', b: state.p1.mktTitle3 + '\n' + state.p1.mktDesc3 + '\n\n' + state.p1.hsTitle1 + '\n' + state.p1.hsDesc1 }
+          ];
+          cols.forEach((col, i) => {
+            const x = 50 + i * 525;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, 200, 500, 680);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(x, 200, 500, 56);
+            drawText(col.t, x + 20, 236, 460, 28, 'bold 22px sans-serif', '#0f172a');
+            drawText(col.b, x + 20, 295, 460, 30, '18px sans-serif', '#334155');
+          });
+          ctx.strokeRect(50, 910, 1550, 210);
+          drawText('쿠파일럿 실측 & 주간 연관키워드\n' + state.p1.coupilotSummary + '\n' + state.p1.weeklyKw1 + '\n' + state.p1.weeklyKw2, 70, 950, 1510, 32, '18px sans-serif', '#1e293b');
+        } else if (pageIdx === 1) {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(50, 200, 680, 920);
+          drawText('핵심 소재 강점\n\n• ' + state.p1.ingTitle1 + ': ' + state.p1.ingDesc1 + '\n\n• ' + state.p1.ingTitle2 + ': ' + state.p1.ingDesc2 + '\n\n• ' + state.p1.ingTitle3 + ': ' + state.p1.ingDesc3 + '\n\n• 부자재: ' + state.p2.formulaNote, 75, 245, 630, 30, '18px sans-serif', '#1e293b');
+          ctx.strokeRect(760, 200, 840, 920);
+          drawText('성분 및 배합비율 (15종)', 785, 245, 780, 30, 'bold 22px sans-serif', '#0f172a');
+          let ry = 295;
+          state.p2.ingredients.forEach((r) => {
+            drawText(r.name + '  |  ' + Number(r.pct).toFixed(3) + '%  |  ' + r.mg + 'mg  |  ' + r.setCost + '원/set', 785, ry, 790, 26, '17px sans-serif', '#334155');
+            ry += 48;
+          });
+        } else {
+          const activeUnitCost = Number(state.p2.unitCostOverride) || 4400;
+          const moq = Math.max(1, Number(state.p2.moq) || 6500);
+          const supply = Number(state.p2.supplyPrice) || 0;
+          const retail = Number(state.p2.retailPrice) || 0;
+          const sellerProfit = supply - activeUnitCost;
+          const margin = supply > 0 ? ((sellerProfit / supply) * 100).toFixed(1) + '%' : '0%';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(50, 200, 760, 560);
+          drawText('제조 견적 내역 (' + moq.toLocaleString('ko-KR') + ' set)', 75, 245, 700, 30, 'bold 22px sans-serif', '#0f172a');
+          let qy = 300;
+          state.p2.quotes.forEach((q) => {
+            drawText(q.item + ' (' + q.spec + '): ' + formatKRW(q.unitCost) + ' × ' + q.qty + ' = ' + formatKRW((Number(q.unitCost) || 0) * (Number(q.qty) || 0)), 75, qy, 710, 28, '18px sans-serif', '#334155');
+            qy += 58;
+          });
+          ctx.strokeRect(840, 200, 760, 560);
+          drawText('B2B 판매제안 & 마진 수식 결과\n\n• ' + state.p3.kpiLabel1 + ': ' + formatKRW(activeUnitCost) + '\n• ' + state.p3.lblSupply + ': ' + formatKRW(supply) + ' (마진 ' + margin + ')\n• ' + state.p3.lblRetail + ': ' + formatKRW(retail) + '\n• ' + state.p3.lblOutProfit + ': +' + formatKRW(sellerProfit) + '\n• ' + state.p3.lblOutTotalProfit + ': +' + formatKRW(sellerProfit * moq), 865, 245, 710, 36, '20px sans-serif', '#1e1b4b');
+          ctx.strokeRect(50, 790, 1550, 330);
+          drawText('• B2B 패키지: ' + state.p2.bundlePlan + '\n\n• 그 외 판단의견: ' + state.p3.judgmentOpinion + '\n\n• 최종 강점: ' + state.p2.conclusion, 75, 835, 1500, 32, '18px sans-serif', '#1e293b');
+        }
+        return c;
+      }
+
+      async function exportToPdf() {
+        const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!jsPDFCtor) {
+          showToast('PDF 라이브러리를 불러오는 중입니다. 잠시 후 다시 눌러주세요.');
+          return;
+        }
+        showToast('가로형 3장 PDF를 생성 중입니다...');
+        const sheets = [
+          document.getElementById('sheetPage1'),
+          document.getElementById('sheetPage2'),
+          document.getElementById('sheetPage3')
+        ];
+        const prevHidden = sheets.map((el) => el.classList.contains('hidden'));
+        const prevStyles = sheets.map((el) => el.getAttribute('style') || '');
+        sheets.forEach((el) => {
+          el.classList.remove('hidden');
+          el.style.width = '1240px';
+          el.style.maxWidth = '1240px';
+        });
+
+        try {
+          const pdf = new jsPDFCtor({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const pageW = 297;
+          const pageH = 210;
+          const margin = 6;
+          const maxW = pageW - margin * 2;
+          const maxH = pageH - margin * 2;
+
+          for (let i = 0; i < sheets.length; i++) {
+            let canvas;
+            if (typeof window.html2canvas === 'function') {
+              try {
+                // Sync live input values to attributes so clonedDoc preserves all edits
+                sheets[i].querySelectorAll('input').forEach((inp) => {
+                  inp.setAttribute('value', inp.value);
+                });
+                sheets[i].querySelectorAll('select').forEach((sel) => {
+                  const txt = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : sel.value;
+                  sel.setAttribute('data-selected-text', txt);
+                });
+
+                canvas = await window.html2canvas(sheets[i], {
+                  scale: 1.5,
+                  useCORS: true,
+                  allowTaint: false,
+                  backgroundColor: '#ffffff',
+                  logging: false,
+                  width: 1240,
+                  windowWidth: 1240,
+                  onclone: (clonedDoc) => {
+                    clonedDoc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => l.remove());
+                    clonedDoc.querySelectorAll('.no-print').forEach((el) => { el.style.display = 'none'; });
+                    clonedDoc.querySelectorAll('input').forEach((inp) => {
+                      const span = clonedDoc.createElement('span');
+                      const rawVal = inp.getAttribute('value') ?? inp.value ?? '';
+                      const isNum = inp.type === 'number';
+                      span.textContent = (isNum && rawVal !== '' && !isNaN(Number(rawVal)) && !inp.step?.includes('.'))
+                        ? Number(rawVal).toLocaleString('ko-KR')
+                        : rawVal;
+                      span.className = inp.className.replace(/inline-num|inline-text/g, '');
+                      span.style.display = 'inline-block';
+                      span.style.width = inp.id === 'inputUnitCostOverride' ? 'auto' : '100%';
+                      span.style.padding = '2px 4px';
+                      span.style.lineHeight = '1.35';
+                      if (inp.classList.contains('text-right') || inp.id === 'inputUnitCostOverride') {
+                        span.style.textAlign = 'right';
+                      }
+                      if (inp.id === 'inputUnitCostOverride') {
+                        span.style.color = '#ffffff';
+                        span.style.fontWeight = '700';
+                        span.style.fontSize = '14px';
+                      }
+                      inp.parentNode.replaceChild(span, inp);
+                    });
+                    clonedDoc.querySelectorAll('select').forEach((sel) => {
+                      const span = clonedDoc.createElement('span');
+                      span.textContent = sel.getAttribute('data-selected-text') || sel.value;
+                      span.style.display = 'inline-block';
+                      span.style.color = '#ffffff';
+                      span.style.fontWeight = '700';
+                      span.style.fontSize = '12px';
+                      span.style.padding = '3px 6px';
+                      sel.parentNode.replaceChild(span, sel);
+                    });
+                  }
+                });
+              } catch (h2cErr) {
+                canvas = renderSheetToFallbackCanvas(i);
+              }
+            } else {
+              canvas = renderSheetToFallbackCanvas(i);
+            }
+
+            const imgData = canvas.toDataURL('image/jpeg', 0.94);
+            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+            const drawW = canvas.width * ratio;
+            const drawH = canvas.height * ratio;
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+            if (i > 0) pdf.addPage('a4', 'landscape');
+            pdf.addImage(imgData, 'JPEG', x, y, drawW, drawH);
+          }
+
+          pdf.save('파이버맥싱_샐러드젤리6100_B2B_3장제안서.pdf');
+          showToast('가로형 3장 PDF 파일이 다운로드되었습니다.');
+        } catch (err) {
+          showToast('PDF 저장 오류: ' + (err && err.message ? err.message : '알 수 없는 오류'));
+        } finally {
+          sheets.forEach((el, i) => {
+            if (prevStyles[i]) el.setAttribute('style', prevStyles[i]);
+            else el.removeAttribute('style');
+            if (prevHidden[i]) el.classList.add('hidden');
+          });
+        }
+      }
+
+      function printDashboard() {
+        try {
+          window.print();
+          showToast('인쇄 대화상자가 열리지 않으면 PDF 또는 공유용 HTML을 다운로드해 인쇄해 주세요.');
+        } catch (e) {
+          showToast('이 화면에서는 인쇄가 제한됩니다. PDF 저장 후 인쇄해 주세요.');
+        }
+      }
+
+      function exportToExcel() {
+        if (typeof XLSX === 'undefined') {
+          showToast('Excel 라이브러리를 불러오는 중입니다.');
+          return;
+        }
+        const wb = XLSX.utils.book_new();
+
+        // Sheet 1: Clean structured Market Research
+        const ws1Data = [
+          ['[1장] 신규제품 시장현황 및 트렌드 분석', '', '', ''],
+          ['작성일자', state.p1.date, '타깃 유통 채널', state.p1.targetChannel],
+          ['제품명', state.p1.productName, '쿠팡 벤치마크가', state.p1.targetPrice],
+          ['핵심 컨셉', state.p1.conceptSummary, '핵심 스펙', state.p1.certification],
+          [],
+          ['대분류', '핵심 포인트', '상세 분석 내용', '비고 / 핵심 지표'],
+          ['1. 메가트렌드', state.p1.t1Title, state.p1.t1Desc, state.p1.tFooter],
+          ['1. 메가트렌드', state.p1.t2Title, state.p1.t2Desc, '수용성+불용성+프리바이오틱스'],
+          ['2. 쿠파일럿 & PPL', state.p1.mktTitle1, state.p1.mktDesc1, 'TOP10 28일 매출 9.1억'],
+          ['2. 쿠파일럿 & PPL', state.p1.mktTitle2, state.p1.mktDesc2, state.p1.mktHook],
+          ['3. 타깃 & 시세', state.p1.mktTitle3, state.p1.mktDesc3, '여성 85~89% · 4050세대 79%'],
+          ['3. 타깃 & 시세', state.p1.hsTitle1, state.p1.hsDesc1, state.p1.hsUsp],
+          [],
+          ['[쿠파일럿 실측 & 주간 연관키워드]', '', '', ''],
+          ['쿠파일럿 실측 요약', state.p1.coupilotSummary, '', ''],
+          ['파이버맥싱 연관키워드', state.p1.weeklyKw1, '', ''],
+          ['샐러드·식이섬유 젤리 키워드', state.p1.weeklyKw2, '', '']
+        ];
+        const ws1 = XLSX.utils.aoa_to_sheet(ws1Data);
+        ws1['!cols'] = [{ wch: 22 }, { wch: 34 }, { wch: 68 }, { wch: 28 }];
+        XLSX.utils.book_append_sheet(wb, ws1, '1_시장현황_트렌드');
+
+        // Sheet 2: Clean Product Spec & 15 Ingredients
+        const ws2Data = [
+          ['[2장] 소재강점 및 제품 상세 스펙', '', '', ''],
+          ['제품명', state.p2spec.title, '제조사', state.p2spec.maker],
+          ['제품 규격', state.p2spec.subtitle, '1포/1set 원료비', state.p2spec.pouchMatCost + ' / ' + state.p2spec.setMatCost],
+          [],
+          ['소재 강점 영역', '핵심 소재명', '강점 및 효능 설명', ''],
+          ['강점 1', state.p1.ingTitle1, state.p1.ingDesc1, ''],
+          ['강점 2', state.p1.ingTitle2, state.p1.ingDesc2, ''],
+          ['강점 3', state.p1.ingTitle3, state.p1.ingDesc3, ''],
+          ['제형·시연 포인트', '삼방파우치 젤리', state.p1.hsDesc2, ''],
+          ['부자재 구성', '소계 898원/set', state.p2.formulaNote, ''],
+          [],
+          ['[성분 및 배합비율 상세 (1포 25,000mg)]', '', '', ''],
+          ['원료명', '배합비율(%)', '함량(mg)', '원료비(원/set)'],
+          ...state.p2.ingredients.map((r) => [r.name, Number(r.pct) || 0, Number(r.mg) || 0, Number(r.setCost) || 0]),
+          ['합계', { f: 'SUM(B14:B' + (13 + state.p2.ingredients.length) + ')' }, { f: 'SUM(C14:C' + (13 + state.p2.ingredients.length) + ')' }, { f: 'SUM(D14:D' + (13 + state.p2.ingredients.length) + ')' }]
+        ];
+        const ws2 = XLSX.utils.aoa_to_sheet(ws2Data);
+        ws2['!cols'] = [{ wch: 30 }, { wch: 32 }, { wch: 64 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, ws2, '2_소재강점_배합표');
+
+        // Sheet 3: Clean B2B Proposal & Live Formulas
+        const qtStartRow = 12;
+        const qtRows = state.p2.quotes.map((q, idx) => {
+          const rNum = qtStartRow + idx;
+          return [q.item, q.spec, Number(q.unitCost) || 0, Number(q.qty) || 0, { f: `C${rNum}*D${rNum}` }];
+        });
+        const qtEndRow = qtStartRow + qtRows.length - 1;
+        const totalRowNum = qtEndRow + 1;
+        const unitCostCell = state.p2.useManualUnitCost ? Number(state.p2.unitCostOverride) : { f: `E${totalRowNum}/D2` };
+
+        const ws3Data = [
+          ['[3장] B2B 판매제안 · 수식 시뮬레이션 · 판단의견', '', '', '', ''],
+          ['문서기준', state.p2.docNo, state.p3.lblMoq, Number(state.p2.moq) || 6500, 'set'],
+          [state.p3.lblSupply, Number(state.p2.supplyPrice) || 0, state.p3.lblRetail, Number(state.p2.retailPrice) || 0, '원/set'],
+          [state.p3.lblFee, Number(state.p2.feeRate) || 0, state.p3.lblLogistics, Number(state.p2.logisticsCost) || 0, ''],
+          [],
+          ['[수익성 자동계산 결과]', '금액 / 비율', '[바이어 수익성]', '금액 / 비율', '비고'],
+          [state.p3.kpiLabel1, unitCostCell, state.p3.lblOutBuyerProfit, { f: `D3-B3-(D3*(B4/100))-D4` }, '원/set'],
+          [state.p3.lblOutProfit, { f: `B3-B7` }, state.p3.kpiLabel4, { f: `D7/D3` }, '마진율'],
+          [state.p3.kpiLabel3, { f: `(B3-B7)/B3` }, state.p3.lblOutTotalProfit, { f: `B8*D2` }, 'MOQ 기준'],
+          [],
+          ['항목', '세부 내역', 'SET/단가(원)', '수량(set)', '총 금액(원)'],
+          ...qtRows,
+          ['견적 합계 (VAT별도)', '', { f: `E${totalRowNum}/D2` }, { f: `D2` }, { f: `SUM(E${qtStartRow}:E${qtEndRow})` }],
+          [],
+          ['제조사 특약 (비고)', state.p2.timeline, '', '', ''],
+          ['B2B 채널별 제안 패키지', state.p2.bundlePlan, '', '', ''],
+          ['그 외 판단의견', state.p3.judgmentOpinion, '', '', ''],
+          ['최종 강점 요약', state.p2.conclusion, '', '', '']
+        ];
+        const ws3 = XLSX.utils.aoa_to_sheet(ws3Data);
+        ws3['!cols'] = [{ wch: 24 }, { wch: 36 }, { wch: 22 }, { wch: 16 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, ws3, '3_판매제안_수식');
+
+        XLSX.writeFile(wb, '파이버맥싱_샐러드젤리6100_B2B_3장제안서.xlsx');
+        showToast('레이아웃이 정리된 Excel(.xlsx) 파일이 저장되었습니다.');
+      }
+
+      function exportToPpt() {
+        if (typeof PptxGenJS === 'undefined') {
+          showToast('PPT 라이브러리를 불러오는 중입니다. 잠시 후 다시 눌러주세요.');
+          return;
+        }
+        const pptx = new PptxGenJS();
+        pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
+        const FONT = 'Malgun Gothic';
+
+        // ================= SLIDE 1: 시장현황 트렌드 =================
+        const s1 = pptx.addSlide();
+        s1.background = { color: 'F1F5F9' };
+        s1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 1.32, fill: { color: '064E3B' } });
+        s1.addText('PAGE 01 · 시장현황 및 트렌드 분석  |  ' + state.p1.date, { x: 0.45, y: 0.14, w: 7.5, h: 0.24, fontSize: 9.5, color: '6EE7B7', bold: true, fontFace: FONT });
+        s1.addText(state.p1.productName, { x: 0.45, y: 0.38, w: 7.4, h: 0.42, fontSize: 18, color: 'FFFFFF', bold: true, fontFace: FONT });
+        s1.addText(state.p1.conceptSummary, { x: 0.45, y: 0.84, w: 7.4, h: 0.36, fontSize: 9.5, color: 'D1FAE5', fontFace: FONT });
+
+        // Top-right 3 KPI boxes on Slide 1
+        const s1Kpis = [
+          { lbl: '타깃 유통 채널', val: state.p1.targetChannel, col: 'FFFFFF' },
+          { lbl: '쿠팡 추천가', val: state.p1.targetPrice, col: 'FCD34D' },
+          { lbl: '핵심 스펙 우위', val: state.p1.certification, col: '6EE7B7' }
+        ];
+        s1Kpis.forEach((k, idx) => {
+          const kx = 8.0 + idx * 1.68;
+          s1.addShape(pptx.ShapeType.roundRect, { x: kx, y: 0.22, w: 1.58, h: 0.88, fill: { color: '065F46' }, line: { color: '34D399', pt: 0.75 } });
+          s1.addText(k.lbl, { x: kx + 0.05, y: 0.28, w: 1.48, h: 0.22, fontSize: 8, color: 'A7F3D0', align: 'center', fontFace: FONT });
+          s1.addText(k.val, { x: kx + 0.05, y: 0.54, w: 1.48, h: 0.46, fontSize: 9.5, color: k.col, bold: true, align: 'center', valign: 'middle', fontFace: FONT });
+        });
+
+        // 3 Clean Cards on Slide 1
+        const cards1 = [
+          {
+            title: '1. 2026 파이버맥싱 메가트렌드', color: '047857', bg: 'ECFDF5',
+            blocks: [
+              { h: state.p1.t1Title, b: state.p1.t1Desc },
+              { h: state.p1.t2Title, b: state.p1.t2Desc }
+            ],
+            foot: state.p1.tFooter
+          },
+          {
+            title: '2. 쿠파일럿 실측 & PPL 현황', color: '0369A1', bg: 'F0F9FF',
+            blocks: [
+              { h: state.p1.mktTitle1, b: state.p1.mktDesc1 },
+              { h: state.p1.mktTitle2, b: state.p1.mktDesc2 }
+            ],
+            foot: state.p1.mktHook
+          },
+          {
+            title: '3. 타깃 소비자 & 채널 시세', color: 'B45309', bg: 'FFFBEB',
+            blocks: [
+              { h: state.p1.mktTitle3, b: state.p1.mktDesc3 },
+              { h: state.p1.hsTitle1, b: state.p1.hsDesc1 }
+            ],
+            foot: state.p1.hsUsp
+          }
+        ];
+        cards1.forEach((c, i) => {
+          const cx = 0.45 + i * 4.2;
+          s1.addShape(pptx.ShapeType.roundRect, { x: cx, y: 1.48, w: 4.02, h: 4.25, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+          s1.addShape(pptx.ShapeType.rect, { x: cx, y: 1.48, w: 4.02, h: 0.42, fill: { color: c.color } });
+          s1.addText(c.title, { x: cx + 0.14, y: 1.53, w: 3.74, h: 0.32, fontSize: 11, color: 'FFFFFF', bold: true, fontFace: FONT });
+          c.blocks.forEach((blk, bi) => {
+            const by = 2.02 + bi * 1.62;
+            s1.addShape(pptx.ShapeType.roundRect, { x: cx + 0.14, y: by, w: 3.74, h: 1.48, fill: { color: c.bg }, line: { color: 'E2E8F0', pt: 0.5 } });
+            s1.addText(blk.h, { x: cx + 0.24, y: by + 0.08, w: 3.54, h: 0.3, fontSize: 9.5, color: '0F172A', bold: true, fontFace: FONT });
+            s1.addText(blk.b, { x: cx + 0.24, y: by + 0.38, w: 3.54, h: 1.04, fontSize: 8.5, color: '334155', valign: 'top', fontFace: FONT });
+          });
+          s1.addText('★ ' + c.foot, { x: cx + 0.14, y: 5.36, w: 3.74, h: 0.28, fontSize: 8.5, color: c.color, bold: true, fontFace: FONT });
+        });
+
+        // Bottom 2-column strip on Slide 1
+        s1.addShape(pptx.ShapeType.roundRect, { x: 0.45, y: 5.88, w: 5.1, h: 1.32, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+        s1.addText('쿠파일럿 실측 요약 (28일 TOP10)', { x: 0.6, y: 5.95, w: 4.8, h: 0.24, fontSize: 9.5, color: '3730A3', bold: true, fontFace: FONT });
+        s1.addText(state.p1.coupilotSummary, { x: 0.6, y: 6.22, w: 4.8, h: 0.9, fontSize: 8.5, color: '334155', valign: 'top', fontFace: FONT });
+
+        s1.addShape(pptx.ShapeType.roundRect, { x: 5.7, y: 5.88, w: 7.18, h: 1.32, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+        s1.addText('최근 주단위 연관키워드 (쿠파일럿 · 아이템스카우트)', { x: 5.85, y: 5.95, w: 6.88, h: 0.24, fontSize: 9.5, color: '047857', bold: true, fontFace: FONT });
+        s1.addText(state.p1.weeklyKw1 + '\n' + state.p1.weeklyKw2, { x: 5.85, y: 6.22, w: 6.88, h: 0.9, fontSize: 8.5, color: '334155', valign: 'top', fontFace: FONT });
+
+        // ================= SLIDE 2: 소재강점 및 제품 설명 =================
+        const s2 = pptx.addSlide();
+        s2.background = { color: 'F1F5F9' };
+        s2.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 1.25, fill: { color: '134E4A' } });
+        s2.addText('PAGE 02 · 소재강점 및 제품 상세 스펙  |  ' + state.p2spec.maker, { x: 0.45, y: 0.14, w: 8.0, h: 0.24, fontSize: 9.5, color: '99F6E4', bold: true, fontFace: FONT });
+        s2.addText(state.p2spec.title, { x: 0.45, y: 0.38, w: 8.4, h: 0.4, fontSize: 17, color: 'FFFFFF', bold: true, fontFace: FONT });
+        s2.addText(state.p2spec.subtitle, { x: 0.45, y: 0.82, w: 8.4, h: 0.3, fontSize: 9.5, color: 'CCFBF1', fontFace: FONT });
+
+        const s2Kpis = [
+          { lbl: '1포 단위중량', val: state.p2spec.unitWeight },
+          { lbl: '1포 원료비', val: state.p2spec.pouchMatCost },
+          { lbl: '1set 원료비', val: state.p2spec.setMatCost }
+        ];
+        s2Kpis.forEach((k, idx) => {
+          const kx = 8.95 + idx * 1.35;
+          s2.addShape(pptx.ShapeType.roundRect, { x: kx, y: 0.22, w: 1.26, h: 0.82, fill: { color: '115E59' }, line: { color: '5EEAD4', pt: 0.75 } });
+          s2.addText(k.lbl, { x: kx + 0.04, y: 0.28, w: 1.18, h: 0.2, fontSize: 8, color: '99F6E4', align: 'center', fontFace: FONT });
+          s2.addText(k.val, { x: kx + 0.04, y: 0.52, w: 1.18, h: 0.4, fontSize: 9.5, color: 'FFFFFF', bold: true, align: 'center', fontFace: FONT });
+        });
+
+        // Left side: 3 Ingredient Strength Cards + Packaging note
+        s2.addShape(pptx.ShapeType.roundRect, { x: 0.45, y: 1.42, w: 5.25, h: 5.75, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+        s2.addText('핵심 소재 강점 및 제형 포인트', { x: 0.62, y: 1.54, w: 4.9, h: 0.3, fontSize: 11, color: '0F172A', bold: true, fontFace: FONT });
+        const ingCards = [
+          { h: state.p1.ingTitle1, b: state.p1.ingDesc1, bg: 'ECFDF5' },
+          { h: state.p1.ingTitle2, b: state.p1.ingDesc2, bg: 'F0FDFA' },
+          { h: state.p1.ingTitle3, b: state.p1.ingDesc3, bg: 'F8FAFC' },
+          { h: '제형·시연 & 부자재(898원/set)', b: state.p1.hsDesc2 + '\n' + state.p2.formulaNote, bg: 'FFFBEB' }
+        ];
+        ingCards.forEach((ic, idx) => {
+          const iy = 1.92 + idx * 1.28;
+          s2.addShape(pptx.ShapeType.roundRect, { x: 0.62, y: iy, w: 4.91, h: 1.18, fill: { color: ic.bg }, line: { color: 'E2E8F0', pt: 0.5 } });
+          s2.addText(ic.h, { x: 0.72, y: iy + 0.06, w: 4.71, h: 0.24, fontSize: 9, color: '0F172A', bold: true, fontFace: FONT });
+          s2.addText(ic.b, { x: 0.72, y: iy + 0.32, w: 4.71, h: 0.8, fontSize: 8, color: '334155', valign: 'top', fontFace: FONT });
+        });
+
+        // Right side: Clean 15-ingredient table
+        s2.addShape(pptx.ShapeType.roundRect, { x: 5.88, y: 1.42, w: 7.0, h: 5.75, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+        s2.addText('성분 및 배합비율 상세표 (1포 25,000mg · 투입량 2,394kg 기준)', { x: 6.05, y: 1.54, w: 6.65, h: 0.28, fontSize: 10.5, color: '0F172A', bold: true, fontFace: FONT });
+        const ingRows = [
+          [
+            { text: '원료명', options: { bold: true, fill: '0F766E', color: 'FFFFFF' } },
+            { text: '비율(%)', options: { bold: true, fill: '0F766E', color: 'FFFFFF', align: 'right' } },
+            { text: '함량(mg)', options: { bold: true, fill: '0F766E', color: 'FFFFFF', align: 'right' } },
+            { text: '원료(set)', options: { bold: true, fill: '0F766E', color: 'FFFFFF', align: 'right' } }
+          ],
+          ...state.p2.ingredients.map((r, i) => {
+            const bg = i % 2 === 0 ? 'FFFFFF' : 'F8FAFC';
+            return [
+              { text: r.name, options: { fill: bg } },
+              { text: Number(r.pct).toFixed(3) + '%', options: { fill: bg, align: 'right' } },
+              { text: Number(r.mg).toLocaleString('ko-KR'), options: { fill: bg, align: 'right' } },
+              { text: Number(r.setCost).toLocaleString('ko-KR') + '원', options: { fill: bg, align: 'right' } }
+            ];
+          })
+        ];
+        s2.addTable(ingRows, { x: 6.05, y: 1.88, w: 6.66, colW: [3.36, 1.1, 1.1, 1.1], fontSize: 7.8, fontFace: FONT, border: { pt: 0.5, color: 'CBD5E1' }, rowH: 0.29 });
+
+        // ================= SLIDE 3: 판매제안 · 수식 · 판단의견 =================
+        const s3 = pptx.addSlide();
+        s3.background = { color: 'F1F5F9' };
+        const activeUnitCost = Number(state.p2.unitCostOverride) || 4400;
+        const moq = Math.max(1, Number(state.p2.moq) || 6500);
+        const supply = Number(state.p2.supplyPrice) || 0;
+        const retail = Number(state.p2.retailPrice) || 0;
+        const feeRate = Number(state.p2.feeRate) || 0;
+        const logi = Number(state.p2.logisticsCost) || 0;
+        const sellerProfit = supply - activeUnitCost;
+        const sellerMargin = supply > 0 ? ((sellerProfit / supply) * 100).toFixed(1) + '%' : '0%';
+        const buyerProfit = retail - supply - (retail * (feeRate / 100)) - logi;
+        const buyerMargin = retail > 0 ? ((buyerProfit / retail) * 100).toFixed(1) + '%' : '0%';
+
+        s3.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 1.25, fill: { color: '0F172A' } });
+        s3.addText('PAGE 03 · 판매제안 · 수식 · 판단의견  |  ' + state.p2.docNo, { x: 0.45, y: 0.14, w: 7.2, h: 0.24, fontSize: 9.5, color: 'FCD34D', bold: true, fontFace: FONT });
+        s3.addText(state.p2.proposalTitle, { x: 0.45, y: 0.38, w: 7.2, h: 0.4, fontSize: 16, color: 'FFFFFF', bold: true, fontFace: FONT });
+        s3.addText(state.p2.proposalSubtitle, { x: 0.45, y: 0.82, w: 7.2, h: 0.3, fontSize: 9, color: 'CBD5E1', fontFace: FONT });
+
+        const s3Kpis = [
+          { lbl: state.p3.kpiLabel1, val: formatKRW(activeUnitCost), col: 'FFFFFF' },
+          { lbl: state.p3.kpiLabel2, val: formatKRW(activeUnitCost * moq), col: 'FCD34D' },
+          { lbl: state.p3.kpiLabel3, val: sellerMargin, col: '6EE7B7' },
+          { lbl: state.p3.kpiLabel4, val: buyerMargin, col: '7DD3FC' }
+        ];
+        s3Kpis.forEach((k, idx) => {
+          const kx = 7.75 + idx * 1.32;
+          s3.addShape(pptx.ShapeType.roundRect, { x: kx, y: 0.22, w: 1.24, h: 0.84, fill: { color: '1E293B' }, line: { color: '475569', pt: 0.75 } });
+          s3.addText(k.lbl, { x: kx + 0.04, y: 0.27, w: 1.16, h: 0.22, fontSize: 7.5, color: 'CBD5E1', align: 'center', fontFace: FONT });
+          s3.addText(k.val, { x: kx + 0.04, y: 0.52, w: 1.16, h: 0.44, fontSize: 9.5, color: k.col, bold: true, align: 'center', fontFace: FONT });
+        });
+
+        // Left: Quote Table
+        s3.addShape(pptx.ShapeType.roundRect, { x: 0.45, y: 1.42, w: 6.25, h: 3.6, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+        s3.addText('제조 견적 내역 (' + moq.toLocaleString('ko-KR') + ' set · VAT별도)', { x: 0.62, y: 1.52, w: 5.9, h: 0.26, fontSize: 10.5, color: '0F172A', bold: true, fontFace: FONT });
+        const qtRows = [
+          [
+            { text: '항목', options: { bold: true, fill: '3730A3', color: 'FFFFFF' } },
+            { text: '세부 내역', options: { bold: true, fill: '3730A3', color: 'FFFFFF' } },
+            { text: 'SET단가', options: { bold: true, fill: '3730A3', color: 'FFFFFF', align: 'right' } },
+            { text: '합계(원)', options: { bold: true, fill: '3730A3', color: 'FFFFFF', align: 'right' } }
+          ],
+          ...state.p2.quotes.map((q, i) => {
+            const bg = i % 2 === 0 ? 'FFFFFF' : 'F8FAFC';
+            return [
+              { text: q.item, options: { fill: bg, bold: true } },
+              { text: q.spec, options: { fill: bg } },
+              { text: formatKRW(q.unitCost), options: { fill: bg, align: 'right' } },
+              { text: formatKRW((Number(q.unitCost) || 0) * (Number(q.qty) || 0)), options: { fill: bg, align: 'right', bold: true } }
+            ];
+          })
+        ];
+        s3.addTable(qtRows, { x: 0.62, y: 1.85, w: 5.9, colW: [1.3, 2.3, 1.0, 1.3], fontSize: 8.5, fontFace: FONT, border: { pt: 0.5, color: 'CBD5E1' }, rowH: 0.34 });
+        s3.addText('비고: ' + state.p2.timeline, { x: 0.62, y: 4.48, w: 5.9, h: 0.45, fontSize: 8, color: '475569', fontFace: FONT });
+
+        // Right: B2B Margin Formula Table
+        s3.addShape(pptx.ShapeType.roundRect, { x: 6.88, y: 1.42, w: 6.0, h: 3.6, fill: { color: 'EEF2FF' }, line: { color: 'C7D2FE', pt: 1 } });
+        s3.addText('B2B 판매제안 & 마진 수식 결과', { x: 7.05, y: 1.52, w: 5.65, h: 0.26, fontSize: 10.5, color: '1E1B4B', bold: true, fontFace: FONT });
+        const simRows = [
+          [{ text: '수식 항목', options: { bold: true, fill: '4338CA', color: 'FFFFFF' } }, { text: '산출 값', options: { bold: true, fill: '4338CA', color: 'FFFFFF', align: 'right' } }],
+          [state.p3.lblMoq, { text: moq.toLocaleString('ko-KR') + ' set', options: { align: 'right', bold: true } }],
+          [state.p3.lblSupply, { text: formatKRW(supply), options: { align: 'right', bold: true, color: '1D4ED8' } }],
+          [state.p3.lblRetail, { text: formatKRW(retail) + ' (' + formatKRW(retail / 14) + '/포)', options: { align: 'right' } }],
+          [state.p3.lblFee + ' / ' + state.p3.lblLogistics, { text: feeRate + '% / ' + formatKRW(logi), options: { align: 'right' } }],
+          [state.p3.lblOutProfit, { text: '+' + formatKRW(sellerProfit) + ' (' + sellerMargin + ')', options: { align: 'right', bold: true, color: '047857', fill: 'ECFDF5' } }],
+          [state.p3.lblOutTotalProfit, { text: '+' + formatKRW(sellerProfit * moq), options: { align: 'right', bold: true, color: '047857', fill: 'ECFDF5' } }],
+          [state.p3.lblOutBuyerProfit, { text: '+' + formatKRW(buyerProfit) + ' (' + buyerMargin + ')', options: { align: 'right', bold: true, color: '0369A1', fill: 'F0F9FF' } }]
+        ];
+        s3.addTable(simRows, { x: 7.05, y: 1.85, w: 5.66, colW: [3.2, 2.46], fontSize: 8.8, fontFace: FONT, border: { pt: 0.5, color: 'CBD5E1' }, rowH: 0.36 });
+
+        // Bottom 3 Cards: Bundle, Judgment Opinion, Conclusion
+        const bot3 = [
+          { title: 'B2B 채널별 판매 제안 패키지', body: state.p2.bundlePlan, col: '047857' },
+          { title: '그 외 판단의견 (리스크 및 실행 전략)', body: state.p3.judgmentOpinion, col: '4338CA' },
+          { title: '최종 강점 요약 & Next Step', body: state.p2.conclusion, col: 'B45309' }
+        ];
+        bot3.forEach((b, i) => {
+          const bx = 0.45 + i * 4.2;
+          s3.addShape(pptx.ShapeType.roundRect, { x: bx, y: 5.18, w: 4.02, h: 2.02, fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', pt: 1 } });
+          s3.addText(b.title, { x: bx + 0.14, y: 5.26, w: 3.74, h: 0.28, fontSize: 9.5, color: b.col, bold: true, fontFace: FONT });
+          s3.addText(b.body, { x: bx + 0.14, y: 5.56, w: 3.74, h: 1.54, fontSize: 8.5, color: '334155', valign: 'top', fontFace: FONT });
+        });
+
+        pptx.writeFile({ fileName: '파이버맥싱_샐러드젤리6100_B2B_3장제안서.pptx' });
+        showToast('레이아웃이 정리된 PowerPoint(.pptx) 3슬라이드가 저장되었습니다.');
+      }
+
+      function openEmailModal() {
+        const activeUnitCost = Number(state.p2.unitCostOverride) || 4400;
+        const supply = Number(state.p2.supplyPrice) || 0;
+        const retail = Number(state.p2.retailPrice) || 0;
+        const margin = supply > 0 ? (((supply - activeUnitCost) / supply) * 100).toFixed(1) : '0.0';
+
+        const subject = '[B2B 신규제품 제안] ' + state.p1.productName + ' (' + state.p1.targetChannel + ')';
+        const body =
+          '안녕하세요, (주)더존케이 B2B 신규제품 제안서 전달드립니다.\n\n' +
+          '■ 제품명: ' + state.p1.productName + '\n' +
+          '■ 타깃 채널: ' + state.p1.targetChannel + '\n' +
+          '■ 시장 지표(쿠파일럿): 샐러드젤리 TOP10 28일 매출 9.1억(전환 5.35%) · 파이버맥싱 7일 +45% 급증\n\n' +
+          '[B2B 공급 조건 및 수익성]\n' +
+          '- 기준 MOQ: ' + Number(state.p2.moq).toLocaleString('ko-KR') + ' set (14포입)\n' +
+          '- B2B 제안 공급가: ' + formatKRW(supply) + ' / set (당사 마진율 ' + margin + '%)\n' +
+          '- 권장 소비자가: ' + formatKRW(retail) + ' / set\n' +
+          '- 채널 제안 구성: ' + state.p2.bundlePlan + '\n\n' +
+          '첨부된 공유용 HTML(PC·모바일 바로 열람 가능) / PPT / Excel 파일 검토 부탁드립니다.';
+
+        document.getElementById('emailSubjectInput').value = subject;
+        document.getElementById('emailBodyInput').value = body;
+        updateMailtoHref();
+        document.getElementById('emailModal').classList.remove('hidden');
+      }
+
+      function updateMailtoHref() {
+        const to = encodeURIComponent(document.getElementById('emailToInput').value.trim());
+        const sub = encodeURIComponent(document.getElementById('emailSubjectInput').value);
+        const body = encodeURIComponent(document.getElementById('emailBodyInput').value);
+        document.getElementById('mailtoLinkBtn').setAttribute('href', 'mailto:' + to + '?subject=' + sub + '&body=' + body);
+      }
+
+      function parseDelimitedRows(text) {
+        return text
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const sep = line.includes('\t') ? '\t' : ',';
+            return line.split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
+          });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.__EMBEDDED_STATE__ && window.__EMBEDDED_STATE__.p1 && window.__EMBEDDED_STATE__.p2) {
+          state = window.__EMBEDDED_STATE__;
+          document.getElementById('saveBadge').textContent = '공유본 로드됨';
+        } else {
+          const saved = readStorage(STORAGE_KEY_CURRENT, null);
+          if (saved && saved.p1 && saved.p2 && saved.p3) {
+            state = saved;
+            document.getElementById('saveBadge').textContent = '이전 작업 복원됨';
+          }
+        }
+        renderAll();
+        if (window.lucide) lucide.createIcons();
+
+        document.querySelectorAll('[data-bind]').forEach((el) => {
+          el.addEventListener('input', () => {
+            setByPath(state, el.getAttribute('data-bind'), el.textContent.trim());
+            persistCurrent();
+          });
+        });
+
+        document.getElementById('targetChannelSelect').addEventListener('change', (e) => {
+          state.p1.targetChannel = e.target.value;
+          persistCurrent();
+        });
+
+        document.querySelectorAll('.view-tab').forEach((btn) => {
+          btn.addEventListener('click', () => applyView(btn.getAttribute('data-view')));
+        });
+
+        document.getElementById('toggleEditBtn').addEventListener('click', () => {
+          isEditMode = !isEditMode;
+          document.body.classList.toggle('edit-mode', isEditMode);
+          document.getElementById('editModeLabel').textContent = isEditMode ? '편집 ON' : '보기 전용';
+          renderAll();
+          showToast(isEditMode ? '편집 모드가 활성화되었습니다.' : '보기 전용 모드로 전환되었습니다.');
+        });
+
+        const ingBody = document.getElementById('ingredientTableBody');
+        ingBody.addEventListener('input', (e) => {
+          const idx = e.target.getAttribute('data-ing-idx');
+          const key = e.target.getAttribute('data-ing-key');
+          if (idx !== null && key) {
+            state.p2.ingredients[idx][key] = key === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
+            const sum = state.p2.ingredients.reduce((s, r) => s + (Number(r.pct) || 0), 0);
+            const pctEl = document.getElementById('totalFormulaPct');
+            pctEl.textContent = sum.toFixed(3) + '%';
+            pctEl.className = Math.abs(sum - 100) < 0.05 ? 'font-bold text-emerald-700' : 'font-bold text-rose-600';
+            persistCurrent();
+          }
+        });
+        ingBody.addEventListener('click', (e) => {
+          const delIdx = e.target.getAttribute('data-del-ing');
+          if (delIdx !== null) {
+            state.p2.ingredients.splice(Number(delIdx), 1);
+            persistCurrent();
+            renderIngredientTable();
+          }
+        });
+        document.getElementById('addIngredientRowBtn').addEventListener('click', () => {
+          state.p2.ingredients.push({ name: '신규 원료', pct: 0, mg: 0, setCost: 0 });
+          persistCurrent();
+          renderIngredientTable();
+        });
+
+        const qtBody = document.getElementById('quoteTableBody');
+        qtBody.addEventListener('input', (e) => {
+          const idx = e.target.getAttribute('data-qt-idx');
+          const key = e.target.getAttribute('data-qt-key');
+          if (idx !== null && key) {
+            state.p2.useManualUnitCost = false;
+            state.p2.quotes[idx][key] = (key === 'unitCost' || key === 'qty') ? (parseFloat(e.target.value) || 0) : e.target.value;
+            const row = state.p2.quotes[idx];
+            const cell = qtBody.querySelector('[data-qt-total="' + idx + '"]');
+            if (cell) cell.textContent = formatKRW((Number(row.unitCost) || 0) * (Number(row.qty) || 0));
+            updateKpiSummary();
+            persistCurrent();
+          }
+        });
+        qtBody.addEventListener('click', (e) => {
+          const delIdx = e.target.getAttribute('data-del-qt');
+          if (delIdx !== null) {
+            state.p2.useManualUnitCost = false;
+            state.p2.quotes.splice(Number(delIdx), 1);
+            persistCurrent();
+            renderQuoteTableAndKpis();
+          }
+        });
+        document.getElementById('addQuoteRowBtn').addEventListener('click', () => {
+          state.p2.useManualUnitCost = false;
+          state.p2.quotes.push({ item: '추가 항목', spec: '세부 사양', unitCost: 0, qty: state.p2.moq });
+          persistCurrent();
+          renderQuoteTableAndKpis();
+        });
+
+        // Direct edit of SET unit cost!
+        document.getElementById('inputUnitCostOverride').addEventListener('input', (e) => {
+          state.p2.useManualUnitCost = true;
+          state.p2.unitCostOverride = parseFloat(e.target.value) || 0;
+          updateKpiSummary();
+          persistCurrent();
+        });
+
+        ['inputMoq', 'inputSupplyPrice', 'inputRetailPrice', 'inputFeeRate', 'inputLogisticsCost'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            if (id === 'inputMoq') state.p2.moq = Math.max(1, val);
+            if (id === 'inputSupplyPrice') state.p2.supplyPrice = val;
+            if (id === 'inputRetailPrice') state.p2.retailPrice = val;
+            if (id === 'inputFeeRate') state.p2.feeRate = val;
+            if (id === 'inputLogisticsCost') state.p2.logisticsCost = val;
+            updateKpiSummary();
+            persistCurrent();
+          });
+        });
+
+        document.getElementById('resetSampleBtn').addEventListener('click', () => {
+          state = getDefaultState();
+          persistCurrent();
+          renderAll();
+          document.getElementById('saveBadge').textContent = '초기화됨';
+          showToast('기본 데이터로 복원되었습니다.');
+        });
+
+        document.getElementById('topQuickSaveBtn').addEventListener('click', () => {
+          const memoEl = document.getElementById('topSaveMemoInput');
+          saveHistorySnapshot(memoEl.value || '상단 저장');
+          memoEl.value = '';
+        });
+        document.getElementById('topOpenHistoryBtn').addEventListener('click', () => {
+          renderHistoryList();
+          document.getElementById('historyModal').classList.remove('hidden');
+        });
+        document.getElementById('exportShareHtmlBtn').addEventListener('click', exportShareableHtml);
+
+        document.getElementById('saveHistoryBtn').addEventListener('click', () => saveHistorySnapshot('빠른 저장'));
+        document.getElementById('openHistoryBtn').addEventListener('click', () => {
+          renderHistoryList();
+          document.getElementById('historyModal').classList.remove('hidden');
+        });
+        document.getElementById('closeHistoryModalBtn').addEventListener('click', () => document.getElementById('historyModal').classList.add('hidden'));
+        document.getElementById('confirmSaveHistoryBtn').addEventListener('click', () => {
+          const memoInput = document.getElementById('historyMemoInput');
+          saveHistorySnapshot(memoInput.value);
+          memoInput.value = '';
+        });
+        document.getElementById('historyListContainer').addEventListener('click', (e) => {
+          const loadId = e.target.getAttribute('data-load-hist');
+          const delId = e.target.getAttribute('data-del-hist');
+          if (loadId) {
+            const found = getHistoryList().find((x) => x.id === loadId);
+            if (found && found.snapshot) {
+              state = JSON.parse(JSON.stringify(found.snapshot));
+              persistCurrent();
+              renderAll();
+              document.getElementById('historyModal').classList.add('hidden');
+              showToast('선택한 히스토리 버전을 불러왔습니다.');
+            }
+          } else if (delId) {
+            const next = getHistoryList().filter((x) => x.id !== delId);
+            writeStorage(STORAGE_KEY_HISTORY, next);
+            updateHistoryCount();
+            renderHistoryList();
+          }
+        });
+
+        document.getElementById('openImportBtn').addEventListener('click', () => document.getElementById('importModal').classList.remove('hidden'));
+        ['closeImportModalBtn', 'cancelImportBtn'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
+        });
+        document.getElementById('importFileInput').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => { document.getElementById('importTextarea').value = ev.target.result || ''; };
+          reader.readAsText(file, 'UTF-8');
+        });
+        document.getElementById('applyImportBtn').addEventListener('click', () => {
+          const target = document.getElementById('importTargetType').value;
+          const rows = parseDelimitedRows(document.getElementById('importTextarea').value);
+          if (!rows.length) {
+            showToast('입력된 데이터가 없습니다.');
+            return;
+          }
+          if (target === 'quote') {
+            state.p2.useManualUnitCost = false;
+            state.p2.quotes = rows.map((r) => ({
+              item: r[0] || '항목',
+              spec: r[1] || '',
+              unitCost: parseFloat(String(r[2] || '0').replace(/[^0-9.-]/g, '')) || 0,
+              qty: parseFloat(String(r[3] || state.p2.moq).replace(/[^0-9.-]/g, '')) || state.p2.moq
+            }));
+            renderQuoteTableAndKpis();
+          } else {
+            state.p2.ingredients = rows.map((r) => ({
+              name: r[0] || '원료',
+              pct: parseFloat(String(r[1] || '0').replace(/[^0-9.-]/g, '')) || 0,
+              mg: parseFloat(String(r[2] || '0').replace(/[^0-9.-]/g, '')) || 0,
+              setCost: parseFloat(String(r[3] || '0').replace(/[^0-9.-]/g, '')) || 0
+            }));
+            renderIngredientTable();
+          }
+          persistCurrent();
+          document.getElementById('importModal').classList.add('hidden');
+          showToast('표에 데이터가 반영되었습니다.');
+        });
+
+        document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
+        document.getElementById('exportPdfBtn').addEventListener('click', exportToPdf);
+        document.getElementById('printDashboardBtn').addEventListener('click', printDashboard);
+        document.getElementById('exportPptBtn').addEventListener('click', exportToPpt);
+
+        document.getElementById('openEmailBtn').addEventListener('click', openEmailModal);
+        document.getElementById('closeEmailModalBtn').addEventListener('click', () => document.getElementById('emailModal').classList.add('hidden'));
+        ['emailToInput', 'emailSubjectInput', 'emailBodyInput'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateMailtoHref);
+        });
+        document.getElementById('emailDownloadHtmlBtn').addEventListener('click', exportShareableHtml);
+        document.getElementById('emailDownloadPdfBtn').addEventListener('click', exportToPdf);
+        document.getElementById('emailDownloadPptBtn').addEventListener('click', exportToPpt);
+        document.getElementById('emailDownloadExcelBtn').addEventListener('click', exportToExcel);
+        document.getElementById('copyEmailBodyBtn').addEventListener('click', () => {
+          const text = document.getElementById('emailSubjectInput').value + '\n\n' + document.getElementById('emailBodyInput').value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('이메일 제목과 본문이 복사되었습니다.')).catch(() => fallbackCopy(text));
+          } else {
+            fallbackCopy(text);
+          }
+        });
+        function fallbackCopy(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast('이메일 제목과 본문이 복사되었습니다.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
