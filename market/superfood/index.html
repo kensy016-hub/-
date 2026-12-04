@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슈퍼푸드 SNS·라방 시장조사 대시보드 (2026년 10~12월 · 2026-12-05 v1.0)</title>
+<style>
+:root{
+  --navy:#12263f; --navy2:#1d3a5f; --ink:#1f2937; --mute:#6b7280; --line:#e5e7eb;
+  --bg:#f6f7f9; --card:#fff; --green:#0f8a5f; --greenbg:#e8f6ef;
+  --red:#c0392b; --redbg:#fdecea; --amber:#b96c00; --amberbg:#fff6e5;
+  --blue:#1f5fa8; --bluebg:#eaf2fb; --purple:#5b3fa8; --purplebg:#f0ecfb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:22px 20px 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top .wrap{max-width:1180px;padding:0 20px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fc0e6;margin:0 0 6px}
+h1{font-size:clamp(19px,2.6vw,26px);margin:0 0 8px;line-height:1.35;font-weight:800}
+.sub{font-size:13px;color:#c9d9ea;margin:0}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:7px 13px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.solid{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+nav.sticky{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+nav.sticky .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav.sticky a{padding:12px 12px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent}
+nav.sticky a:hover{color:var(--navy);border-bottom-color:var(--navy)}
+section{padding:26px 0 4px}
+h2{font-size:19px;margin:0 0 4px;font-weight:800;letter-spacing:-.2px}
+h2 .num{display:inline-flex;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;
+  align-items:center;justify-content:center;font-size:13px;margin-right:8px;vertical-align:2px}
+.lead{color:var(--mute);font-size:13px;margin:0 0 14px}
+.conclusion{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:14px 16px;margin:16px 0 6px;font-size:14px}
+.conclusion b{color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.kpi .k{font-size:11.5px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.kpi .v{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.kpi .d{font-size:11.5px;color:var(--mute);margin-top:3px}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--mute)}
+.takeaway{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.takeaway ol{margin:6px 0 0;padding-left:20px}
+.takeaway li{margin:7px 0;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.card.new{border-top:4px solid var(--green)}
+.card.old{border-top:4px solid var(--blue)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:7px}
+.badge.new{background:var(--greenbg);color:var(--green)}
+.badge.old{background:var(--bluebg);color:var(--blue)}
+.badge.hold{background:var(--amberbg);color:var(--amber)}
+.card h3{font-size:15.5px;margin:0 0 3px;font-weight:800}
+.card .sm{font-size:12px;color:var(--mute);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 11px}
+.stat{background:#f8fafc;border:1px solid #eef2f6;border-radius:7px;padding:6px 7px;text-align:center}
+.stat .l{font-size:10px;color:var(--mute);display:block}
+.stat .n{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+.card dl{margin:0;font-size:13px}
+.card dt{font-weight:700;color:var(--navy);font-size:12px;margin-top:9px}
+.card dd{margin:2px 0 0;color:#374151}
+.warn{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#f1f4f8;color:var(--navy);font-size:11.5px;font-weight:700;white-space:nowrap;position:sticky;top:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:520px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--mute);padding:6px 12px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:inherit;font-weight:600}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.searchbar input{flex:1 1 200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit}
+.searchbar span{align-self:center;font-size:12px;color:var(--mute)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.pill.g{background:var(--greenbg);color:var(--green)}
+.pill.r{background:var(--redbg);color:var(--red)}
+.pill.a{background:var(--amberbg);color:var(--amber)}
+.pill.b{background:var(--bluebg);color:var(--blue)}
+.pill.p{background:var(--purplebg);color:var(--purple)}
+.pill.n{background:#eef1f5;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.rank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.rank h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.rank .no{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center;font-size:12px;margin-right:7px}
+.rank.avoid .no{background:var(--red)}
+.rank.avoid{border-left:4px solid var(--red)}
+.rank.do{border-left:4px solid var(--green)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:12px}
+footer ul{padding-left:18px}
+.src{font-size:11.5px;line-height:1.75}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:6px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bar{height:7px;border-radius:4px;background:#e9eef4;position:relative;min-width:44px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--navy2)}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:19px}
+  th,td{padding:7px 7px}
+}
+@media print{
+  nav.sticky,.btn{display:none!important}
+  body{background:#fff}
+  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+  header.top .eyebrow,.sub{color:#333}
+  .card,.kpi,.tbl-wrap,.rank,.takeaway{break-inside:avoid}
+  section{break-inside:auto;page-break-inside:auto}
+  .tbl-wrap{max-height:none;overflow:visible}
+  th{position:static}
+  a{color:#000;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Raonzen · DouzoneK — SNS / Live-commerce Superfood Brief</p>
+    <h1>슈퍼푸드 SNS·라방 시장조사 대시보드<br>(2026년 10~12월 · 2026-12-05 v1.0)</h1>
+    <p class="sub">조사 기준일 2026-12-05 · 최근 2개월(10월~12월 1주) SNS·라이브방송·홈쇼핑 화제 품목 + 기존 주간 시장조사 데이터 연계 · 아이템스카우트·네이버 데이터랩 실측</p>
+    <div class="navrow">
+      <a class="btn solid" href="../">📊 주간 건기식 시장조사로 →</a>
+      <a class="btn" href="../md/">🗂 MD 추천 아이템 장표 →</a>
+      <button class="btn" id="printBtn">🖨 인쇄 / PDF</button>
+      <button class="btn" id="csvBtn">⬇ 엑셀(CSV)</button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky">
+  <div class="wrap">
+    <a href="#s1">① 한눈 요약</a>
+    <a href="#s2">② 품목별 디테일</a>
+    <a href="#s3">③ 검색 동향·추이</a>
+    <a href="#s4">④ 써니 의견</a>
+    <a href="#s5">⑤ 맨 끝 요약 표</a>
+    <a href="#s6">출처</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ① -->
+<section id="s1">
+  <h2><span class="num">1</span>한눈 요약</h2>
+  <p class="lead">최근 2개월 SNS·라방·홈쇼핑에서 실제로 돈이 움직인 슈퍼푸드는 <b>‘식이섬유(파이버맥싱)’와 ‘효소의 캡슐화(캡슐레이션효소)’</b> 두 축입니다. 디저트로 뜬 말차는 화제성과 제품 수요가 반대로 움직였습니다.</p>
+
+  <div class="conclusion">
+    📌 <b>결론:</b> 지금 바로 붙일 것은 <b>① 파이버맥싱 포켓한입샐러드젤리 6100(개발 완료)</b>, <b>② 캡슐레이션 효소 제형(그레인온이 홈쇼핑 3사에서 검증)</b>, <b>③ 기존 우베 블루베리효소의 ‘우베’ 리브랜딩</b>입니다. 반대로 <b>여주 효소(직전주 −45%)</b>와 <b>말차 신제품(제품 검색 −12%·경쟁 17.5)</b>는 지금 들어갈 자리가 아닙니다.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">조사 품목</div><div class="v">17종</div><div class="d">신규 발굴 10 · 기존 연계 7</div></div>
+    <div class="kpi"><div class="k">최대 신규 신호</div><div class="v">136,540</div><div class="d">캡슐레이션효소 월 검색 · 경쟁 0.04</div></div>
+    <div class="kpi"><div class="k">가장 빠른 상승</div><div class="v up">+20.5%</div><div class="d">파이버맥싱 · 직전주 대비(데이터랩)</div></div>
+    <div class="kpi"><div class="k">가장 빠른 하락</div><div class="v down">−45.0%</div><div class="d">여주 효소 · 직전주 대비(데이터랩)</div></div>
+    <div class="kpi"><div class="k">홈쇼핑 편성</div><div class="v">10회+</div><div class="d">11월 파로효소 캡슐레이션(4사)</div></div>
+    <div class="kpi"><div class="k">라방 진입</div><div class="v">확인</div><div class="d">고려은단 관절 올케어(콘드로이친)</div></div>
+  </div>
+
+  <div class="takeaway">
+    <b>2개월 변화 읽기 — 기존 주간 조사(11/30 v5.1) 대비</b>
+    <ol>
+      <li><b>뜨는 축이 ‘원료’에서 ‘제형’으로 옮겨갔습니다.</b> 파이버맥싱(검색 23,130·상품 691·경쟁 0.03)과 캡슐레이션효소(136,540·4,990·0.04)는 검색은 큰데 상품이 거의 없습니다. 반면 원료 대표어인 ‘효소’는 상품 221,480개·경쟁 5.91로 이미 포화입니다.</li>
+      <li><b>기존 추적 소재는 희비가 갈렸습니다.</b> 콘드로이친은 보합(+1.8%)으로 버티고, 젖산마그네슘은 11월 홈쇼핑 피크(누적 180만 샷) 이후 −31.9%로 숨 고르기, 여주 효소는 −45.0%로 사실상 꺼졌습니다. 삼백초만 시럽 신제품 효과로 +51.6% 반등했습니다.</li>
+      <li><b>말차는 ‘디저트 화제성 ≠ 제품 수요’를 보여줍니다.</b> CU 모찌(4,500원)·설빙 말차설빙으로 SNS는 뜨겁지만, 데이터랩 제품 검색은 2개월 −9.7%·직전주 −12.2%, 아이템스카우트 경쟁강도 17.53입니다.</li>
+      <li><b>라방은 ‘대형 브랜드의 기존 카테고리 재편’ 채널입니다.</b> 고려은단이 네이버쇼핑LIVE에서 콘드로이친·MSM·NAG 복합(3개 143,900원)을 팔고, 그레인온은 카카오쇼핑LIVE에서 카무트효소 3개월 75,000원을 상시 편성합니다. 신규 브랜드가 단독으로 들어가기보다 <b>공구·인플루언서 경유</b>가 현실적입니다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ② -->
+<section id="s2">
+  <h2><span class="num">2</span>품목별 디테일</h2>
+  <p class="lead">배지 <span class="badge new">써니 추천 · SNS·라방 화제</span> 는 이번 2개월에 새로 잡은 소재, <span class="badge old">기존 보유·지정 연계</span> 는 라온젠·더존케이 라인업과 기존 주간 조사에서 이어온 소재입니다. 검색 수치는 2026-12-05 아이템스카우트 실측입니다.</p>
+  <div class="grid2" id="cards"></div>
+  <p class="note">* 검색수·상품수·경쟁강도는 아이템스카우트(2026-12-05 00:37~01:03 조회). 경쟁강도는 낮을수록 진입이 쉽습니다. ‘직전주’는 네이버 데이터랩 주간 일평균(11/23~11/29 → 11/30~12/3, 12/4 미반영) 기준입니다.</p>
+</section>
+
+<!-- ③ -->
+<section id="s3">
+  <h2><span class="num">3</span>검색 동향 · 추이</h2>
+  <p class="lead">왼쪽은 2개월 주간 흐름(네이버 데이터랩), 오른쪽은 오늘 실측한 월간 규모(아이템스카우트)입니다. 두 지표는 기준이 달라 순위를 직접 비교할 수 없습니다.</p>
+
+  <div class="legend">
+    <span><i style="background:#0f8a5f"></i>직전주 상승</span>
+    <span><i style="background:#c0392b"></i>직전주 하락</span>
+    <span><i style="background:#6b7280"></i>보합</span>
+    <span>지수 = 각 조회 세트 안에서 최다 주를 100으로 둔 상대지수 (세트끼리 절대 비교 불가)</span>
+  </div>
+
+  <div class="tbl-wrap" style="max-height:none">
+    <table id="trendTbl">
+      <thead>
+        <tr>
+          <th>품목</th><th>세트</th>
+          <th class="num">10/05</th><th class="num">10/12</th><th class="num">10/19</th><th class="num">10/26</th>
+          <th class="num">11/02</th><th class="num">11/09</th><th class="num">11/16</th><th class="num">11/23</th>
+          <th class="num">11/30*</th><th class="num">직전주</th><th class="num">2개월</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">* 11/30 주는 11/30~12/3 4일치 일평균입니다(데이터랩 일별 데이터는 익일 반영, 12/4는 0으로 내려옴). ‘직전주’는 그 4일 일평균 ÷ 11/23주 7일 일평균, ‘2개월’은 10/5~11/1 평균 → 11/2~11/29 평균 변화율입니다.</p>
+
+  <h3 style="font-size:15px;margin:20px 0 6px">아이템스카우트 월간 실측 — 신규 vs 기존 한눈 비교</h3>
+  <div class="tbl-wrap">
+    <table id="scoutTbl">
+      <thead><tr><th>품목</th><th>구분</th><th class="num">월 검색수</th><th class="num">상품수</th><th class="num">경쟁강도</th><th class="num">11/30 대비</th><th>판정</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">‘11/30 대비’는 기존 주간 대시보드(v5.1, 2026-11-30 실측)와 오늘(12-05) 같은 키워드의 검색수 변화입니다. 신규 소재는 비교 전 수치가 없어 ‘—’로 두었습니다.</p>
+
+  <div class="takeaway">
+    <b>읽는 점</b>
+    <ol>
+      <li><b>12월 첫 주에도 파이버맥싱(+20.5%)·캡슐레이션효소(+16.3%)·샐러드젤리(+7.8%)는 올라갑니다.</b> 반면 식이섬유 대표어는 −3.1%로 평평합니다. 시장이 커지는 게 아니라 <b>소비자 언어가 ‘식이섬유’에서 ‘파이버맥싱’으로 이동</b>하는 중입니다 — 상품명·키워드를 파이버맥싱으로 잡아야 합니다.</li>
+      <li><b>말차·모링가·타트체리는 몸집이 작습니다.</b> 데이터랩 지수는 세트 내 상대값이지만, 아이템스카우트 월 검색이 4,280~12,780 수준이고 경쟁강도는 3.18~17.53입니다. 콘텐츠 화제성과 별개로 <b>단독 제품화할 매출 규모가 아닙니다</b>.</li>
+      <li><b>젖산마그네슘 −31.9%는 이상 신호가 아니라 진정 국면입니다.</b> 10월 3주 피크 이후 홈쇼핑 판매가 선행했고, 상품 수는 오히려 16,098→17,004개로 늘었습니다(공급 경쟁 심화). 액상 프리미엄으로만 유지하는 판단이 여전히 맞습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ④ -->
+<section id="s4">
+  <h2><span class="num">4</span>써니 의견 · 시장 현황</h2>
+  <p class="lead">라온젠·더존케이 기존 22종 라인업(컬리케일·우베 블루베리효소·알부민·마그네슘·오메가3 등)과 개발 중인 파이버맥싱 샐러드젤리 6100을 기준으로 정리했습니다.</p>
+
+  <div class="rank do">
+    <h3><span class="no">1</span>파이버맥싱 포켓한입샐러드젤리 6100 — 개발 완료, 지금이 창</h3>
+    <p>검색 23,130·상품 691·경쟁 0.03은 이번 조사에서 <b>가장 열린 문</b>입니다. 경쟁 제품(메디슨벨 14포 27,870원, 비타민마을 3박스 69,900원)이 가격대를 만들었고, hy·오뚜기·오리온·샘표가 ‘파이버맥싱’이라는 단어를 일반식품에 붙이며 소비자 언어를 깔아줬습니다. 우리는 <b>식이섬유 6,100mg(경쟁 6,000mg 대비 우위)</b>과 B2B 마진 구조(원가 4,400원/set)를 이미 갖고 있습니다.</p>
+    <p><b>실행:</b> 쿠팡 로켓·그로스 입점과 홈쇼핑 3사 편성 동시 타진. 키워드는 ‘샐러드 젤리’보다 <b>‘파이버맥싱’</b>을 상품명·SEO 전면에. 30~50대 여성(쿠팡 구매 85~89%) 대상 ‘식전 3초’ 후킹.</p>
+    <p class="note">주의: ‘샐러드 대체’ 오인 표현 금지(캔디류·일반식품), 식이섬유 6g은 기능성 표시가 아니라 영양성분 강조입니다. 경쟁 0.03은 지금만 유효한 숫자입니다.</p>
+  </div>
+
+  <div class="rank do">
+    <h3><span class="no">2</span>캡슐레이션 효소 — 홈쇼핑이 이미 검증한 제형</h3>
+    <p>일간 트렌드 10위(12/5 00:37)에 오른 유일한 건기식 키워드입니다. 월 검색 136,540인데 상품은 4,990개뿐(경쟁 0.04). 그레인온 ‘골드 파로효소 캡슐레이션’이 11월 한 달 롯데·GS·SK스토아·신세계홈쇼핑에서 10회 이상 편성됐고, 11/16 GS라이브는 정가 544,000원을 272,000원으로 내려 16박스+파로3봉+저당밥솥을 팔았습니다. <b>‘가루 효소’를 ‘캡슐’로 바꾸는 것만으로 새 카테고리가 열린 것</b>이 핵심입니다.</p>
+    <p><b>실행:</b> 기존 효소 거래망(원료사)에 캡슐 충전 견적을 먼저 받고, 홈쇼핑은 ‘파로+캡슐’ 구성으로 접근. 다만 효소식품은 일반식품이라 <b>기능성 표시 불가</b> — ‘소화’ 표현은 ‘소화를 돕는’ 수준의 일반적 표현 범위에서만.</p>
+    <p class="note">주의: 파로(그레인온)가 카테고리를 선점한 상태라 동일 원료로 정면 대응하면 단가 경쟁. 캡슐 크기·복용 편의·복합(유산균·프리바이오틱스)으로 각도를 틀어야 합니다.</p>
+  </div>
+
+  <div class="rank do">
+    <h3><span class="no">3</span>우베 블루베리효소 — 이미 가진 자산의 재조명</h3>
+    <p>SNS에서 ‘우베’가 디저트 소재로 떴습니다. 설빙이 우베베리치즈설빙을 내며 “SNS 중심으로 관심을 받은 보랏빛 식재료”라고 공식 설명했고, 우베 검색은 22,280·상품 16,402·경쟁 0.74로 아직 열려 있습니다(‘우베 맛’ 10,110 등 맛·디저트 검색이 절반). 우리는 <b>그리닛온 우베 블루베리효소(2g×30포)</b>를 이미 보유·공급 중입니다.</p>
+    <p><b>실행:</b> 원료 설명을 ‘폴리페놀·안토시아닌’ 중심에서 <b>‘보랏빛 우베’ 비주얼 중심</b>으로 바꾸고, 컬러·패키지·숏폼 소재를 디저트 톤으로. 효소식품 등급은 유지하되 ‘우베’ 키워드로 검색 유입을 만드는 것이 목적입니다.</p>
+    <p class="note">주의: 디저트 유행은 반감기가 짧습니다(2~3개월). 원료 리브랜딩 이상의 설비 투자는 금물.</p>
+  </div>
+
+  <div class="rank">
+    <h3><span class="no">4</span>이어서 볼 것 — 콤부차·애사비·스피루리나·타트체리</h3>
+    <p><b>콤부차</b>(21,130·62,342·2.95)는 성인 음용률 51%까지 올라 ‘저당 탄산 대체재’로 자리 잡았지만, 티젠(연 매출 700억 추정) 중심의 분말 스틱 과점입니다. <b>애사비</b>(33,400·경쟁 1.80)는 티젠 90스틱 19,980원까지 단가가 내려와 신규 진입 이익이 얇습니다. 둘 다 <b>단독 신제품보다 기존 제품의 맛·제형 확장</b>으로 접근해야 합니다.</p>
+    <p><b>스피루리나</b>(5,780·24,879·4.30)는 건기식 고시형(항산화·혈중 콜레스테롤)으로 2026년에도 8건 신규 신고가 있었지만 시장 규모가 작습니다. <b>타트체리</b>(5,680·18,077·3.18)는 ‘식물성 멜라토닌 2mg + 타트체리’ 조합이 표준이 되어 30정 4,900~21,800원까지 가격이 벌어졌습니다 — 수면 카테고리는 <b>멜라토닌 원료(라임과피추출물) 규제</b>가 먼저입니다.</p>
+  </div>
+
+  <div class="rank avoid">
+    <h3><span class="no">✕</span>피할 것 — 레드오션·규제 리스크</h3>
+    <p><b>① 여주 효소</b> — 직전주 −45.0%, 2개월 −16.1%. 애터미 52,800원이 시장을 쥐고 있고, 메디피디아 등에서 ‘혈당 근거 부족·저혈당 주의’ 보도가 이어졌습니다. 게다가 ‘여주 효소’는 일반식품, ‘미숙여주주정추출분말’은 건기식으로 규제 트랙이 갈립니다. <b>신규 기획 중단, 기존 거래처 대응만.</b></p>
+    <p><b>② 말차 신제품</b> — 디저트 화제성은 최고지만 제품 검색은 2개월 −9.7%·직전주 −12.2%, 경쟁강도 17.53(상품 223,988개). 카페·편의점 디저트 채널이 이미 포화이고, 건기식 각도에선 인정 기능성이 없습니다.</p>
+    <p><b>③ 모링가</b> — 4,280 검색에 상품 27,669개(경쟁 6.46), 2개월 +7.4%지만 최근주 −4.5%. 화제성 자체가 없습니다.</p>
+    <p><b>④ 규제 공통</b> — 식약처 공고 제2026-513호(12/23 의견마감): 간 주의 원료 혼합금지, 기타원료 기능성분 30% 미만, <b>상어간유·테아닌 주의문구 신설</b>. 액상 마그네슘에 테아닌을 넣는 구성은 영·유아·어린이 금지 문구를 라벨에 선반영해야 합니다. ‘파이버맥싱’을 건기식으로 표시하면 안 되고(일반식품), ‘샐러드 대체’·‘다이어트’ 표현은 표시광고법 위반 소지가 있습니다.</p>
+  </div>
+</section>
+
+<!-- ⑤ -->
+<section id="s5">
+  <h2><span class="num">5</span>맨 끝 요약 표</h2>
+  <p class="lead">품목 / 구분 / 주력 채널 / 대표 가격대 / 월 검색수 / 상품수 / 경쟁강도 / 최근 동향 / 추천 여부. 칩과 검색으로 좁혀 볼 수 있습니다.</p>
+  <div class="chips" id="chips"></div>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="품목·채널·키워드 검색 (예: 젤리, 홈쇼핑, 효소)">
+    <span id="cnt"></span>
+  </div>
+  <div class="tbl-wrap" style="max-height:none">
+    <table id="sumTbl">
+      <thead><tr>
+        <th>품목</th><th>구분</th><th>주력 채널</th><th>대표 가격대</th>
+        <th class="num">월 검색수</th><th class="num">상품수</th><th class="num">경쟁</th>
+        <th class="num">직전주</th><th class="num">2개월</th><th>시장·경쟁 신호</th><th>추천 여부</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">가격은 2026-12-05까지 확인된 판매가(프로모션·구성에 따라 변동). ‘—’는 이번에 별도 조회하지 않은 항목입니다.</p>
+</section>
+
+<!-- ⑥ -->
+<section id="s6">
+  <h2><span class="num">6</span>출처</h2>
+  <div class="card src">
+    <b>실측 데이터</b>
+    <ul>
+      <li>아이템스카우트 키워드분석(2026-12-05 00:37~01:03 조회): 월 검색수·상품수·경쟁강도·일간 트렌드 순위. 캡슐레이션효소 일간 10위.</li>
+      <li>네이버 데이터랩 검색어트렌드(2026-09-04~12-04 일간 → 주간 일평균 집계, 12-05 조회). 세트 A·B·D 각각 별도 세션 조회·다운로드.</li>
+      <li>기존 주간 건기식 시장조사 대시보드 v5.1(2026-11-30) 및 notes.md — 11/30 비교 기준값.</li>
+    </ul>
+    <b>시장·유통 근거</b>
+    <ul>
+      <li>롯데홈쇼핑·GS홈쇼핑·SK스토아·신세계쇼핑 ‘그레인온 골드 파로효소 캡슐레이션’ 편성(11/12·11/15·11/16·11/20·11/24·11/25·11/26·11/27·11/30·12/4) — 홈쇼핑모아 DataHub, live.ecomm-data.com, SK스토아 상품페이지(12/4), 신세계쇼핑(14박스 239,000원·상품평 4.9/277건).</li>
+      <li>포인트데일리 2026-12-04 「제로 다음은 식이섬유…K-푸드 ‘파이버맥싱’에 꽂히다」 — 식이섬유 미달 섭취자 62.4%(2016~18)→67.5%(2022~24), hy 하루야채 파이버맥싱 13g, 오뚜기·오리온·샘표·대상·매일유업.</li>
+      <li>얼루어 코리아 2026-11-19 「파이버맥싱 식습관이 트렌드」 — 틱톡 #fibremaxxing 1.5억 뷰, 이너랩 홀드잇 젤리·글루어트 베지스타터·스위치온 차전자피.</li>
+      <li>중앙일보 2026-10-24 / 이데일리 2026-08-02 — 식이섬유 건기식 판매액 186억(2019)→326억, 파이버맥싱 검색 전월 대비 +50%.</li>
+      <li>스마트경제 2026-11-19 — 설빙 트렌드 메뉴 비중 20%, 말차설빙·우베베리치즈설빙(우베는 “SNS 중심 관심 식재료” 공식 설명).</li>
+      <li>우먼타임스 2026-11-16 — CU ‘모찌 파베 초콜릿 말차맛’ 4,500원(10/22 출시, 생초코모찌 한 달 40만개).</li>
+      <li>매일경제 2026-03-28 — 콤부차 성인 음용률 51%, 티젠 매출 2020년 204억→2024년 566억(2025년 700억 추정), 올리브영 +93%.</li>
+      <li>뉴스탭 2026-03-21 — 티젠 애사비소다 GS25 입점, 애사비 5,000mg. 핫딜차트·당근카페 2026-11-29 — 티젠 애사비 90스틱 19,980~24,980원.</li>
+      <li>코니허브·타이밍 가격기록(2026-11-09·11-16·11-26) — 타트체리+식물성 멜라토닌 30정 4,900~21,800원, 비바트리 5,280원.</li>
+      <li>프로틴팩트(식약처 2026-11-25 기준) — 스피루리나 고시형, 신고 127개·업소 34곳, 2026년 8건 신규 신고.</li>
+      <li>live.ecomm-data.com 2026-11-23 — 고려은단 네이버쇼핑LIVE(관절 올케어 콘드로이친·MSM·NAG 3개 143,900원, 멀티비타민 61,900원).</li>
+      <li>X(트위터) 2026-11-03 삼양 ‘스민남’ EP.9 파이버맥싱 협찬, 2026-11-13 샐러드 캔디 공구 — SNS 확산 정황.</li>
+      <li>식약처 공고 제2026-513호(기존 v5.1 자료) — 상어간유·테아닌 주의문구 신설, 12/23 의견마감.</li>
+    </ul>
+    <p class="note">확인되지 않은 수치는 넣지 않았습니다. 데이터랩 지수는 세트 내 상대값이며, 11/30 주는 4일치입니다. 아이템스카우트 값은 조회 시점 스냅샷이라 다음 주에 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div>주식회사 라온젠 · 슈퍼푸드 SNS·라방 2개월 시장조사 · 2026-12-05 v1.0 · 사내 공유용</div>
+  <div>kensy016-hub.github.io/-/market/superfood/ · 조사·작성 써니</div>
+</footer>
+</div>
+
+<script>
+const D = {
+  cards: [
+    {b:'new', n:'파이버맥싱 · 샐러드젤리', sm:'식이섬유 젤리 · 2026 메가트렌드', s:'23,130', p:'691', c:'0.03', w:'+20.5%', wp:'up',
+     form:'젤리(삼방파우치) 25g×14포', ch:'쿠팡 로켓·그로우 / 올리브영 / 인플루언서 공구',
+     price:'14포 26,900~27,870원 · 3박스 69,900원 · 4박스 82,780원(홈쇼핑)',
+     sell:'경쟁 0.03 · 상품 691개로 사실상 빈 시장. 식이섬유 6,100mg 스펙 우위. 30~50대 여성 구매 85~89%.',
+     bad:'‘샐러드 대체’ 오인 표현 금지(캔디류). 유기농 인증·46종 원료가 원가·유통기한 부담. 유행 반감기 짧음.',
+     diff:'기존 조사에서 MD “빠른 진행”이던 샐러드 젤리가 2개월 +80.5%로 시장이 붙었고, 키워드가 ‘파이버맥싱’으로 이동.'},
+    {b:'new', n:'캡슐레이션 효소 (파로)', sm:'효소 캡슐 · 홈쇼핑 신카테고리', s:'136,540', p:'4,990', c:'0.04', w:'+16.3%', wp:'up',
+     form:'캡슐(1.8g×30포/박스)', ch:'롯데·GS·SK스토아·신세계홈쇼핑 + 카카오·네이버 라이브',
+     price:'10박스 179,000원 · 14박스 239,000원 · 16박스 라이브 272,000원(정가 544,000원)',
+     sell:'일간 트렌드 10위. 11월 한 달 홈쇼핑 4사 10회+ 편성. ‘가루 효소’를 캡슐로 바꾼 제형 혁신이 수요를 만듦.',
+     bad:'효소식품=일반식품이라 기능성 표시 불가. 그레인온이 원료·카테고리 선점. 동일 원료 정면 대응 시 단가 경쟁.',
+     diff:'기존 조사엔 없던 소재. 원료 대표어 ‘효소’(상품 221,480·경쟁 5.91)는 포화인데 캡슐화 키워드만 비어 있음.'},
+    {b:'new', n:'콤부차', sm:'분말 스틱 · 저당 탄산 대체재', s:'21,130', p:'62,342', c:'2.95', w:'+6.6%', wp:'up',
+     form:'분말 스틱 / RTD', ch:'편의점·대형마트·올리브영·쿠팡',
+     price:'티젠 90스틱 19,980~24,980원 · 10스틱 7,500원(1+1)',
+     sell:'성인 음용률 51%(2026.3). 티젠 올리브영 매출 +93%. 분말형이 RTD의 1/3 가격으로 침투율을 끌어올림.',
+     bad:'티젠 과점(연 700억 추정). 신규 브랜드는 ‘맛·기능(프리바이오틱스)’ 각도 없으면 가격 비교만 남음.',
+     diff:'2개월 +0.3%로 성장 정체, 직전주 +6.6% 반등. 성장주가 아니라 ‘대체재 침투’ 국면.'},
+    {b:'new', n:'애사비 (애플사이다비니거)', sm:'스틱·RTD · 자기관리 음료', s:'33,400', p:'62,383', c:'1.80', w:'+5.9%', wp:'up',
+     form:'스틱 / 탄산 RTD', ch:'쿠팡·네이버·편의점(GS25)',
+     price:'티젠 90스틱 19,980원(정가 63,000원) · 모던구루 21포 16,900원',
+     sell:'여성 자기관리 수요 + 제로 탄산 대체. GS25 입점으로 오프라인 접점 확대. 리뷰 1,500건·평점 4.9.',
+     bad:'스틱 1개 222~278원까지 단가 붕괴. ‘식초 성분’ 이상의 기능성 표시 불가. 티젠·동서식품 경쟁.',
+     diff:'2개월 −4.4%로 정체. 이미 대중화 단계 — 신규 진입보다 기존 제품 라인 확장용.'},
+    {b:'new', n:'말차', sm:'디저트 소재 · SNS 최강 비주얼', s:'12,780', p:'223,988', c:'17.53', w:'−12.2%', wp:'down',
+     form:'분말 / 디저트·음료', ch:'카페·베이커리·편의점(CU)·설빙',
+     price:'CU 모찌 파베 초콜릿 말차 4,500원 · 카페 말차라떼 7,000원대',
+     sell:'인스타·틱톡 비주얼 최강. 설빙 트렌드 메뉴 비중 20%. 디저트 범용성(케이크·크루아상·아이스크림) 넓음.',
+     bad:'상품 223,988개·경쟁 17.53. 제품 검색은 2개월 −9.7%·직전주 −12.2%로 하락. 건기식 인정 기능성 없음.',
+     diff:'화제성(디저트)과 제품 수요(검색)가 반대로 움직인 대표 사례 — 콘텐츠는 뜨겁고 커머스는 식음.'},
+    {b:'new', n:'타트체리 + 식물성 멜라토닌', sm:'수면 · 멜라토닌 2mg 표준화', s:'5,680', p:'18,077', c:'3.18', w:'+6.7%', wp:'up',
+     form:'정 / 분말', ch:'쿠팡·11번가·온라인몰',
+     price:'30정 4,900~21,800원 · 120정 21,170원(더건강드림)',
+     sell:'‘식물성 멜라토닌 2mg + 타트체리’가 수면 보조의 사실상 표준 구성. 진입 단가 낮아 테스트 쉬움.',
+     bad:'멜라토닌은 국내 건기식 원료가 아니어서 라임과피추출물 등 인정 원료로 우회해야 안전. 가격 편차 4배.',
+     diff:'2개월 −12.8%로 식는 중. 수면은 ‘멜라토닌’ 대표어(116,200·경쟁 0.35)가 이미 크게 잡혀 있음.'},
+    {b:'new', n:'스피루리나', sm:'고시형 원료 · 항산화·콜레스테롤', s:'5,780', p:'24,879', c:'4.30', w:'—', wp:'flat',
+     form:'정·캡슐·분말', ch:'온라인·직구·약국',
+     price:'나우푸드 113g 10,350~11,090원 · 454g 37,900원',
+     sell:'건기식 고시형(항산화·혈중 콜레스테롤 개선). 2026년에도 신규 신고 8건 — 꾸준한 수요.',
+     bad:'시장 규모 작음(검색 5,780). 직구 저가 제품이 가격 기준을 잡음. 냄새·맛 거부감.',
+     diff:'기존 조사 미포함. 단독 제품보다 ‘그린 슈퍼푸드 블렌드’ 부원료로 적합.'},
+    {b:'new', n:'치아시드', sm:'원물 · 파이버맥싱 핵심 재료', s:'3,690', p:'6,582', c:'1.78', w:'−2.6%', wp:'down',
+     form:'원물·분말', ch:'쿠팡·홈쇼핑·온라인',
+     price:'500g 8,000~15,000원대',
+     sell:'파이버맥싱 트렌드의 대표 원물(불용성 식이섬유·포만감). 젤리·푸딩 제형의 식감 소재로 활용.',
+     bad:'검색 3,690·2개월 −21.5%. 원물이라 기능성 표시 불가, 단가 낮음.',
+     diff:'단독 상품성은 없고, 샐러드젤리 6100의 배합 소재(1.5%)로 이미 쓰는 위치가 맞음.'},
+    {b:'new', n:'모링가', sm:'분말·정 · 화제성 없음', s:'4,280', p:'27,669', c:'6.46', w:'−4.5%', wp:'down',
+     form:'분말·정', ch:'온라인',
+     price:'분말 200g 9,000~20,000원대',
+     sell:'‘슈퍼푸드’ 원론적 이미지. 인도산 원물 공급 안정적.',
+     bad:'검색 4,280에 상품 27,669개(경쟁 6.46). 2개월 +7.4%지만 최근주 −4.5%로 모멘텀 없음.',
+     diff:'SNS·라방 화제 품목으로 확인되지 않음 — 이번 조사에서 제외 권고.'},
+    {b:'new', n:'올리브오일 (캡슐)', sm:'이너뷰티 · 올영 어워즈', s:'93,600', p:'268,576', c:'2.87', w:'—', wp:'flat',
+     form:'캡슐·오일', ch:'올리브영·쿠팡',
+     price:'올더베러 올리브오일 캡슐 등 2~4만원대',
+     sell:'2026 올리브영 어워즈 ‘베러 웰니스’ 수상 카테고리. 식용오일을 캡슐로 먹는 제형이 화제.',
+     bad:'검색 93,600은 요리용 올리브오일이 대부분(대표 카테고리 올리브유). 캡슐만의 수요는 작음.',
+     diff:'기존 v5.1에서 ‘베러 웰니스’로 추적하던 항목 — 검색 대부분이 식용유라 키워드 분리 필요.'},
+
+    {b:'old', n:'컬리케일 100 (굿헬씨)', sm:'과채가공품 1g×30포', s:'3,410', p:'14,491', c:'4.25', w:'—', wp:'flat',
+     form:'분말 스틱', ch:'자사몰·온라인·약국',
+     price:'공급 5,500원 / 권장 9,000원 / 온라인 11,300원',
+     sell:'유기농 케일분말 100%(폴란드산). 비타민C 93.4mg·철분 1.6mg·칼슘 254mg 등 비교 우위 소구.',
+     bad:'검색 3,410·경쟁 4.25(케일 21,600·2.98). 과채가공품이라 기능성 문구 불가, 단가 낮음.',
+     diff:'기존 라인업 유지. 케일 대표어 대비 검색이 1/6 수준 — ‘컬리케일’ 단독 키워드로는 확장 한계.'},
+    {b:'old', n:'우베 블루베리효소 (그리닛온)', sm:'효소식품 2g×30포', s:'22,280', p:'16,402', c:'0.74', w:'—', wp:'flat',
+     form:'분말 스틱', ch:'온라인·공구·약국',
+     price:'2g×30포 (협의)',
+     sell:'우베 발효효소 + 블루베리. ‘우베’가 SNS 디저트 소재로 부상(설빙 우베베리치즈설빙). 경쟁 0.74로 열림.',
+     bad:'효소식품=일반식품. ‘우베 맛’ 검색(10,110)이 원료 검색보다 커 디저트 유행 의존.',
+     diff:'기존 보유 제품 중 이번 2개월 화제성과 가장 직접 연결 — 리브랜딩 1순위.'},
+    {b:'old', n:'상어연골 콘드로이친 2000', sm:'뮤코다당·단백 고시형', s:'73,900', p:'116,419', c:'1.58', w:'+1.8%', wp:'up',
+     form:'정 (60정·120정)', ch:'약국·B2B·쿠팡 + 라방(고려은단)',
+     price:'1200 13,140~21,900원(1정 219~365원) · 2000 31,900원',
+     sell:'관절 최대어(월 73,900). 2027-01-01 1일 2g 기준과 2000 라인이 일치. 고려은단이 라방에서 복합(MSM·NAG) 3개 143,900원 판매.',
+     bad:'1200은 1정 200원대 혈전. ‘콘드로이친’ 검색 자체가 1년 새 −38%로 성장 아닌 잠식 시장.',
+     diff:'11/30 73,900 → 12/05 74,000 보합. 라방 채널 진입이 새 변수.'},
+    {b:'old', n:'액상 젖산마그네슘', sm:'액상만 · 250mg+B군', s:'176,900', p:'17,004', c:'0.10', w:'−31.9%', wp:'down',
+     form:'액상 병(25ml×14병)', ch:'홈쇼핑·약국·온라인',
+     price:'닥터슈퍼칸 MAX 누적 180만 샷 · 분말 1포 461~497원',
+     sell:'검색 176,900·경쟁 0.10은 여전히 최상위 조합. 액상 250mg+B군·테아닌 구성이 홈쇼핑 표준.',
+     bad:'분말 단가 붕괴(1포 461원). 11월 피크 이후 직전주 −31.9%. 테아닌 주의문구 규제(513호) 반영 필요.',
+     diff:'상품 16,098→17,004개(+906)로 공급 경쟁만 심화. 검색은 184,000→176,900.'},
+    {b:'old', n:'삼백초 · 코엔삼백초', sm:'코·호흡기 개별인정', s:'36,290', p:'21,300', c:'0.59', w:'+51.6%', wp:'up',
+     form:'정·시럽', ch:'홈쇼핑·약국·온라인',
+     price:'코엔삼백초 39,010원 · 일반 삼백초 60정 9,350원',
+     sell:'11/27 곰보배추 삼백초 시럽 출시로 직전주 +51.6% 반등. 코·호흡기 복합 건기식은 여전히 공백.',
+     bad:'1년 새 −18%였고 초저가·시럽 제형 난립. 시장 규모가 매출을 만들기 어려운 구조(MD 보류 유지).',
+     diff:'직전주 반등은 신제품 효과. 보류 판단은 유지하되 거래처 요청 대응.'},
+    {b:'old', n:'여주 효소', sm:'혈당 · 일반식품/건기식 갈림', s:'3,310', p:'12,482', c:'3.77', w:'−45.0%', wp:'down',
+     form:'분말·정', ch:'온라인·공구',
+     price:'애터미 52,800원 · 당찬여주 19,690원 · 유한 리버플러스 90포 58,690원',
+     sell:'혈당+유산균 복합 신고가 이어짐(뉴팜 11/25). 애터미가 여전히 시장 기준.',
+     bad:'직전주 −45.0%, 2개월 −16.1%. ‘혈당 근거 부족·저혈당 주의’ 보도 확산. 이름에 따라 일반식품/건기식 트랙이 갈림.',
+     diff:'기존 ‘유지·관찰’에서 사실상 종료 국면. 신규 기획 중단 권고.'},
+    {b:'old', n:'그린아세로라 비타민C', sm:'천연 비타민C · MD 강력추천', s:'10,810', p:'8,859', c:'0.82', w:'—', wp:'flat',
+     form:'분말 스틱', ch:'쿠팡·공식몰',
+     price:'알레 20,950원 / 쿠팡 19,890원(30회분, 리뷰 2,575)',
+     sell:'건기식 비타민C로 신고하면 기능성 확보. 검색 1년 새 3배(1.7→4.9). 경쟁 0.82.',
+     bad:'11/30 11,840 → 12/05 10,810(−8.7%). 고려은단류 초저가와 붙으면 가격 비교만 남음.',
+     diff:'MD 강력추천 유지. 다만 최근 1주 검색이 꺾여 ‘천연·스틱·맛’ 차별화 없이는 진입 이익 없음.'}
+  ],
+
+  trend: {
+    weeks: ['10/05','10/12','10/19','10/26','11/02','11/09','11/16','11/23','11/30*'],
+    rows: [
+      {n:'파이버맥싱', set:'A', v:[6.2,15.1,9.7,6.9,8.8,11.3,12.9,13.6,16.4], w:'+20.5%', m:'+23.1%'},
+      {n:'샐러드젤리', set:'A', v:[1.1,1.0,0.8,7.1,4.3,1.4,4.1,8.3,8.9], w:'+7.8%', m:'+80.5%'},
+      {n:'캡슐레이션효소', set:'A', v:[71.3,58.6,62.2,53.1,40.4,61.1,99.4,86.0,100], w:'+16.3%', m:'+17.0%'},
+      {n:'식이섬유(대표어)', set:'A', v:[11.3,13.5,12.1,13.3,14.2,13.8,12.6,14.0,13.5], w:'−3.1%', m:'+8.7%'},
+      {n:'치아시드', set:'A', v:[2.1,2.5,3.8,2.8,2.4,2.3,2.0,2.0,1.9], w:'−2.6%', m:'−21.5%'},
+      {n:'애사비', set:'B', v:[94.7,99.4,95.2,94.3,87.7,100,90.0,89.3,94.6], w:'+5.9%', m:'−4.4%'},
+      {n:'콤부차', set:'B', v:[56.7,61.9,57.2,53.5,53.6,63.8,55.2,57.3,61.1], w:'+6.6%', m:'+0.3%'},
+      {n:'말차', set:'B', v:[45.5,40.7,48.2,41.0,41.9,41.6,35.4,39.5,34.6], w:'−12.2%', m:'−9.7%'},
+      {n:'타트체리', set:'B', v:[21.0,19.2,18.0,17.2,16.3,16.0,16.9,16.5,17.6], w:'+6.7%', m:'−12.8%'},
+      {n:'모링가', set:'B', v:[11.0,11.5,11.9,10.5,11.9,11.9,12.0,12.4,11.8], w:'−4.5%', m:'+7.4%'},
+      {n:'젖산마그네슘', set:'D', v:[61.7,71.7,100,81.0,67.8,72.1,84.1,80.1,54.5], w:'−31.9%', m:'−3.3%'},
+      {n:'콘드로이친', set:'D', v:[37.9,33.9,29.6,31.6,32.3,33.7,32.0,31.6,32.2], w:'+1.8%', m:'−2.6%'},
+      {n:'삼백초', set:'D', v:[14.8,15.1,14.7,17.1,15.4,15.8,15.0,13.1,19.8], w:'+51.6%', m:'−3.9%'},
+      {n:'여주효소', set:'D', v:[2.8,1.3,0.8,1.5,2.0,1.3,1.1,0.9,0.5], w:'−45.0%', m:'−16.1%'},
+      {n:'상어간유', set:'D', v:[0.1,0.1,0.1,0.2,0.1,0.1,0.1,0.2,1.1], w:'+630%', m:'−17.2%'}
+    ]
+  },
+
+  scout: [
+    {n:'캡슐레이션효소', g:'신규', s:'136,540', p:'4,990', c:'0.04', d:'—', j:'아주좋음'},
+    {n:'파이버맥싱', g:'신규', s:'23,130', p:'691', c:'0.03', d:'—', j:'아주좋음'},
+    {n:'카무트효소', g:'신규', s:'51,890', p:'32,243', c:'0.62', d:'—', j:'아주좋음'},
+    {n:'우베', g:'기존', s:'22,280', p:'16,402', c:'0.74', d:'—', j:'아주좋음'},
+    {n:'콤부차', g:'신규', s:'21,130', p:'62,342', c:'2.95', d:'—', j:'좋음'},
+    {n:'애사비', g:'신규', s:'33,400', p:'62,383', c:'1.80', d:'—', j:'좋음'},
+    {n:'올리브오일', g:'신규', s:'93,600', p:'268,576', c:'2.87', d:'—', j:'좋음'},
+    {n:'말차', g:'신규', s:'12,780', p:'223,988', c:'17.53', d:'—', j:'나쁨'},
+    {n:'타트체리', g:'신규', s:'5,680', p:'18,077', c:'3.18', d:'—', j:'좋음'},
+    {n:'모링가', g:'신규', s:'4,280', p:'27,669', c:'6.46', d:'—', j:'좋음'},
+    {n:'스피루리나', g:'신규', s:'5,780', p:'24,879', c:'4.30', d:'—', j:'좋음'},
+    {n:'치아시드', g:'신규', s:'3,690', p:'6,582', c:'1.78', d:'—', j:'아주좋음'},
+    {n:'샐러드 젤리', g:'신규', s:'8,530', p:'2,146', c:'0.25', d:'10,530 → 8,530', j:'아주좋음'},
+    {n:'젖산마그네슘', g:'기존', s:'176,900', p:'17,004', c:'0.10', d:'184,000 → 176,900', j:'아주좋음'},
+    {n:'콘드로이친', g:'기존', s:'74,000', p:'116,419', c:'1.58', d:'73,900 → 74,000', j:'아주좋음'},
+    {n:'삼백초', g:'기존', s:'36,290', p:'21,300', c:'0.59', d:'35,150 → 36,290', j:'아주좋음'},
+    {n:'그린아세로라', g:'기존', s:'10,810', p:'8,859', c:'0.82', d:'11,840 → 10,810', j:'아주좋음'},
+    {n:'여주 효소', g:'기존', s:'3,310', p:'12,482', c:'3.77', d:'3,310 → 3,310', j:'좋음'},
+    {n:'상어간유', g:'기존', s:'410', p:'1,098', c:'2.68', d:'150 → 410', j:'좋음'},
+    {n:'컬리케일', g:'기존', s:'3,410', p:'14,491', c:''+4.25, d:'—', j:'좋음'},
+    {n:'케일(대표어)', g:'참고', s:'21,600', p:'64,464', c:'2.98', d:'—', j:'좋음'},
+    {n:'효소(대표어)', g:'참고', s:'37,450', p:'221,480', c:'5.91', d:'—', j:'좋음'},
+    {n:'마그네슘(대표어)', g:'참고', s:'124,700', p:'395,511', c:'3.17', d:'125,500 → 124,700', j:'좋음'},
+    {n:'멜라토닌', g:'참고', s:'116,200', p:'40,394', c:'0.35', d:'—', j:'아주좋음'}
+  ],
+
+  sum: [
+    {n:'파이버맥싱 · 샐러드젤리', g:'new', ch:'쿠팡·올리브영·공구', pr:'14포 26,900~27,870원', s:'23,130', p:'691', c:'0.03', w:'+20.5%', m:'+80.5%', sig:'상품 691개뿐 · 식품사 진입으로 언어 선점', v:'1순위 · 즉시', vc:'g'},
+    {n:'캡슐레이션 효소', g:'new', ch:'홈쇼핑 4사·라이브', pr:'10박스 179,000원~', s:'136,540', p:'4,990', c:'0.04', w:'+16.3%', m:'+17.0%', sig:'일간 트렌드 10위 · 11월 10회+ 편성', v:'1순위 · 제형', vc:'g'},
+    {n:'우베 블루베리효소', g:'old', ch:'온라인·공구·약국', pr:'2g×30포(협의)', s:'22,280', p:'16,402', c:'0.74', w:'—', m:'—', sig:'설빙 우베 디저트로 재조명', v:'1순위 · 리브랜딩', vc:'g'},
+    {n:'상어연골 콘드로이친 2000', g:'old', ch:'약국·B2B·라방', pr:'2000 31,900원', s:'74,000', p:'116,419', c:'1.58', w:'+1.8%', m:'−2.6%', sig:'2027 2g 기준 부합 · 라방 진입', v:'유지 · 1군', vc:'b'},
+    {n:'액상 젖산마그네슘', g:'old', ch:'홈쇼핑·약국', pr:'분말 1포 461원', s:'176,900', p:'17,004', c:'0.10', w:'−31.9%', m:'−3.3%', sig:'피크 후 진정 · 상품 +906개', v:'유지 · 액상만', vc:'b'},
+    {n:'콤부차', g:'new', ch:'편의점·마트·올리브영', pr:'90스틱 19,980원', s:'21,130', p:'62,342', c:'2.95', w:'+6.6%', m:'+0.3%', sig:'음용률 51% · 티젠 과점', v:'벤치마크', vc:'p'},
+    {n:'애사비', g:'new', ch:'쿠팡·편의점', pr:'90스틱 19,980원', s:'33,400', p:'62,383', c:'1.80', w:'+5.9%', m:'−4.4%', sig:'단가 278원/스틱까지 하락', v:'관찰', vc:'a'},
+    {n:'타트체리 + 멜라토닌', g:'new', ch:'쿠팡·11번가', pr:'30정 4,900~21,800원', s:'5,680', p:'18,077', c:'3.18', w:'+6.7%', m:'−12.8%', sig:'식물성 멜라토닌 2mg 표준화', v:'관찰 · 규제 선행', vc:'a'},
+    {n:'그린아세로라 비타민C', g:'old', ch:'쿠팡·공식몰', pr:'19,890~20,950원', s:'10,810', p:'8,859', c:'0.82', w:'—', m:'—', sig:'최근 1주 검색 −8.7%', v:'유지 · 차별화 필수', vc:'b'},
+    {n:'삼백초 · 코엔삼백초', g:'old', ch:'홈쇼핑·약국', pr:'39,010원 / 60정 9,350원', s:'36,290', p:'21,300', c:'0.59', w:'+51.6%', m:'−3.9%', sig:'시럽 신제품 반등 · 복합 공백', v:'보류 유지', vc:'n'},
+    {n:'스피루리나', g:'new', ch:'온라인·직구', pr:'113g 10,350원', s:'5,780', p:'24,879', c:'4.30', w:'—', m:'—', sig:'고시형 · 신고 127개', v:'부원료 검토', vc:'a'},
+    {n:'치아시드', g:'new', ch:'쿠팡·홈쇼핑', pr:'500g 8,000~15,000원', s:'3,690', p:'6,582', c:'1.78', w:'−2.6%', m:'−21.5%', sig:'파이버맥싱 원물 소재', v:'부원료로만', vc:'a'},
+    {n:'올리브오일 캡슐', g:'new', ch:'올리브영·쿠팡', pr:'2~4만원대', s:'93,600', p:'268,576', c:'2.87', w:'—', m:'—', sig:'검색 대부분 식용유', v:'관찰', vc:'a'},
+    {n:'말차', g:'new', ch:'카페·편의점·설빙', pr:'CU 모찌 4,500원', s:'12,780', p:'223,988', c:'17.53', w:'−12.2%', m:'−9.7%', sig:'디저트 화제 vs 제품 하락', v:'진입 비추', vc:'r'},
+    {n:'모링가', g:'new', ch:'온라인', pr:'분말 200g 9,000~20,000원', s:'4,280', p:'27,669', c:'6.46', w:'−4.5%', m:'+7.4%', sig:'화제성 없음', v:'제외', vc:'r'},
+    {n:'여주 효소', g:'old', ch:'온라인·공구', pr:'애터미 52,800원', s:'3,310', p:'12,482', c:'3.77', w:'−45.0%', m:'−16.1%', sig:'검색 붕괴 · 근거 논란', v:'중단', vc:'r'},
+    {n:'컬리케일 100', g:'old', ch:'자사몰·약국', pr:'공급 5,500 / 온라인 11,300원', s:'3,410', p:'14,491', c:'4.25', w:'—', m:'—', sig:'케일 대표어의 1/6', v:'유지', vc:'b'}
+  ]
+};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cls(p){return p==='up'?'up':(p==='down'?'down':'flat');}
+
+/* cards */
+(function(){
+  const box=document.getElementById('cards');
+  if(!box) return;
+  box.innerHTML = D.cards.map(function(x){
+    const badge = x.b==='new' ? '<span class="badge new">써니 추천 · SNS·라방 화제</span>' : '<span class="badge old">기존 보유·지정 연계</span>';
+    return '<div class="card '+(x.b==='new'?'new':'old')+'">'
+      + badge + '<h3>'+esc(x.n)+'</h3><div class="sm">'+esc(x.sm)+'</div>'
+      + '<div class="stats">'
+      + '<div class="stat"><span class="l">월 검색수</span><span class="n">'+esc(x.s)+'</span></div>'
+      + '<div class="stat"><span class="l">상품수</span><span class="n">'+esc(x.p)+'</span></div>'
+      + '<div class="stat"><span class="l">경쟁강도</span><span class="n">'+esc(x.c)+'</span></div>'
+      + '<div class="stat"><span class="l">직전주</span><span class="n '+cls(x.wp)+'">'+esc(x.w)+'</span></div>'
+      + '</div><dl>'
+      + '<dt>제형</dt><dd>'+esc(x.form)+'</dd>'
+      + '<dt>주요 채널</dt><dd>'+esc(x.ch)+'</dd>'
+      + '<dt>대표 제품·가격</dt><dd>'+esc(x.price)+'</dd>'
+      + '<dt>셀링포인트</dt><dd>'+esc(x.sell)+'</dd>'
+      + '<dt>소비자 불만·주의</dt><dd class="warn">'+esc(x.bad)+'</dd>'
+      + '<dt>기존 데이터 대비 변화</dt><dd>'+esc(x.diff)+'</dd>'
+      + '</dl></div>';
+  }).join('');
+})();
+
+/* trend table */
+(function(){
+  const tb=document.querySelector('#trendTbl tbody');
+  if(!tb) return;
+  const setNames={'A':'A · 식이섬유군','B':'B · 디저트·음료군','D':'D · 기존 추적군'};
+  tb.innerHTML = D.trend.rows.map(function(r){
+    const cells=r.v.map(function(v){
+      const w=Math.max(3,Math.min(100,v));
+      return '<td class="num"><div style="display:flex;align-items:center;gap:6px;justify-content:flex-end">'
+        + '<div class="bar" style="width:46px"><i style="width:'+w+'%"></i></div>'
+        + '<span>'+v+'</span></div></td>';
+    }).join('');
+    return '<tr><td><b>'+esc(r.n)+'</b></td><td style="color:#6b7280;font-size:11px">'+setNames[r.set]+'</td>'+cells
+      + '<td class="num '+cls(r.w.charAt(0)==='+'?'up':(r.w.charAt(0)==='−'?'down':'flat'))+'"><b>'+esc(r.w)+'</b></td>'
+      + '<td class="num '+cls(r.m.charAt(0)==='+'?'up':(r.m.charAt(0)==='−'?'down':'flat'))+'">'+esc(r.m)+'</td></tr>';
+  }).join('');
+})();
+
+/* scout table */
+(function(){
+  const tb=document.querySelector('#scoutTbl tbody');
+  if(!tb) return;
+  tb.innerHTML = D.scout.map(function(r){
+    const j = r.j==='아주좋음'?'g':(r.j==='좋음'?'b':(r.j==='나쁨'?'r':'a'));
+    return '<tr><td><b>'+esc(r.n)+'</b></td><td>'+esc(r.g)+'</td>'
+      + '<td class="num">'+esc(r.s)+'</td><td class="num">'+esc(r.p)+'</td><td class="num">'+esc(r.c)+'</td>'
+      + '<td class="num" style="font-size:11.5px;color:#6b7280">'+esc(r.d)+'</td>'
+      + '<td><span class="pill '+j+'">'+esc(r.j)+'</span></td></tr>';
+  }).join('');
+})();
+
+/* summary table + filters */
+(function(){
+  const tb=document.querySelector('#sumTbl tbody');
+  const chipsEl=document.getElementById('chips');
+  const qEl=document.getElementById('q');
+  const cntEl=document.getElementById('cnt');
+  if(!tb||!chipsEl||!qEl||!cntEl) return;
+
+  const filters=[{k:'all',t:'전체'},{k:'new',t:'신규 (SNS·라방)'},{k:'old',t:'기존 연계'},{k:'pick',t:'추천'},{k:'hold',t:'보류·비추'}];
+  let cur='all', term='';
+
+  chipsEl.innerHTML = filters.map(function(f,i){
+    return '<button class="chip'+(i===0?' on':'')+'" data-k="'+f.k+'">'+f.t+'</button>';
+  }).join('');
+
+  function match(r){
+    if(cur==='new' && r.g!=='new') return false;
+    if(cur==='old' && r.g!=='old') return false;
+    if(cur==='pick' && !(r.vc==='g'||r.vc==='b')) return false;
+    if(cur==='hold' && !(r.vc==='n'||r.vc==='r'||r.vc==='a')) return false;
+    if(term){
+      const hay=[r.n,r.ch,r.pr,r.sig,r.v].join(' ').toLowerCase();
+      if(hay.indexOf(term)<0) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const rows=D.sum.filter(match);
+    tb.innerHTML = rows.length ? rows.map(function(r){
+      const gc = r.g==='new'?'g':'b';
+      const wc = r.w.charAt(0)==='+'?'up':(r.w.charAt(0)==='−'?'down':'flat');
+      const mc = r.m.charAt(0)==='+'?'up':(r.m.charAt(0)==='−'?'down':'flat');
+      return '<tr><td><b>'+esc(r.n)+'</b></td>'
+        + '<td><span class="pill '+gc+'">'+(r.g==='new'?'신규':'기존')+'</span></td>'
+        + '<td>'+esc(r.ch)+'</td><td>'+esc(r.pr)+'</td>'
+        + '<td class="num">'+esc(r.s)+'</td><td class="num">'+esc(r.p)+'</td><td class="num">'+esc(r.c)+'</td>'
+        + '<td class="num '+wc+'">'+esc(r.w)+'</td><td class="num '+mc+'">'+esc(r.m)+'</td>'
+        + '<td style="font-size:11.5px;color:#4b5563">'+esc(r.sig)+'</td>'
+        + '<td><span class="pill '+r.vc+'">'+esc(r.v)+'</span></td></tr>';
+    }).join('') : '<tr><td colspan="11" style="text-align:center;color:#6b7280;padding:22px">조건에 맞는 품목이 없습니다. 필터를 초기화하거나 다른 검색어를 입력해 주세요.</td></tr>';
+    cntEl.textContent = rows.length + ' / ' + D.sum.length + '개 품목';
+  }
+
+  chipsEl.addEventListener('click', function(e){
+    const b=e.target.closest('.chip'); if(!b) return;
+    cur=b.getAttribute('data-k');
+    Array.prototype.forEach.call(chipsEl.children,function(c){c.classList.toggle('on',c===b);});
+    render();
+  });
+  qEl.addEventListener('input', function(){ term=qEl.value.trim().toLowerCase(); render(); });
+  render();
+
+  document.getElementById('csvBtn').addEventListener('click', function(){
+    const head=['품목','구분','주력 채널','대표 가격대','월 검색수','상품수','경쟁강도','직전주','2개월','시장 신호','추천'];
+    const lines=[head.join(',')];
+    D.sum.forEach(function(r){
+      const row=[r.n,(r.g==='new'?'신규':'기존'),r.ch,r.pr,r.s,r.p,r.c,r.w,r.m,r.sig,r.v]
+        .map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(',');
+      lines.push(row);
+    });
+    const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='슈퍼푸드_SNS라방_요약표_2026-12-05.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+})();
+
+document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+</script>
+</body>
+</html>
