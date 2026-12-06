@@ -68,7 +68,8 @@
   nav.toc a b{color:var(--blue);margin-right:4px}
 
   /* ---------- section ---------- */
-  section{margin:34px 0 0}
+  section{margin:34px 0 0;scroll-margin-top:72px}
+  h3.sub[id]{scroll-margin-top:72px}
   .sec-head{display:flex;align-items:flex-end;gap:12px;margin:0 0 14px;flex-wrap:wrap}
   .sec-num{
     flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;
@@ -1084,11 +1085,6 @@
       document.getElementById('cpSummary').textContent = '영향 품목 보기';
     }
 
-    // hero numbers mirror the default scenario
-    var hg = document.getElementById('heroGain');
-    if(hg) hg.textContent = signedMan(r.extra) + ' 원';
-    document.getElementById('heroNewNet').textContent = man(net) + '만';
-    document.getElementById('heroNewRate').textContent = pct(rate);
   }
   lcEls.forEach(function(c){ c.addEventListener('change', function(){
     lossAll.checked = lcEls.every(function(x){return x.checked;});
