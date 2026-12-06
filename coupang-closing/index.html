@@ -871,6 +871,7 @@
   function nf(v){ return Math.round(v).toLocaleString('ko-KR'); }
   function man(v){ return Math.round(v/1e4).toLocaleString('ko-KR'); }
   function man1(v){ return (v/1e4).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+  function mw(v){ return Math.abs(v)>=1e6 ? man(v) : man1(v); }
   function compact(v){
     var a = Math.abs(v);
     if(a >= 1e8) return (v/1e8).toFixed(2).replace(/\.00$/,'') + '억';
@@ -904,8 +905,8 @@
   /* ---------- comparison strip ---------- */
   var cs = [
     ['매출', compact(T.rev), compact(COMP.totals.rev), '경쟁사 2.98배'],
-    ['순익률', pct(T.net_r*100), pct(COMP.totals.net_r*100), '순익 5,355만 vs 3.66억'],
-    ['광고비율', pct(T.ad_r*100), pct(COMP.totals.ad_r*100), '경쟁사가 4.4%p 낮음'],
+    ['순익률', pct(T.net_r*100), pct(COMP.totals.net_r), '순익 5,355만 vs 3.66억'],
+    ['광고비율', pct(T.ad_r*100), pct(COMP.totals.ad_r), '경쟁사가 4.5%p 낮음'],
     ['ROAS', pct(T.roas), pct(COMP.totals.roas), 'BEP 대비 −65%p vs +78%p']
   ];
   var cg = document.getElementById('cmpStrip');
