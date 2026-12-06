@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 · 네이버 통합 11월 마감 정밀진단 · 경쟁사 벤치마킹 · 향후 방향성 (2026-12-07)</title>
+<meta name="description" content="라온젠·더존케이 쿠팡·네이버 통합 11월 마감 손익 진단, 품목별 BEP ROAS, 12월 개선 시뮬레이터, 채널 투트랙 전략과 12월~27년 1분기 로드맵.">
+<style>
+  :root{
+    --navy:#0b2540; --navy2:#123a60; --navy3:#1b4f7a;
+    --blue:#2563eb; --blue-soft:#e9f0fe; --blue-line:#c7d8fb;
+    --green:#047857; --green-soft:#e6f6ef; --green-line:#b7e4ce;
+    --red:#b42318; --red-soft:#fdecea; --red-line:#f6c9c3;
+    --amber:#b45309; --amber-soft:#fdf4e3; --amber-line:#f2d9a8;
+    --violet:#6d28d9; --violet-soft:#f2ecfd;
+    --ink:#0f172a; --ink2:#334155; --ink3:#64748b; --ink4:#94a3b8;
+    --line:#e2e8f0; --line2:#cbd5e1; --bg:#f4f6f9; --card:#fff;
+    --r:14px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; font-size:15px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 18px 64px}
+  a{color:var(--blue);text-decoration:none}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.3}
+  p{margin:0}
+  button{font:inherit}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(1200px 420px at 85% -10%, #1d5e8e 0%, transparent 60%),
+               linear-gradient(160deg,#0a2138 0%, #0f3355 60%, #14476e 100%);
+    color:#fff; padding:30px 0 26px; margin-bottom:26px;
+    border-radius:0 0 24px 24px; box-shadow:0 10px 34px rgba(11,37,64,.22);
+  }
+  .hero .wrap{padding-bottom:0}
+  .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:#8fc2dd;margin-bottom:9px}
+  .hero h1{font-size:27px;font-weight:800;color:#fff;margin-bottom:8px}
+  .hero h1 span{display:block;font-size:16px;font-weight:600;color:#bcd6e7;margin-top:6px;letter-spacing:-.01em}
+  .hero .meta{font-size:12.5px;color:#a9c6da;margin-top:12px;line-height:1.7}
+  .hero .meta b{color:#e8f2f8;font-weight:600}
+  .badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:11.5px;font-weight:700;color:#dceaf4;background:rgba(255,255,255,.10);
+         border:1px solid rgba(255,255,255,.20);border-radius:999px;padding:4px 11px}
+  .hero-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .hero-tools button{
+    cursor:pointer;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.10);
+    color:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700
+  }
+  .hero-tools button:hover{background:rgba(255,255,255,.18)}
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav.toc .inner{max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;gap:6px;overflow-x:auto}
+  nav.toc a{
+    flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink2);padding:7px 13px;border-radius:999px;
+    border:1px solid transparent;white-space:nowrap
+  }
+  nav.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+  nav.toc a b{color:var(--blue);margin-right:4px}
+
+  /* ---------- section ---------- */
+  section{margin:34px 0 0}
+  .sec-head{display:flex;align-items:flex-end;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+  .sec-num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px
+  }
+  .sec-head h2{font-size:21px;font-weight:800}
+  .sec-head .desc{font-size:13px;color:var(--ink3);margin-left:auto}
+  h3.sub{font-size:16px;font-weight:800;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h3.sub .tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue-soft);
+              border-radius:6px;padding:2px 7px;letter-spacing:.02em}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .pad{padding:18px 20px}
+  .muted{color:var(--ink3);font-size:13px}
+  .small{font-size:12.5px}
+  .tiny{font-size:11.5px}
+
+  /* ---------- kpi ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px 15px 13px;box-shadow:var(--shadow)}
+  .kpi .lab{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+  .kpi .val{font-size:23px;font-weight:800;margin:6px 0 2px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:11.5px;color:var(--ink3);line-height:1.45}
+  .kpi.hl{border-color:var(--blue-line);background:linear-gradient(180deg,#f7faff,#fff)}
+  .up{color:var(--green);font-weight:700}
+  .down{color:var(--red);font-weight:700}
+  .flat{color:var(--ink3);font-weight:700}
+
+  /* channel mix */
+  .chan{margin-bottom:12px}
+  .chan-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+  .chan-top .v{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+  .chan-top .l{font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+  .chan-top .s{font-size:12.5px;color:var(--ink3);margin-top:3px}
+  .stack{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eef2f7}
+  .stack div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;padding:0 6px}
+  .seg-c{background:linear-gradient(90deg,#1d4ed8,#2563eb)}
+  .seg-n{background:linear-gradient(90deg,#059669,#10b981)}
+  .chan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .chan-cell{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfdff}
+  .chan-cell .t{font-size:11.5px;font-weight:800;color:var(--ink3)}
+  .chan-cell .m{font-size:15.5px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+  .chan-cell .d{font-size:11.5px;color:var(--ink3);margin-top:2px;line-height:1.5}
+  .chan-cell.nv{background:#f6fdf9;border-color:var(--green-line)}
+
+  /* ---------- verdict ---------- */
+  .verdict{
+    margin-top:12px;border-radius:var(--r);padding:18px 20px;background:linear-gradient(120deg,#0f3355,#17496f);
+    color:#eaf4fb;border:1px solid #1c4f78;box-shadow:0 8px 22px rgba(15,51,85,.18)
+  }
+  .verdict .t{font-size:12px;font-weight:800;letter-spacing:.12em;color:#8fc2dd;margin-bottom:6px}
+  .verdict p{font-size:15.5px;line-height:1.7}
+  .verdict b{color:#fff}
+  .verdict .num{color:#ffd480;font-weight:800}
+
+  .diag-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .diag{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;box-shadow:var(--shadow)}
+  .diag .no{font-size:11px;font-weight:800;color:#fff;background:var(--navy2);border-radius:6px;padding:2px 7px;display:inline-block;margin-bottom:8px}
+  .diag h4{font-size:14.5px;font-weight:800;margin-bottom:6px}
+  .diag p{font-size:12.8px;color:var(--ink2);line-height:1.62}
+  .diag .big{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px}
+
+  /* waterfall */
+  .wf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;margin-top:2px}
+  .wf .col{text-align:center}
+  .wf .bararea{height:150px;display:flex;align-items:flex-end;justify-content:center}
+  .wf .bar{width:64%;border-radius:8px 8px 0 0;min-height:3px}
+  .wf .v{font-size:15px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+  .wf .l{font-size:11.5px;color:var(--ink3);margin-top:2px}
+
+  /* comparison strip */
+  .cmp-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .cmp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .cmp .l{font-size:11.5px;color:var(--ink3);font-weight:700}
+  .cmp .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px}
+  .cmp .a{font-size:15px;font-weight:800}
+  .cmp .b{font-size:13px;font-weight:700;color:var(--ink3)}
+  .cmp .d{font-size:11px;color:var(--ink4);margin-top:3px}
+
+  /* ---------- table ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{background:#f8fafc;font-size:11.5px;font-weight:800;color:var(--ink2);position:sticky;top:0;z-index:2}
+  th.l,td.l{text-align:left}
+  tbody tr:hover{background:#fbfdff}
+  tr.total td{background:#f1f5f9;font-weight:800;border-top:2px solid var(--line2)}
+  tr.total.top td{position:sticky;top:0}
+  td.name{font-weight:700;white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  .neg{color:var(--red)}
+  .pos{color:var(--green)}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable:hover{color:var(--blue)}
+  th.sortable .ar{opacity:.35;font-size:10px;margin-left:3px}
+  th.sortable.on .ar{opacity:1;color:var(--blue)}
+
+  .pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.5}
+  .pill.g{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .pill.r{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
+  .pill.a{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+  .pill.b{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-line)}
+  .pill.gray{background:#f1f5f9;color:var(--ink3);border:1px solid var(--line)}
+
+  /* inline bars */
+  .barcell{display:flex;align-items:center;gap:7px;justify-content:flex-end;min-width:120px}
+  .track{position:relative;width:86px;height:9px;border-radius:999px;background:#eef2f7;overflow:visible;flex:0 0 auto}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+  .fill.g{background:#10b981}.fill.r{background:#ef4444}.fill.a{background:#f59e0b}.fill.b{background:#3b82f6}
+  .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#0f172a;border-radius:2px}
+  .barcell .n{font-size:12px;font-weight:700;min-width:38px;text-align:right}
+
+  .roasbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:180px}
+  .roasbar .track{width:120px;height:8px;overflow:hidden}
+  .roasbar .n{font-size:12px;font-weight:700;min-width:52px;text-align:right}
+  .roasbar .g{font-size:11px;font-weight:800;min-width:56px;text-align:right}
+
+  /* ---------- group cards ---------- */
+  .group-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .gcard{border:1px solid var(--line);border-left:4px solid var(--ink4);border-radius:var(--r);background:#fff;padding:15px 17px;box-shadow:var(--shadow)}
+  .gcard.red{border-left-color:#dc2626}.gcard.amber{border-left-color:#f59e0b}
+  .gcard.green{border-left-color:#10b981}.gcard.blue{border-left-color:#3b82f6}
+  .gcard h4{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gcard .nums{display:flex;gap:14px;flex-wrap:wrap;margin:9px 0 7px;font-size:12px;color:var(--ink3)}
+  .gcard .nums b{color:var(--ink);font-size:13.5px}
+  .gcard ul{margin:6px 0 0;padding-left:17px;font-size:12.6px;color:var(--ink2);line-height:1.65}
+  .gcard li{margin:2px 0}
+  .gcard li b{font-weight:800}
+
+  /* ---------- simulator ---------- */
+  .sim{display:grid;grid-template-columns:1fr 360px;gap:14px;align-items:start}
+  .sim-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+  .sim-panel h4{font-size:14px;font-weight:800;margin-bottom:4px}
+  .lever{border-top:1px dashed var(--line);padding:12px 0 2px;margin-top:10px}
+  .lever:first-of-type{border-top:0;padding-top:4px;margin-top:2px}
+  .lever .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .lever .lh .t{font-size:13px;font-weight:800}
+  .lever .lh .amt{font-size:12.5px;font-weight:800;color:var(--green)}
+  .lever .hint{font-size:11.5px;color:var(--ink3);margin:-2px 0 7px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:12.6px;padding:5px 0;color:var(--ink2);cursor:pointer}
+  .chk input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+  .chk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chk .ef{font-weight:800;color:var(--green);font-size:12px;font-variant-numeric:tabular-nums}
+  .chk .ef.zero{color:var(--ink4)}
+  .chk:hover{color:var(--ink)}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:#f8fafc}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink2);border-right:1px solid var(--line)}
+  .seg label:last-child span{border-right:0}
+  .seg input:checked + span{background:var(--navy);color:#fff}
+  .sim-result{position:sticky;top:64px;background:linear-gradient(170deg,#0d2b48,#14476e);color:#fff;border-radius:var(--r);
+              padding:18px;border:1px solid #1b4f78;box-shadow:0 10px 26px rgba(13,43,72,.24)}
+  .sim-result .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#8fc2dd}
+  .sim-result .big{font-size:31px;font-weight:800;letter-spacing:-.03em;margin:6px 0 0;font-variant-numeric:tabular-nums}
+  .sim-result .big small{font-size:14px;font-weight:700;color:#bcd6e7;margin-left:2px}
+  .sim-result .delta{margin-top:6px;font-size:14px;font-weight:800;color:#7ee2b8}
+  .sim-result .delta.neg{color:#ffb4ab}
+  .sim-result .note{font-size:11.5px;color:#a9c6da;margin-top:2px}
+  .sim-result hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:13px 0}
+  .sim-break{font-size:12.3px;color:#dceaf4}
+  .sim-break .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .sim-break .row b{color:#fff;font-variant-numeric:tabular-nums}
+  .sim-result .reset{width:100%;margin-top:12px;cursor:pointer;border:1px solid rgba(255,255,255,.3);
+                      background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:8px;font-size:12.5px;font-weight:700}
+  .sim-result .reset:hover{background:rgba(255,255,255,.16)}
+  .assume{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.6}
+  details.affect{margin-top:6px}
+  details.affect summary{cursor:pointer;font-size:11.5px;color:var(--blue);font-weight:700}
+  details.affect .list{margin-top:6px;font-size:11.5px;color:var(--ink2);display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+  details.affect .list span:nth-child(even){font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* ---------- competitor ---------- */
+  .vs-table td,.vs-table th{padding:10px 11px}
+  .vs-table td.ours{background:#fbfdff}
+  .vs-table td.them{background:#fffdf8}
+  .kchip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;background:#f1f5f9;color:var(--ink2);border:1px solid var(--line)}
+  .kchip.drop{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+  .kchip.keep{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .four .card{padding:15px 16px}
+  .three .card{padding:16px 17px}
+  .three h4{font-size:14px;font-weight:800;margin-bottom:6px}
+  .three p{font-size:12.7px;color:var(--ink2);line-height:1.65}
+  .three .k{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin-bottom:2px}
+  .three .k small{font-size:12px;font-weight:700;color:var(--ink3);margin-left:3px}
+
+  /* keyword */
+  .kw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .kw{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:15px 17px;box-shadow:var(--shadow)}
+  .kw h4{font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .kw .path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px;font-size:12.5px}
+  .kw .step{background:#f8fafc;border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-weight:700}
+  .kw .step.bad{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+  .kw .step.good{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+  .kw .arrow{color:var(--ink4);font-weight:800}
+  .kw p{font-size:12.3px;color:var(--ink2)}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .week{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .week .wh{padding:12px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+  .week .wh .w{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+  .week .wh h4{font-size:13.5px;font-weight:800;margin-top:2px}
+  .week .wb{padding:11px 14px 14px;flex:1}
+  .task{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12.4px;color:var(--ink2);cursor:pointer;line-height:1.55}
+  .task input{margin-top:3px;width:15px;height:15px;accent-color:var(--blue);cursor:pointer;flex:0 0 auto}
+  .task .txt b{font-weight:800;color:var(--ink)}
+  .task input:checked + .txt{text-decoration:line-through;color:var(--ink4)}
+  .task input:checked + .txt b{color:var(--ink4)}
+  .task .who{font-size:10.5px;font-weight:800;color:var(--violet);background:var(--violet-soft);border-radius:4px;padding:0 5px;margin-left:3px}
+
+  .goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:12px}
+  .goal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow)}
+  .goal .n{font-size:11px;font-weight:800;color:var(--blue)}
+  .goal h4{font-size:13.5px;font-weight:800;margin:4px 0 8px}
+  .goal .fig{font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .goal .fig span{font-size:12px;color:var(--ink3);font-weight:700}
+  .goal p{font-size:12px;color:var(--ink3);margin-top:5px;line-height:1.55}
+
+  .opinion{border-radius:var(--r);border:1px solid var(--amber-line);background:linear-gradient(180deg,#fffdf6,#fff);padding:18px 20px}
+  .opinion .t{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--amber);margin-bottom:8px}
+  .opinion ol{margin:0;padding-left:20px}
+  .opinion li{font-size:13.4px;color:var(--ink2);margin:7px 0;line-height:1.7}
+  .opinion li b{color:var(--ink);font-weight:800}
+
+  .notes{font-size:12px;color:var(--ink3);line-height:1.75}
+  .notes b{color:var(--ink2)}
+  .notes ul{margin:6px 0 0;padding-left:18px}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink4);line-height:1.8}
+  .top{position:fixed;right:16px;bottom:16px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);
+       background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.12);cursor:pointer;font-size:16px;color:var(--ink2);display:none}
+  .top.on{display:block}
+
+  /* naver drop rows */
+  .drop-list{display:grid;gap:10px;margin-top:4px}
+  .drop-row{display:grid;grid-template-columns:92px 70px 20px 70px 62px 1fr;gap:9px;align-items:center;font-size:12.5px}
+  .drop-row .l{font-weight:800;color:var(--ink2)}
+  .drop-row .a,.drop-row .b{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .drop-row .a{color:var(--ink3)}
+  .drop-row .ar{text-align:center;color:var(--ink4);font-weight:800}
+  .drop-row .d{text-align:right;font-weight:800}
+  .drop-bar{height:11px;border-radius:999px;background:#eef2f7;position:relative;overflow:hidden}
+  .drop-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#cbd5e1}
+  .drop-bar i.on{background:#2563eb}
+  .drop-bar i.red{background:#ef4444}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .tiny{font-weight:600;opacity:.8;margin-left:3px}
+
+  @media (max-width:1080px){
+    .kpi-grid{grid-template-columns:repeat(3,1fr)}
+    .road,.goal-grid{grid-template-columns:repeat(2,1fr)}
+    .sim{grid-template-columns:1fr 320px}
+  }
+  @media (max-width:820px){
+    body{font-size:14.5px}
+    .hero h1{font-size:22px}
+    .hero h1 span{font-size:14px}
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .kpi .val{font-size:20px}
+    .diag-grid,.group-grid,.three,.four,.kw-grid,.cmp-strip,.chan-grid{grid-template-columns:1fr}
+    .chan-top .v{font-size:26px}
+    .sim{grid-template-columns:1fr}
+    .sim-result{position:static}
+    .road{grid-template-columns:1fr}
+    .goal-grid{grid-template-columns:1fr 1fr}
+    .wf .bararea{height:110px}
+    .sec-head .desc{margin-left:0;width:100%}
+    .wrap{padding:0 12px 48px}
+    nav.toc .inner{padding:8px 12px}
+  }
+  @media print{
+    body{background:#fff;font-size:10.5pt}
+    nav.toc,.top,.hero-tools,.sim-result .reset{display:none!important}
+    .hero{background:#0b2540!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:0;box-shadow:none}
+    .card,.kpi,.diag,.gcard,.week,.goal,.kw,.sim-panel{box-shadow:none}
+    section{break-inside:avoid}
+    .table-wrap{overflow:visible}
+    table{font-size:9pt}
+    th{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">COUPANG + NAVER MONTHLY CLOSING · 2026.11</div>
+    <h1>쿠팡 · 네이버 통합 11월 마감 정밀진단
+      <span>경쟁사(빅셀) 벤치마킹 · 채널 투트랙 전략 · 12월 실행안 · 27년 1분기 방향성</span>
+    </h1>
+    <div class="meta">
+      <b>자사 데이터</b> 2026-11-01~11-30 쿠팡 셀러 인사이트·광고·정산 원장(매출 발생 19품목) + 네이버 스마트스토어 판매자센터 월 마감(18품목)<br>
+      <b>경쟁사 데이터</b> 빅셀 통합 정산분석 2026-11-01~11-30 (2026-12-05 촬영 9장) · <b>작성</b> 2026-12-07 · 라온젠 온라인팀 공유용
+    </div>
+    <div class="badges">
+      <span class="badge">통합 매출 4.96억</span>
+      <span class="badge">쿠팡 4.75억 (95.8%)</span>
+      <span class="badge">네이버 2,075만 (4.2%)</span>
+      <span class="badge">경쟁사 통합 103품목 · 14.16억</span>
+      <span class="badge">단위: 원 (표기 만원·억)</span>
+    </div>
+    <div class="hero-tools">
+      <button type="button" onclick="window.print()">🖨 인쇄 · PDF 저장</button>
+      <button type="button" onclick="document.getElementById('sim').scrollIntoView({behavior:'smooth'})">⚡ 12월 개선 시뮬레이터</button>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="inner">
+    <a href="#s1"><b>①</b>한눈 요약</a>
+    <a href="#s2"><b>②</b>쿠팡</a>
+    <a href="#s3"><b>③</b>네이버</a>
+    <a href="#sim"><b>⚡</b>시뮬레이터</a>
+    <a href="#s4"><b>④</b>경쟁사·방향성</a>
+    <a href="#s5"><b>⑤</b>전체 품목표</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 1 ================= -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <h2>한눈 요약</h2>
+    <div class="desc">11월 마감 · 10월 비교 · 경쟁사 대비 위치</div>
+  </div>
+
+  <div class="card pad chan">
+    <div class="chan-top">
+      <div>
+        <div class="l">11월 통합 매출 (쿠팡 + 네이버)</div>
+        <div class="v">4.96억 원</div>
+        <div class="s">10월 5.14억 대비 <b class="down">−3.5%</b> · 판매 27,832개</div>
+      </div>
+      <div class="tiny muted" style="text-align:right">
+        쿠팡 95.8% · 네이버 4.2%<br>
+        <b>네이버는 규모는 작지만 광고 효율(ROAS 406%)이 높습니다</b>
+      </div>
+    </div>
+    <div class="stack" role="img" aria-label="매출 구성: 쿠팡 95.8%, 네이버 4.2%">
+      <div class="seg-c" style="width:95.8%">쿠팡 4.75억 · 95.8%</div>
+      <div class="seg-n" style="width:4.2%">네이버</div>
+    </div>
+    <div class="chan-grid">
+      <div class="chan-cell">
+        <div class="t">쿠팡</div>
+        <div class="m">4.75억 <span class="tiny muted">(−3.8%)</span></div>
+        <div class="d">순익 5,355만(11.3%) · 광고 8,910만 · ROAS 268.4%</div>
+      </div>
+      <div class="chan-cell nv">
+        <div class="t">네이버 스마트스토어</div>
+        <div class="m">2,075만 <span class="tiny muted">(+3.0%)</span></div>
+        <div class="d">순익 978만(47.1%*) · 광고 251만 · ROAS 406.3%</div>
+      </div>
+      <div class="chan-cell">
+        <div class="t">통합</div>
+        <div class="m">4.96억</div>
+        <div class="d">광고 9,161만(18.5%) · 광고매출 2.49억(50.3%) · ROAS 272.2%</div>
+      </div>
+    </div>
+    <p class="tiny muted" style="margin-top:9px">* 네이버 순익은 자료 기준(매출−원가−광고비, 배송비·수수료 미반영)이라 쿠팡 순익(풀필먼트·쿠폰·수수료 포함)과 직접 비교할 수 없습니다. 통합 매출·광고는 두 채널 합산, 순익은 채널별 기준으로만 표기합니다.</p>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="verdict">
+    <div class="t">12월 한 줄 처방</div>
+    <p>쿠팡은 매출이 3.8% 줄었는데 <b>광고는 1.2% 더 썼고</b>, 손익분기 ROAS(333%)에 <b>64.8%p 못 미치는 268%</b>입니다. 지금 광고는 이익을 만드는 투자가 아니라 <b>매출을 사는 비용(−1,763만 원)</b>입니다.
+      적자 8종 광고를 끄고 쿠폰 상한을 3%로 낮추면 <b class="num" id="heroGain">+1,493만 원</b>, 여기에 네이버 컬리케일 광고 복구(<b class="num">+62만</b>)를 더하면 <b class="num">월 +1,555만 원</b> —
+      쿠팡 순익 <b>5,355만 → <span id="heroNewNet">6,847만</span> 원(11.3% → <span id="heroNewRate">14.4%</span>)</b>으로 바꾸는 처방입니다.</p>
+  </div>
+
+  <div class="diag-grid">
+    <div class="diag">
+      <span class="no">진단 1 · 쿠팡</span>
+      <h4>매출 감소는 신제품이 아니라 주력 4종</h4>
+      <div class="big">−4,014만 <span class="small muted" style="font-weight:600">/ 광고매출 감소 −4,501만의 89%</span></div>
+      <p>징코맥스(−1,034만)·컬리케일(−1,274만)·유산균(−1,118만)·눈건강엔(−588만)의 광고매출이 일제히 빠졌습니다. 광고비는 4종 모두 유지·증액했습니다.</p>
+    </div>
+    <div class="diag">
+      <span class="no">진단 2 · 쿠팡</span>
+      <h4>원가·수수료·쿠폰·풀필먼트가 매출의 70.0%</h4>
+      <div class="big">기여이익 30.0% <span class="small muted" style="font-weight:600">→ 광고 18.7%를 감당</span></div>
+      <p>원가 41.0% + 수수료 13.0% + 쿠폰 4.8% + 풀필먼트 11.2%. 여기서 광고비를 빼면 11.3%만 남습니다. 광고비율이 1%p 오르면 순익률이 1%p 그대로 깎이는 구조입니다.</p>
+    </div>
+    <div class="diag">
+      <span class="no">진단 3 · 쿠팡</span>
+      <h4>적자 8종 + 미매칭 광고 = 월 −202만 원 누수</h4>
+      <div class="big">−185만 <span class="small muted" style="font-weight:600">+ 미매칭 −17.6만</span></div>
+      <p>광고를 집행한 19품목 중 <b>18품목이 BEP ROAS 미달</b>. 이익은 자연매출(기여 7,118만)이 만들고, 광고는 −1,763만을 까먹고 있습니다.</p>
+    </div>
+    <div class="diag">
+      <span class="no">진단 4 · 네이버</span>
+      <h4>컬리케일 광고 28만 아끼려다 매출 172만·순익 62만 손실</h4>
+      <div class="big">컬리케일 −33.0% <span class="small muted" style="font-weight:600">광고 −43.8% → 광고매출 −55.5%</span></div>
+      <p>네이버 전체 매출은 +3.0% 늘었지만, 컬리케일 하나가 172만 원 빠지며 성장분을 상쇄했습니다. 12월 ‘광고비 확대’ 계획이 데이터로 확인된 셈입니다.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">쿠팡 이익은 어디서 나고, 어디서 새는가 <span class="tag">11월 손익 구조</span></h3>
+  <div class="card pad">
+    <div class="wf">
+      <div class="col">
+        <div class="bararea"><div class="bar" style="height:100%;background:linear-gradient(180deg,#34d399,#059669)"></div></div>
+        <div class="v pos">+7,118만</div><div class="l">자연매출이 만든 기여이익<br>(매출 2.36억 × 기여율)</div>
+      </div>
+      <div class="col">
+        <div class="bararea"><div class="bar" style="height:25%;background:linear-gradient(180deg,#f87171,#dc2626)"></div></div>
+        <div class="v neg">−1,763만</div><div class="l">광고 손익<br>(광고매출 기여 7,147만 − 광고비 8,910만)</div>
+      </div>
+      <div class="col">
+        <div class="bararea"><div class="bar" style="height:75%;background:linear-gradient(180deg,#60a5fa,#2563eb)"></div></div>
+        <div class="v">5,355만</div><div class="l">최종 순이익<br>(순익률 11.3%)</div>
+      </div>
+    </div>
+    <p class="tiny muted" style="margin-top:12px">※ 기여이익 = 매출 − 원가 − 판매수수료(13%) − 쿠폰 − 풀필먼트(보관·입출고·배송). 광고 손익은 품목별 기여이익률로 광고매출이 만든 이익에서 광고비를 뺀 값(합산). 네이버는 배송비·수수료가 빠져 있어 채널 간 손익은 별도 기준으로 비교합니다.</p>
+  </div>
+
+  <h3 class="sub">경쟁사(빅셀)와의 위치 <span class="tag">11월</span></h3>
+  <div class="cmp-strip" id="cmpStrip"></div>
+  <p class="tiny muted" style="margin-top:8px">※ 경쟁사는 빅셀 통합 정산분석(로켓그로스+판매자배송) 기준. 자사는 쿠팡 마감 보고서 기준. 자연매출 비중은 자사=매출 기준, 경쟁사=판매수량 기준(빅셀 표기)이며 매출 기준으로는 53.2%입니다.</p>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <h2>쿠팡 디테일 분석</h2>
+    <div class="desc">4.75억 · 19품목 · 품목별 손익 구조 · BEP 목표 ROAS</div>
+  </div>
+
+  <h3 class="sub">2-1. 품목별 손익 구조 <span class="tag">표 머리글을 누르면 정렬</span></h3>
+  <div class="table-wrap">
+    <table id="detailTable">
+      <thead>
+        <tr>
+          <th class="l sortable" data-k="rev">품목<span class="ar">▼</span></th>
+          <th class="sortable" data-k="rev">매출</th>
+          <th class="sortable" data-k="qty">수량</th>
+          <th class="sortable" data-k="net">순익</th>
+          <th class="sortable" data-k="net_r">순익률</th>
+          <th class="sortable" data-k="cost_r">원가율</th>
+          <th class="sortable" data-k="cp_r">쿠폰율</th>
+          <th class="sortable" data-k="ful_r">풀필먼트</th>
+          <th class="sortable" data-k="ad_r">광고율</th>
+          <th class="sortable" data-k="roas">ROAS</th>
+          <th class="sortable" data-k="bep">BEP 목표</th>
+          <th class="sortable" data-k="gap">격차</th>
+          <th class="sortable" data-k="o_roas">10월 ROAS</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">※ 10월 순익은 풀필먼트 자료가 없어 비교하지 않았습니다(매출·ROAS만 비교). 합계 행은 보고서 합계 기준이며, 품목 합산과 광고비 175,570원(미매칭)·광고매출 105,800원(미배분) 차이가 있습니다. 음수는 빨강.</p>
+
+  <h3 class="sub">2-2. 손익분기(BEP) ROAS 진단 <span class="tag">막대 끝 검은 선 = BEP</span></h3>
+  <div class="card pad" style="margin-bottom:12px">
+    <p class="small" style="color:var(--ink2)">
+      <b>BEP ROAS = 1 ÷ 기여이익률.</b> 예를 들어 징코맥스는 매출에서 원가·수수료·쿠폰·풀필먼트를 빼면 28.6%가 남으므로,
+      광고로 100원을 팔 때 28.6원이 남습니다. 광고비 100원을 회수하려면 <b>ROAS 349.9%</b>가 필요합니다.
+      현재 319.7%로 <b>30.2%p 부족</b>합니다 — ROAS 300%대라는 숫자만 보면 좋아 보이지만, 이 구조에서는 <b>팔수록 손해</b>입니다.
+    </p>
+  </div>
+  <div class="table-wrap">
+    <table id="bepTable">
+      <thead>
+        <tr>
+          <th class="l">품목</th>
+          <th>기여이익률</th>
+          <th class="l" style="min-width:230px">현재 ROAS vs BEP</th>
+          <th>현재</th>
+          <th>BEP</th>
+          <th>격차</th>
+          <th>판정</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">※ 광고를 집행한 19품목 중 BEP를 넘는 품목은 <b>유산균(288.2% vs BEP 280.8%) 단 1개</b>입니다. 나머지 18개는 광고로 판 매출이 광고비를 회수하지 못하고 있고, 이익은 자연매출이 메우고 있습니다.</p>
+
+  <h3 class="sub">2-3. 4그룹 처방 <span class="tag">품목 성격별</span></h3>
+  <div class="group-grid" id="groupGrid"></div>
+
+  <h3 class="sub" id="sim">2-4. 쿠팡 12월 개선 시뮬레이터 <span class="tag">체크하면 실시간 합산</span></h3>
+  <div class="sim">
+    <div class="sim-panel">
+      <h4>손볼 곳을 고르세요</h4>
+      <p class="hint">기본값은 추천 시나리오(적자 8종 OFF + 쿠폰 3% 상한 + 미매칭 정리)입니다.</p>
+
+      <div class="lever">
+        <div class="lh"><span class="t">① 적자 8종 광고 OFF</span><span class="amt" id="lossAmt">+0만</span></div>
+        <p class="hint">광고로 발생한 매출(광고매출)이 사라지고 광고비가 0이 된다는 가정. 자연매출은 유지.</p>
+        <label class="chk"><input type="checkbox" id="lossAll" checked><span class="nm"><b>전체 선택</b></span></label>
+        <div id="lossList"></div>
+      </div>
+
+      <div class="lever">
+        <div class="lh"><span class="t">② 쿠폰율 상한</span><span class="amt" id="cpAmt">+0만</span></div>
+        <p class="hint">품목별 쿠폰비를 매출의 상한선까지 줄였을 때의 절감액.</p>
+        <div class="seg" role="radiogroup" aria-label="쿠폰율 상한">
+          <label><input type="radio" name="cap" value="0"><span>없음</span></label>
+          <label><input type="radio" name="cap" value="5"><span>5%</span></label>
+          <label><input type="radio" name="cap" value="4"><span>4%</span></label>
+          <label><input type="radio" name="cap" value="3" checked><span>3%</span></label>
+          <label><input type="radio" name="cap" value="2"><span>2%</span></label>
+        </div>
+        <details class="affect"><summary id="cpSummary">영향 품목 보기</summary><div class="list" id="cpList"></div></details>
+      </div>
+
+      <div class="lever">
+        <div class="lh"><span class="t">③ 미매칭 광고 정리</span><span class="amt">+18만</span></div>
+        <p class="hint">옵션ID 없음·동영상 소재로 잡힌 광고비 175,570원. 매출 기여 0.</p>
+        <label class="chk"><input type="checkbox" id="mmChk" checked><span class="nm">미매칭 광고 175,570원 중단</span></label>
+      </div>
+
+      <div class="lever">
+        <div class="lh"><span class="t">④ 보수적 계산</span><span class="amt" id="consAmt" style="color:var(--ink3)">-0만</span></div>
+        <p class="hint">쿠폰을 줄이면 그만큼 판매가가 올라 매출이 줄 수 있습니다. 쿠폰 상한 적용 품목의 매출이 3% 감소한다고 보고 기여이익률만큼 차감합니다.</p>
+        <label class="chk"><input type="checkbox" id="consChk"><span class="nm">매출 -3% 리스크 반영</span></label>
+      </div>
+
+      <p class="assume">※ 모든 효과는 11월 실측 손익에 대한 월 단위 추정입니다. 광고 OFF는 광고매출 전액 소멸·자연매출 유지, 쿠폰 상한은 매출 유지(보수적 계산 선택 시 -3%) 가정입니다. 실제 결과는 키워드·재고·경쟁 상황에 따라 달라집니다.</p>
+    </div>
+
+    <div class="sim-result" aria-live="polite">
+      <div class="lab">12월 예상 순익 (월)</div>
+      <div class="big" id="simNet">0<small>원</small></div>
+      <div class="delta" id="simDelta">+0만 원</div>
+      <div class="note" id="simRate">순익률 0%</div>
+      <hr>
+      <div class="sim-break" id="simBreak"></div>
+      <hr>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#a9c6da">
+        <span>11월 실제 순익</span><b style="color:#fff" id="simBase">5,355만 원</b>
+      </div>
+      <button type="button" class="reset" id="simReset">추천 시나리오로 되돌리기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 NAVER ================= -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <h2>네이버 스마트스토어 디테일</h2>
+    <div class="desc">2,075만 · 4.2% · 광고가 이익인 채널</div>
+  </div>
+
+  <div class="kpi-grid" id="nvKpi"></div>
+
+  <h3 class="sub">3-1. 품목별 성과 <span class="tag">18품목 · 11월 월 합계</span></h3>
+  <div class="table-wrap">
+    <table id="nvTable">
+      <thead>
+        <tr>
+          <th class="l">품목</th>
+          <th>10월 매출</th><th>11월 매출</th><th>증감</th><th>수량</th>
+          <th>광고비</th><th>광고매출</th><th>광고율</th><th>ROAS</th><th>순익</th><th>순익률</th>
+          <th class="l">특이사항</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">※ 네이버 순익은 매출−원가−광고비 기준으로 <b>배송비·수수료가 빠져 있습니다</b>. 쿠팡 순익(풀필먼트·쿠폰·수수료 포함)과 직접 비교하지 마세요. 광고비·광고매출·순익·ROAS는 월 합계 기준이라 기간을 좁혀도 바뀌지 않습니다.</p>
+
+  <h3 class="sub">3-2. 컬리케일 광고 축소가 남긴 것 <span class="tag">10월 → 11월</span></h3>
+  <div class="card pad">
+    <div class="drop-list" id="cliDrop"></div>
+    <p class="small" style="margin-top:14px;color:var(--ink2)">광고비를 <b>28.3만 원</b> 아끼려고 줄였는데, 광고매출이 <b>243.1만 원</b> 빠지고 총매출이 <b>171.7만 원</b>, 순익이 <b>61.8만 원</b> 줄었습니다. 네이버에서 컬리케일의 광고 탄력성은 ‘줄이면 매출이 그 이상으로 빠지는’ 구간입니다. 12월 계획(광고비 확대)을 그대로 실행하되, 회복 목표는 <b>10월 수준(매출 521만·순익 224만)</b>으로 잡으십시오.</p>
+  </div>
+
+  <h3 class="sub">3-3. 지인구매·공구 착시 분리 <span class="tag">평균단가 기준 추정</span></h3>
+  <div class="table-wrap">
+    <table id="nvAdjust">
+      <thead>
+        <tr><th class="l">품목</th><th>11월 매출</th><th class="l">착시 요인</th><th>제외 추정</th><th>실질 매출(추정)</th><th>광고율(조정)</th><th class="l">해석</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">※ 평균단가(매출÷수량)로 계산한 추정치입니다. 지인구매·공구는 실제 단가가 다를 수 있어 금액은 참고값으로 보십시오. 핵심은 <b>세 품목의 11월 매출 상당 부분이 반복되지 않는 매출</b>이라는 점입니다.</p>
+
+  <h3 class="sub">3-4. 네이버 12월 전략 <span class="tag">유지 · 복구 · 신규 · 정리</span></h3>
+  <div class="four" id="nvStrategy"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <h2>경쟁사 비교 &amp; 향후 방향성</h2>
+    <div class="desc">빅셀 11월 통합 정산 · 12/1~12/5 노출순위</div>
+  </div>
+
+  <h3 class="sub">4-1. 체급과 수익 구조 <span class="tag">자사 vs 빅셀</span></h3>
+  <div class="table-wrap">
+    <table class="vs-table" id="vsTable">
+      <thead>
+        <tr><th class="l">지표</th><th>자사 (쿠팡)</th><th>경쟁사 (빅셀 통합)</th><th>차이</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">
+    ※ 경쟁사 원가율·풀필먼트율은 공개된 정산 값으로 계산(원가 5.67억 / 풀필먼트 1.22억). 수수료·쿠폰은 분리 표기가 없어
+    ‘기타 비용’으로 묶으면 매출의 11.2%(추정)입니다. 경쟁사 BEP ROAS는 (순익+광고비)÷매출을 기여이익률로 본 추정치(249.2%)입니다.
+  </p>
+
+  <div class="three" style="margin-top:14px">
+    <div class="card">
+      <h4>① 자연매출 60%의 힘</h4>
+      <div class="k">18,174<small>개 / 30,462개</small></div>
+      <p>경쟁사는 판매수량의 60%가 광고 없이 나갑니다. 광고비율 14.3%로 26%의 순익을 냅니다. 우리는 자연매출 비중 49.7%, 광고비율 18.7%로 순익 11.3%.</p>
+    </div>
+    <div class="card">
+      <h4>② 광고가 이익인 구조</h4>
+      <div class="k">+327%<small>vs BEP 249%</small></div>
+      <p>경쟁사 광고는 손익분기(249%)를 78%p 웃돌아 광고에서만 약 <b>+6,339만 원</b>을 법니다. 우리 광고는 BEP(333%)에 65%p 미달해 <b>-1,763만 원</b>입니다.</p>
+    </div>
+    <div class="card">
+      <h4>③ 적자는 과감히 손절</h4>
+      <div class="k">-387만<small>알부민 8899</small></div>
+      <p>경쟁사도 알부민(-387만)·아르기닌(-278만)은 적자입니다. 우리 알부맥스88(-28.7만)과 같은 함정 — <b>카테고리 자체가 마진 함정</b>임을 확인했습니다.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">4-2. 겹치는 카테고리 1:1 비교 <span class="tag">승부처 판정</span></h3>
+  <div class="table-wrap">
+    <table id="overlapTable">
+      <thead>
+        <tr><th class="l">카테고리</th><th class="l">우리 품목</th><th>매출</th><th>순익(률)</th><th>광고율</th><th class="l">경쟁사 품목</th><th>매출</th><th>순익(률)</th><th>광고율</th><th class="l">판정</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tiny muted" style="margin-top:8px">※ 경쟁사 순익은 통합 정산 기준(로켓그로스 단독은 알부민 -729만·글루코사민 순익 149만). 자사 순익은 풀필먼트·쿠폰·수수료 반영 후.</p>
+
+  <h3 class="sub">4-3. 키워드 판세 <span class="tag">12/1~12/5</span></h3>
+  <div class="kw-grid">
+    <div class="kw">
+      <h4>글루코사민 <span class="pill r">경쟁사 이탈</span></h4>
+      <div class="path">
+        <span class="step good">11/22 10위</span><span class="arrow">→</span>
+        <span class="step">11/30 17위</span><span class="arrow">→</span>
+        <span class="step bad">12/5 38위</span>
+      </div>
+      <p>경쟁사 <b>광동 글루코사민 맥스</b>가 1페이지에서 2페이지(18위)로 밀렸습니다. 이 품목은 자연판매 81%·광고 9%로 경쟁사 알짜였던 만큼, <b>1페이지 빈자리를 오가닉으로 먼저 선점</b>할 기회입니다. 우리 대웅 글루코사민은 광고율 18.6%로 BEP(433%) 미달이라, 광고 증액보다 <b>리뷰·가격·쿠폰 정리 후 순위 진입</b>이 순서입니다.</p>
+    </div>
+    <div class="kw">
+      <h4>젖산마그네슘 <span class="pill g">경쟁사 수성</span></h4>
+      <div class="path">
+        <span class="step good">11/22~30 1~4위</span><span class="arrow">→</span>
+        <span class="step bad">12/1 27위</span><span class="arrow">→</span>
+        <span class="step good">12/5 3위</span>
+      </div>
+      <p>경쟁사 대웅 젖산마그네슘은 1~4위를 유지하며 12/5 3위로 복귀했습니다. 월 1만 개·순익 2.36억(36%)·광고 8%의 구조. 우리 인생샷 젖산마그네슘(순익률 20%)이 <b>리뷰를 쌓아 오가닉 1페이지에 붙는 것</b>이 유일한 추격 경로입니다.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">4-4. 경쟁사 상위 10품목 <span class="tag">빅셀 통합</span></h3>
+  <div class="table-wrap">
+    <table id="compTable">
+      <thead>
+        <tr><th class="l">#</th><th class="l">품목</th><th class="l">스토어</th><th>판매량</th><th>매출</th><th>순익</th><th>순익률</th><th>광고비율</th><th>자연 비중</th><th class="l">주력 키워드 순위</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">4-5. 채널 투트랙 전략 <span class="tag">쿠팡 = 구조조정 · 네이버 = 저비용 확장</span></h3>
+  <div class="table-wrap">
+    <table id="trackTable">
+      <thead>
+        <tr><th class="l">구분</th><th class="l">쿠팡 (95.8%)</th><th class="l">네이버 (4.2%)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l" style="font-weight:800">역할</td><td class="l">매출의 96%. 규모는 있지만 광고가 적자(BEP 333% vs 268%)</td><td class="l">작지만 광고가 이익(ROAS 406%). 고효율 키워드의 실험실</td></tr>
+        <tr><td class="l" style="font-weight:800">12월 1순위</td><td class="l">적자 8종 광고 OFF + 쿠폰 3% 상한 <b>(+1,492만)</b></td><td class="l">컬리케일 광고 복구 <b>(+62만)</b></td></tr>
+        <tr><td class="l" style="font-weight:800">키울 품목</td><td class="l">젖산마그네슘(순익률 20%) · PS 80(7.4%) · 글루코사민 38위 공백</td><td class="l">유산균(ROAS 989%) · 징코맥스(701%) · 멜라케어린(2,162%)</td></tr>
+        <tr><td class="l" style="font-weight:800">줄일 품목</td><td class="l">키즈빅·알부맥스88·올리브오일·알부민샷·루테인·rTG</td><td class="l">오메가3(매출 0) · PS 80 증액 보류</td></tr>
+        <tr><td class="l" style="font-weight:800">관리 지표</td><td class="l">BEP ROAS 격차 · 쿠폰율 · 풀필먼트율</td><td class="l">광고율 · 지인·공구 제외 실질 매출</td></tr>
+        <tr><td class="l" style="font-weight:800">12월 목표</td><td class="l">순익 6,848만(14.4%) · 자연매출 53%</td><td class="l">매출 2,500만 · 순익 1,100만(자료 기준)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">4-6. 12월 4주 실행 로드맵 <span class="tag">체크하며 진행</span></h3>
+  <p class="small muted" style="margin:-2px 0 10px">진행률 <b id="roadDone">0</b> / <b id="roadTotal">0</b> · 담당은 제안이며 팀에서 조정하세요.</p>
+  <div class="road" id="road"></div>
+
+  <h3 class="sub">4-7. 27년 1분기 중기 과제 <span class="tag">구조 전환</span></h3>
+  <div class="goal-grid" id="goals"></div>
+
+  <h3 class="sub">4-8. 써니 의견</h3>
+  <div class="opinion">
+    <div class="t">SUMMARY &amp; OPINION</div>
+    <ol>
+      <li><b>지금 필요한 건 광고비를 깎는 게 아니라 ‘옮기는’ 것입니다.</b> BEP 아래 품목의 광고를 끄고(월 +433만), 쿠폰을 상한 안으로 넣어(월 +1,042만) 회수한 돈을 BEP를 넘기는 키워드·품목에만 재투자해야 합니다. 전 품목 일괄 삭감은 매출만 잃습니다.</li>
+      <li><b>경쟁사와의 차이는 체급이 아니라 구조입니다.</b> 원가율은 41.0% vs 40.1%로 거의 같고 풀필먼트도 11.2% vs 8.6% 수준입니다. 6.8배의 순익 차이는 ① 자연매출 비중(49.7% vs 53.2%·매출 기준) ② 광고 효율(268% vs 327%) ③ 적자 품목 손절 속도에서 나옵니다.</li>
+      <li><b>젖산마그네슘·PS 80은 방향이 맞습니다.</b> 젖산은 순익률 20.0%로 전 품목 1위, PS 80은 첫 달 7.4%. 둘 다 원가율 28.8%·30.5%로 구조가 좋아, 광고비율만 27.4%→15%, 35.9%→22%로 낮추면 순익률 30%대가 가능합니다. 단, 리뷰·트래픽비를 넣은 ‘실질 순익’으로 다시 확인해야 합니다.</li>
+      <li><b>알부민·아르기닌·키즈칼슘은 확장하지 마십시오.</b> 경쟁사도 알부민 -387만, 아르기닌 -278만으로 손해를 보고 있습니다. 우리 키즈빅(-75.7만)은 원가율 55.3%·광고 35.4%로, 원가 재협상 없이는 광고를 끄는 것이 최선입니다. 12월은 ‘줄이기’가 아니라 ‘고르기’의 달입니다.</li>
+      <li><b>네이버는 ‘규모’가 아니라 ‘효율’의 채널입니다.</b> 매출 비중은 4.2%지만 ROAS 406%로 광고가 이익을 냅니다. 12월 첫 카드는 컬리케일 광고 복구(+62만)이고, 젖산·PS 80·키즈빅은 지인·공구를 뺀 실질 매출(103만·22만·8.5만)로 다시 판정해야 합니다. 다만 통합 매출의 96%가 쿠팡인 만큼, 본체는 여전히 쿠팡의 구조조정입니다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <h2>전체 품목 요약표</h2>
+    <div class="desc">쿠팡 20행 · 네이버 18행 · 10월 비교</div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab on" data-tab="cp" role="tab">쿠팡 <span class="tiny">4.75억</span></button>
+    <button type="button" class="tab" data-tab="nv" role="tab">네이버 <span class="tiny">2,075만</span></button>
+  </div>
+  <div id="tab-cp">
+  <div class="table-wrap">
+    <table id="allTable">
+      <thead>
+        <tr>
+          <th class="l">품목</th>
+          <th>10월 매출</th><th>11월 매출</th><th>증감</th>
+          <th>11월 수량</th><th>쿠폰</th><th>원가</th><th>광고비</th><th>풀필먼트</th>
+          <th>순익</th><th>순익률</th><th>10월 ROAS</th><th>11월 ROAS</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  </div><!-- /tab-cp -->
+
+  <div id="tab-nv" style="display:none">
+    <div class="table-wrap">
+      <table id="nvAllTable">
+        <thead>
+          <tr>
+            <th class="l">품목</th>
+            <th>10월 매출</th><th>11월 매출</th><th>증감</th><th>수량</th>
+            <th>광고비</th><th>광고매출</th><th>ROAS</th><th>순익</th><th>순익률</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="sub">데이터 기준과 한계 <span class="tag">읽는 법</span></h3>
+  <div class="card pad notes">
+    <ul>
+      <li><b>자사</b>: 쿠팡 셀러 인사이트 일별 매출(SELLER_INSIGHTS_VENDOR_ITEM_METRICS), 광고 리포트(pa_daily_vendorItem), 조건표(제품 매핑·원가·단품수량), 풀필먼트 정산(보관·입출고·배송, VAT 포함 최종비용) 기준. 순익 = 매출 − 원가 − 광고비 − 수수료(13%) − 쿠폰 − 풀필먼트.</li>
+      <li><b>제외 항목</b>: 세리비·고정비·리뷰/트래픽 마케팅비는 순익에 포함되지 않았습니다. 11월 리뷰(젖산 440건·PS 80 170건)·블로그·인스타·트래픽 비용을 넣으면 실제 영업이익은 더 낮습니다.</li>
+      <li><b>원가 미확인 4건</b>은 집계에서 제외, <b>조건표 중복 코드 5건</b>은 첫 행만 반영했습니다 — 확인이 필요합니다. <b>미매칭 광고</b>(옵션ID 없음·동영상 소재) 175,570원은 매출 없이 비용만 잡혀 있습니다.</li>
+      <li><b>10월 순익</b>은 풀필먼트 자료가 없어 11월과 직접 비교하지 않았습니다. 10월 순익(112,311,487원)은 풀필먼트 제외 기준이고, 같은 기준의 11월은 106,713,886원으로 <b>-5.0%</b>입니다.</li>
+      <li><b>경쟁사</b>: 빅셀 통합 정산분석(로켓그로스+판매자배송) 2026-11-01~11-30, 103품목. 순익은 원가·광고·입출고·배송·보관 반영. 로켓그로스 단독(114품목)은 판매량 30,524개·정산대상 11.77억·순익 2.89억(24.6%)입니다.</li>
+      <li><b>네이버</b>: 스마트스토어 판매자센터 월 마감(11월 월 합계) 기준. 순익 = 매출−원가−광고비로 <b>배송비·수수료가 빠져 있어</b> 쿠팡 순익과 직접 비교할 수 없습니다. 매출은 일별 실측, 광고·수량·순익·ROAS는 월 합계입니다.</li>
+      <li><b>네이버 특이사항</b>: 젖산마그네슘 지인구매 20건, PS 80 지인리뷰 10건, 키즈빅 11/13~18 공구 2회(44박스 716,300원)는 11월 매출에 포함되어 있습니다. 3-3에서 평균단가로 분리 추정했습니다.</li>
+      <li><b>노출순위</b>: 빅셀 노출순위 보고서 2026-11-22~12-05 캡처 기준. 키워드 순위는 페이지·전체순위 표기(예: 2페이지 18위 = 전체 38위).</li>
+    </ul>
+  </div>
+
+  <footer>
+    라온젠 · 더존케이 온라인팀 공유용 · 2026-12-07 작성 · 자사 11월 마감 보고서 + 빅셀 경쟁사 자료(2026-12-05 촬영) 결합<br>
+    수치는 원 단위 실측값이며 표기는 만원·억 단위로 반올림했습니다. 화면의 모든 계산은 한 데이터 원장에서 자동 산출됩니다.
+  </footer>
+</section>
+</div>
+
+<button class="top" id="topBtn" type="button" aria-label="맨 위로">↑</button>
+
+<script id="payload" type="application/json">{"items":[{"n":"대웅생명과학 혈행엔 징코맥스","rev":129127970,"qty":4644,"cp":2112800,"cost":58444740,"ad":19948614,"fee":16786636,"st":2125,"inb":5603212,"ship":9276131,"ful":14881468,"net":16953712,"adrev":63776420,"m":0.2857810434098825,"bep":349.91824092605975,"roas":319.70351423913456,"cp_r":0.01636206315331992,"cost_r":0.45261100286793016,"ful_r":0.11524589134329301,"ad_r":0.15448716494187897,"net_r":0.13129387846800347,"natural":0.5060991046324046,"o_rev":135415880,"o_qty":4878,"o_ad":20769353,"o_adrev":74120590,"o_roas":356.9,"o_net":29235541,"off":1722522.1474531032,"gap":-30.21472668692519},{"n":"굿헬씨 유기농 컬리케일 100","rev":77528560,"qty":7171,"cp":5839600,"cost":28976255,"ad":12306880,"fee":10078713,"st":0,"inb":4139201,"ship":6162371,"ful":10301572,"net":10025540,"adrev":36733160,"m":0.28805410548061255,"bep":347.15700313714325,"roas":298.47662445721414,"cp_r":0.0753219200769368,"cost_r":0.37374942859766774,"ful_r":0.13287454326508838,"ad_r":0.15873995337976096,"net_r":0.12931415210085162,"natural":0.526198345487134,"o_rev":94380040,"o_qty":8557,"o_ad":15142318,"o_adrev":49469740,"o_roas":326.7,"o_net":27850104,"off":1725742.4547237828,"gap":-48.680378679929106},{"n":"대웅 헬리코박터 유산균","rev":65965200,"qty":3473,"cp":2748700,"cost":23564305,"ad":11899776,"fee":8575476,"st":5663,"inb":3122933,"ship":4454695,"ful":7583291,"net":11593652,"adrev":34293610,"m":0.3561488178615391,"bep":280.78150195876054,"roas":288.1870213355277,"cp_r":0.04166894059291869,"cost_r":0.3572232783346371,"ful_r":0.11495896321090514,"ad_r":0.18039475359735133,"net_r":0.17575406426418777,"natural":0.4801257329622286,"o_rev":75968920,"o_qty":4008,"o_ad":13138267,"o_adrev":45470900,"o_roas":346.1,"o_net":22160283,"off":-313852.6617046576,"gap":7.405519376767131},{"n":"대웅 간건강 눈건강엔","rev":37028600,"qty":1534,"cp":1241500,"cost":14026896,"ad":7153967,"fee":4813718,"st":0,"inb":1496593,"ship":2314193,"ful":3810786,"net":5981733,"adrev":19672200,"m":0.35474471084513054,"bep":281.8928568709699,"roas":274.98309679091335,"cp_r":0.033528137709770284,"cost_r":0.3788124854841933,"ful_r":0.1029146659609059,"ad_r":0.193201120215185,"net_r":0.1615435906299455,"natural":0.4687295765975489,"o_rev":41620290,"o_qty":1735,"o_ad":8051623,"o_adrev":25555810,"o_roas":317.4,"o_net":10320824,"off":175358.0993124228,"gap":-6.9097600800565715},{"n":"일동 인생샷 젖산마그네슘","rev":26985800,"qty":1250,"cp":861000,"cost":7783750,"ad":7403623,"fee":3508154,"st":0,"inb":824679,"ship":1200547,"ful":2025226,"net":5404047,"adrev":12018050,"m":0.47460775667202754,"bep":210.7003069254595,"roas":162.32660685180755,"cp_r":0.031905668907351276,"cost_r":0.2884387344455232,"ful_r":0.07504783997509802,"ad_r":0.2743525483772947,"net_r":0.20025520829473278,"natural":0.5546528174076737,"o_rev":526700,"o_qty":23,"o_ad":47013,"o_adrev":206100,"o_roas":438.4,"o_net":243035,"off":1699763.2499277396,"gap":-48.373700073651946},{"n":"더진한 꿀배도라지 스틱","rev":26185730,"qty":1493,"cp":2391200,"cost":11105688,"ad":5180625,"fee":3404145,"st":0,"inb":1662393,"ship":2225092,"ful":3887485,"net":216587,"adrev":10659030,"m":0.2061127186448497,"bep":485.17141813217637,"roas":205.747955121245,"cp_r":0.09131691192111123,"cost_r":0.4241122168448235,"ful_r":0.14845814877034172,"ad_r":0.197841534301316,"net_r":0.008271184343533673,"natural":0.5929450887945458,"o_rev":21022210,"o_qty":1198,"o_ad":4821624,"o_adrev":11794310,"o_roas":244.6,"o_net":3575327,"off":2983663.3485829877,"gap":-279.42346301093136},{"n":"대웅 관절엔 글루코사민 맥스","rev":25769650,"qty":941,"cp":1367240,"cost":12199124,"ad":4786266,"fee":3350055,"st":3104,"inb":1173712,"ship":1723049,"ful":2899865,"net":1167100,"adrev":13643850,"m":0.231022384859709,"bep":432.85848711468435,"roas":285.06251010704375,"cp_r":0.05305621147357453,"cost_r":0.47339114035308977,"ful_r":0.11253024391095727,"ad_r":0.18573267390127535,"net_r":0.04528971095843366,"natural":0.47054577768809436,"o_rev":27047880,"o_qty":963,"o_ad":4774453,"o_adrev":14720070,"o_roas":308.3,"o_net":4991085,"off":1634231.2343318593,"gap":-147.7959770076406},{"n":"광동 포스파티딜세린 PS 징코","rev":23597910,"qty":1043,"cp":1452000,"cost":9717631,"ad":4500360,"fee":3067728,"st":2410,"inb":799984,"ship":1178546,"ful":1980940,"net":2879251,"adrev":11806210,"m":0.3127230758995182,"bep":319.7717332255047,"roas":262.33923508341553,"cp_r":0.0615308728611983,"cost_r":0.41180049419630804,"ful_r":0.08394556975596568,"ad_r":0.1907101094969851,"net_r":0.1220129664025331,"natural":0.499692557518865,"o_rev":24777400,"o_qty":1092,"o_ad":4593140,"o_adrev":13284570,"o_roas":289.2,"o_net":5614845,"off":808285.6940843491,"gap":-57.43249814208917},{"n":"동화 실크알부민 알부맥스88","rev":21671300,"qty":560,"cp":831500,"cost":12320000,"ad":4505799,"fee":2817269,"st":24084,"inb":701340,"ship":757959,"ful":1483383,"net":-286651,"adrev":13133700,"m":0.19468827435363822,"bep":513.6416167434752,"roas":291.4843738036251,"cp_r":0.038368718074134917,"cost_r":0.5684938143996899,"ful_r":0.06844919317253695,"ad_r":0.20791549191788217,"net_r":-0.013227217564243955,"natural":0.3939588303424345,"o_rev":30968940,"o_qty":806,"o_ad":6351250,"o_adrev":24129620,"o_roas":379.9,"o_net":1392125,"off":1948821.6111216214,"gap":-222.1572429398501},{"n":"퓨어 유기농 레몬즙 100 NFC","rev":14252670,"qty":2403,"cp":2450000,"cost":6185322,"ad":3040825,"fee":1852847,"st":10544,"inb":219953,"ship":348471,"ful":578968,"net":144708,"adrev":8548470,"m":0.22350429779122089,"bep":447.4186894312506,"roas":281.12337934606563,"cp_r":0.17189761637644035,"cost_r":0.43397637074316603,"ful_r":0.040621722105402006,"ad_r":0.21335125278281192,"net_r":0.01015304500840895,"natural":0.40021974829979223,"o_rev":18511370,"o_qty":3032,"o_ad":3877175,"o_adrev":12186500,"o_roas":314.3,"o_net":3546104,"off":1130205.215460682,"gap":-166.29531008518495},{"n":"대웅 멜라케어린 60정","rev":10618370,"qty":652,"cp":486350,"cost":3994804,"ad":2502023,"fee":1380388,"st":0,"inb":619307,"ship":898485,"ful":1517792,"net":737013,"adrev":5359890,"m":0.30504079251335187,"bep":327.8250071934983,"roas":214.22225135420416,"cp_r":0.04580269853094213,"cost_r":0.3762163119198144,"ful_r":0.1429402064535329,"ad_r":0.23563155173534167,"net_r":0.06940924077801018,"natural":0.49522478497170475,"o_rev":12570490,"o_qty":770,"o_ad":2899689,"o_adrev":6843100,"o_roas":236.0,"o_net":2723138,"off":867037.9066156105,"gap":-113.60275583929416},{"n":"일동 두뇌엔 PS 80","rev":6230600,"qty":586,"cp":278000,"cost":1903328,"ad":2235802,"fee":809978,"st":0,"inb":238191,"ship":301853,"ful":540044,"net":463448,"adrev":3570790,"m":0.43322472956055597,"bep":230.82708159673984,"roas":159.70958072315884,"cp_r":0.04461849581099733,"cost_r":0.3054806920681796,"ful_r":0.08667608256026707,"ad_r":0.35884216608352326,"net_r":0.0743825634770327,"natural":0.42689468109010364,"o_rev":0,"o_qty":0,"o_ad":0,"o_adrev":0,"o_roas":null,"o_net":0,"off":688847.4679324625,"gap":-71.11750087358101},{"n":"조아제약 키즈빅 칼슘젤리","rev":3345100,"qty":178,"cp":138500,"cost":1850776,"ad":1182785,"fee":434863,"st":0,"inb":199762,"ship":295022,"ful":494784,"net":-756608,"adrev":1931400,"m":0.12740336611760486,"bep":784.908617780875,"roas":163.29256796459205,"cp_r":0.041403844429165046,"cost_r":0.5532797225792951,"ful_r":0.14791306687393502,"ad_r":0.3535873367014439,"net_r":-0.22618397058383904,"natural":0.4226181579026038,"o_rev":3717100,"o_qty":180,"o_ad":716767,"o_adrev":1289300,"o_roas":179.9,"o_net":7438,"off":936718.138680458,"gap":-621.616049816283},{"n":"광동 칼마디K 아연","rev":3309860,"qty":286,"cp":455120,"cost":1337050,"ad":787803,"fee":430282,"st":1583,"inb":220981,"ship":280650,"ful":503214,"net":-203609,"adrev":1960590,"m":0.17650112089333084,"bep":566.5686398696323,"roas":248.86805457709605,"cp_r":0.13750430531804972,"cost_r":0.4039596840953998,"ful_r":0.15203482926770318,"ad_r":0.23801701582544277,"net_r":-0.06151589493211193,"natural":0.4076516831527618,"o_rev":3053800,"o_qty":230,"o_ad":848394,"o_adrev":1952360,"o_roas":230.1,"o_net":588444,"off":441756.66738774447,"gap":-317.7005852925363},{"n":"라온랩 그레인 버닝","rev":1213300,"qty":122,"cp":77500,"cost":402600,"ad":512378,"fee":157729,"st":10227,"inb":43703,"ship":63338,"ful":117268,"net":-54175,"adrev":674300,"m":0.37765021017060907,"bep":264.795298153875,"roas":131.602059417071,"cp_r":0.06387538119179098,"cost_r":0.3318223028105168,"ful_r":0.09665210582708317,"ad_r":0.4223011621198385,"net_r":-0.04465095194922938,"natural":0.44424297370806887,"o_rev":1002500,"o_qty":96,"o_ad":416576,"o_adrev":786100,"o_roas":188.7,"o_net":91291,"off":257728.4632819583,"gap":-133.19323873680403},{"n":"굿헬씨 올리브오일&블루베리","rev":1088500,"qty":99,"cp":70500,"cost":544500,"ad":345333,"fee":141505,"st":98244,"inb":71116,"ship":96905,"ful":266265,"net":-279603,"adrev":488900,"m":0.06038585209003215,"bep":1656.0170394036209,"roas":141.5734957273125,"cp_r":0.06476802939825448,"cost_r":0.5002296738631143,"ful_r":0.244616444648599,"ad_r":0.3172558566835094,"net_r":-0.25687000459347725,"natural":0.5508497932935232,"o_rev":1473800,"o_qty":134,"o_ad":604690,"o_adrev":1017800,"o_roas":168.3,"o_net":-129327,"off":315810.3569131833,"gap":-1514.4435436763083},{"n":"라온랩 마시는 알부민 샷","rev":745900,"qty":82,"cp":71900,"cost":236324,"ad":300262,"fee":96967,"st":46321,"inb":54616,"ship":74470,"ful":175407,"net":-134960,"adrev":449500,"m":0.2216141573937525,"bep":451.2347098038741,"roas":149.70259306871998,"cp_r":0.09639361844751307,"cost_r":0.31683067435313045,"ful_r":0.23516154980560397,"ad_r":0.4025499396701971,"net_r":-0.18093578227644455,"natural":0.3973723019171471,"o_rev":1285360,"o_qty":142,"o_ad":533238,"o_adrev":933500,"o_roas":175.1,"o_net":114868,"off":200646.43625150825,"gap":-301.53211673515415},{"n":"일동 아이케어 루테인 미니","rev":394200,"qty":43,"cp":32500,"cost":103372,"ad":201730,"fee":51246,"st":4742,"inb":29106,"ship":22275,"ful":56123,"net":-50771,"adrev":202800,"m":0.38295027904616946,"bep":261.1305056339801,"roas":100.53041193674714,"cp_r":0.08244545915778792,"cost_r":0.262232369355657,"ful_r":0.1423718924403856,"ad_r":0.5117453069507863,"net_r":-0.12879502790461694,"natural":0.4855403348554034,"o_rev":366240,"o_qty":41,"o_ad":205689,"o_adrev":229240,"o_roas":111.4,"o_net":-2980,"off":124067.68340943684,"gap":-160.60009369723292},{"n":"라온랩 초임계 rTG 오메가3","rev":205200,"qty":16,"cp":14500,"cost":58080,"ad":127702,"fee":26676,"st":30560,"inb":10313,"ship":16363,"ful":57236,"net":-78994,"adrev":107100,"m":0.2373684210526316,"bep":421.28603104212857,"roas":83.86712815774224,"cp_r":0.07066276803118908,"cost_r":0.2830409356725146,"ful_r":0.2789278752436647,"ad_r":0.6223294346978557,"net_r":-0.38496101364522417,"natural":0.47807017543859653,"o_rev":235900,"o_qty":23,"o_ad":137223,"o_adrev":147900,"o_roas":107.8,"o_net":-26659,"off":102279.84210526316,"gap":-337.41890288438634},{"n":"대웅 멜라케어린 30정","rev":11650,"qty":1,"cp":0,"cost":3216,"ad":0,"fee":1515,"st":0,"inb":1078,"ship":1238,"ful":2316,"net":4603,"adrev":0,"m":0.3951072961373391,"bep":253.0958070823376,"roas":null,"cp_r":0.0,"cost_r":0.2760515021459227,"ful_r":0.19879828326180257,"ad_r":0.0,"net_r":0.3951072961373391,"natural":1.0,"o_rev":31180,"o_qty":3,"o_ad":0,"o_adrev":0,"o_roas":null,"o_net":16001,"off":0,"gap":null}],"totals":{"rev":475276070,"qty":26577,"cp":22920410,"cost":194757761,"ad":89098123,"fee":61785890,"st":239607,"inb":21232173,"ship":31691653,"ful":53163433,"net":53550453,"adrev":239135770,"o_rev":493976000,"o_qty":27911,"o_ad":87928482,"o_adrev":284137510,"o_net":112311487,"m":0.3001383511692478,"roas":268.39596834155526,"ad_r":0.18746604052671956,"net_r":0.11267231064252825,"natural":0.4968487052167385,"bep":333.1796806720314},"mismatch_ad":175570,"ad_margin":71472920,"org_rev":236246100,"org_margin":71175656,"naver":{"items":[{"n":"대웅 헬리코박터 유산균","rev":5054640,"o_rev":5607590,"qty":307,"ad":193336,"adrev":1912400,"net":2778309,"cost":2082995,"roas":989.2,"ad_r":0.038249212604656316,"net_r":0.5496551683205926,"adrev_share":0.3783454410205277,"m":0.5879043809252489,"bep":170.09568774197456},{"n":"대웅 혈행엔 징코맥스","rev":4241880,"o_rev":4333000,"qty":161,"ad":360719,"adrev":2529594,"net":1941943,"cost":1939218,"roas":701.3,"ad_r":0.08503753052891642,"net_r":0.45780243665544523,"adrev_share":0.5963379444963083,"m":0.5428399671843617,"bep":184.2163548102153},{"n":"굿헬씨 유기농 컬리케일 100","rev":3489160,"o_rev":5205800,"qty":373,"ad":362450,"adrev":1952898,"net":1620909,"cost":1505801,"roas":538.8,"ad_r":0.10387887055910305,"net_r":0.4645556523633195,"adrev_share":0.5597043414460787,"m":0.5684345229224226,"bep":175.9217569789433},{"n":"대웅 간건강 눈건강엔","rev":1686510,"o_rev":1165500,"qty":77,"ad":365957,"adrev":1038740,"net":831754,"cost":488799,"roas":283.8,"ad_r":0.21699070862313297,"net_r":0.49318059187315816,"adrev_share":0.6159109640618793,"m":0.7101713004962912,"bep":140.81109716784766},{"n":"일동 인생샷 젖산마그네슘","rev":1439130,"o_rev":66700,"qty":70,"ad":421161,"adrev":736040,"net":789528,"cost":228441,"roas":174.8,"ad_r":0.2926497258760501,"net_r":0.5486147881011444,"adrev_share":0.5114478886549513,"m":0.8412645139771946,"bep":118.86867725733032},{"n":"대웅 관절엔 글루코사민 맥스","rev":1367080,"o_rev":1464490,"qty":49,"ad":239247,"adrev":729491,"net":576062,"cost":551771,"roas":304.9,"ad_r":0.17500585188869708,"net_r":0.421381338326945,"adrev_share":0.5336125171899231,"m":0.5963871902156421,"bep":167.67630432142906},{"n":"동화 실크알부민 알부맥스88","rev":998520,"o_rev":1222700,"qty":27,"ad":141625,"adrev":422180,"net":351033,"cost":505862,"roas":298.1,"ad_r":0.1418349156751993,"net_r":0.3515532988823459,"adrev_share":0.4228057525137203,"m":0.49338821455754517,"bep":202.6801554019218},{"n":"조아제약 키즈빅 칼슘젤리","rev":800800,"o_rev":201000,"qty":42,"ad":81246,"adrev":257900,"net":204538,"cost":515016,"roas":317.4,"ad_r":0.10145604395604396,"net_r":0.2554170829170829,"adrev_share":0.32205294705294707,"m":0.3568731268731269,"bep":280.2116283626795},{"n":"광동 포스파티딜세린 PS 징코","rev":427180,"o_rev":128330,"qty":22,"ad":35474,"adrev":0,"net":216339,"cost":175367,"roas":0.0,"ad_r":0.08304227726017135,"net_r":0.5064352263682756,"adrev_share":0.0,"m":0.589477503628447,"bep":169.64175797119293},{"n":"대웅 멜라케어린 60정","rev":378880,"o_rev":262200,"qty":25,"ad":4649,"adrev":100500,"net":221056,"cost":153175,"roas":2161.8,"ad_r":0.012270375844594594,"net_r":0.5834459459459459,"adrev_share":0.26525548986486486,"m":0.5957163217905406,"bep":167.86513369220884},{"n":"일동 두뇌엔 PS 80","rev":309100,"o_rev":0,"qty":35,"ad":169424,"adrev":284380,"net":25996,"cost":113680,"roas":167.9,"ad_r":0.5481203494014882,"net_r":0.08410223228728567,"adrev_share":0.9200258815917179,"m":0.6322225816887739,"bep":158.17214205301403},{"n":"라온랩 그레인 버닝","rev":172700,"o_rev":138100,"qty":17,"ad":49736,"adrev":92606,"net":66864,"cost":56100,"roas":186.2,"ad_r":0.2879907353792704,"net_r":0.3871685002895194,"adrev_share":0.5362246670526926,"m":0.6751592356687898,"bep":148.11320754716982},{"n":"일동 아이케어 루테인 미니","rev":135500,"o_rev":0,"qty":20,"ad":34713,"adrev":111600,"net":52707,"cost":48080,"roas":321.5,"ad_r":0.25618450184501845,"net_r":0.38898154981549815,"adrev_share":0.8236162361623616,"m":0.6451660516605167,"bep":154.99885609700297},{"n":"광동 칼마디K 아연","rev":99000,"o_rev":65120,"qty":10,"ad":16083,"adrev":40600,"net":40142,"cost":42775,"roas":252.4,"ad_r":0.16245454545454546,"net_r":0.4054747474747475,"adrev_share":0.4101010101010101,"m":0.567929292929293,"bep":176.0782570031125},{"n":"퓨어 유기농 레몬즙 100 NFC","rev":66700,"o_rev":177500,"qty":12,"ad":5519,"adrev":0,"net":30847,"cost":30334,"roas":0.0,"ad_r":0.08274362818590705,"net_r":0.4624737631184408,"adrev_share":0.0,"m":0.5452173913043479,"bep":183.41307814992024},{"n":"굿헬씨 올리브오일&블루베리","rev":54600,"o_rev":0,"qty":6,"ad":6212,"adrev":0,"net":15388,"cost":33000,"roas":0.0,"ad_r":0.11377289377289378,"net_r":0.28183150183150185,"adrev_share":0.0,"m":0.3956043956043956,"bep":252.7777777777778},{"n":"더진한 꿀배도라지 스틱","rev":31150,"o_rev":0,"qty":2,"ad":8985,"adrev":0,"net":14452,"cost":7713,"roas":0.0,"ad_r":0.2884430176565008,"net_r":0.4639486356340289,"adrev_share":0.0,"m":0.7523916532905297,"bep":132.90950206937748},{"n":"라온랩 초임계 rTG 오메가3","rev":0,"o_rev":105300,"qty":0,"ad":15869,"adrev":0,"net":-2546,"cost":-13323,"roas":0.0,"ad_r":0,"net_r":0,"adrev_share":0,"m":0,"bep":null}],"totals":{"rev":20752530,"o_rev":20143330,"qty":1255,"ad":2512405,"adrev":10208929,"net":9775321,"cost":8464804,"roas":406.3408964717074,"ad_r":0.12106499785809248,"net_r":0.4710423741105301,"adrev_share":0.49193659761002634,"m":0.5921073719686226,"o_ad":2775985,"o_adrev":13986086,"bep":168.8882873853144},"adjust":[{"n":"일동 인생샷 젖산마그네슘","unit":20559.0,"cnt":20,"note":"지인구매 20건"},{"n":"일동 두뇌엔 PS 80","unit":8831.42857142857,"cnt":10,"note":"지인리뷰 10건"},{"n":"조아제약 키즈빅 칼슘젤리","unit":16279.545454545454,"cnt":44,"note":"11/13~18 공구 2회 44박스"}]},"combined":{"rev":496028600,"o_rev":514119330,"ad":91610528,"o_ad":90854495,"adrev":249344699,"o_adrev":298123596,"roas":272.17908732061886,"o_roas":328.1330175243393,"ad_r":0.18468799581314466,"natural":0.49731789860504017},"competitor":{"items":[{"n":"대웅생명과학 마시는 젖산 마그네슘 영양제","seller":"내추럴올가","qty":10982,"rev":655190090,"net":235943860,"net_r":36,"ad":53532497,"ad_r":8,"natural":66,"kw":"1-2위","kw_keep":true},{"n":"광동 액상 마그네슘 마시는 칸장 영양제","seller":"리얼박스","qty":1336,"rev":109070720,"net":26766426,"net_r":25,"ad":18097853,"ad_r":17,"natural":49,"kw":"2-6위"},{"n":"경남제약 퓨어 비타민C 3000 고함량 90포","seller":"내추럴올가","qty":3188,"rev":89710600,"net":10106941,"net_r":11,"ad":12903436,"ad_r":14,"natural":55,"kw":"1-14위"},{"n":"웅진 에스생경기 우먼부스터 호르몬 에스트로겐","seller":"내추럴올가","qty":686,"rev":38613130,"net":7030071,"net_r":18,"ad":7130605,"ad_r":18,"natural":48,"kw":"1-2위"},{"n":"대웅생명과학 알부민 8899 프리미엄 골드","seller":"리얼박스","qty":812,"rev":31510780,"net":-3873358,"net_r":-12,"ad":5203434,"ad_r":17,"natural":47,"kw":"—"},{"n":"동화약품 혈당보장 파인골드 숙울증류농축","seller":"내추럴올가","qty":283,"rev":30759500,"net":12429826,"net_r":40,"ad":9668486,"ad_r":31,"natural":32,"kw":"2-15위"},{"n":"대웅 두뇌엔 인지력 PS 80 포스파티딜세린","seller":"내추럴올가","qty":1114,"rev":29488710,"net":11346661,"net_r":38,"ad":6434095,"ad_r":22,"natural":67,"kw":"2-15위"},{"n":"웅진 우리아이 쑥쑥 칼슘 마그네슘 비타민D","seller":"내추럴올가","qty":1064,"rev":28608070,"net":9871866,"net_r":35,"ad":3807969,"ad_r":13,"natural":61,"kw":"—"},{"n":"대웅 마그네슘 스피드 액상 마그네슘","seller":"내추럴올가","qty":825,"rev":28030780,"net":7001626,"net_r":25,"ad":3148104,"ad_r":11,"natural":64,"kw":"2-8위"},{"n":"올인원 이지케어172 유산균 오메가 종합비타민","seller":"내추럴올가","qty":1209,"rev":27799320,"net":9395410,"net_r":34,"ad":2564815,"ad_r":9,"natural":77,"kw":"2-1위"},{"n":"네추럴올가 유기농 하스카프베리 동결건조 분말","seller":"내추럴올가","qty":1670,"rev":27414870,"net":4237247,"net_r":15,"ad":5046563,"ad_r":18,"natural":62,"kw":"1-5위"},{"n":"동화약품 트리플 부스팅 아르기닌 7000","seller":"내추럴올가","qty":1286,"rev":18663420,"net":-2779433,"net_r":-15,"ad":8882169,"ad_r":48,"natural":68,"kw":"2-11위"},{"n":"웅진 우리아이 쑥쑥 칼슘 젤리 30p","seller":"내추럴올가","qty":996,"rev":18270580,"net":2696712,"net_r":15,"ad":2206635,"ad_r":12,"natural":64,"kw":"1-9위"},{"n":"광동 두뇌엔 인지력 PS 80 플러스","seller":"리얼박스","qty":768,"rev":18146790,"net":4839582,"net_r":27,"ad":4885321,"ad_r":27,"natural":67,"kw":"—"},{"n":"대웅 인지력엔 브레인 PS 포스파티딜세린","seller":"내추럴올가","qty":511,"rev":17867590,"net":3663018,"net_r":21,"ad":4696960,"ad_r":26,"natural":45,"kw":"3p 밖"},{"n":"네추럴올가 멍광버터 오리지널 무첨가 스틱","seller":"내추럴올가","qty":1130,"rev":17213690,"net":638274,"net_r":4,"ad":5440733,"ad_r":32,"natural":52,"kw":"1-17위"},{"n":"동화약품 혈행엔 기억력 징큐란 혈액순환제","seller":"내추럴올가","qty":531,"rev":15584520,"net":1860625,"net_r":12,"ad":7944060,"ad_r":51,"natural":55,"kw":"2-5위"},{"n":"광동 관절엔 글루코사민 맥스","seller":"내추럴올가","qty":469,"rev":14982700,"net":3187183,"net_r":21,"ad":1331494,"ad_r":9,"natural":81,"kw":"12/5 38위","kw_drop":true},{"n":"네추럴올가 집중 올리브리오 더블케이 트리 캡슐","seller":"내추럴올가","qty":410,"rev":14912000,"net":1921920,"net_r":13,"ad":3736182,"ad_r":25,"natural":46,"kw":"1-20위"},{"n":"광동 콘드로이친Q10 맥스 2개월분","seller":"내추럴올가","qty":889,"rev":14855430,"net":858528,"net_r":6,"ad":3043505,"ad_r":20,"natural":48,"kw":"3-4위"}],"totals":{"rev":1416134710,"qty":30462,"net":365931471,"net_r":25.84,"ad":202415179,"ad_r":14.29,"adrev":662294920,"adrev_share":0.4676779089751991,"roas":327.19627217284926,"natural":59.66,"cost":567268629,"cost_r":40.05753301534428,"ful":121764477,"ful_r":8.59836823009585,"m":0.4013365719988602,"bep":249.16742449348473}}}</script>
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById('payload').textContent);
+  var ITEMS = D.items, T = D.totals, MM = D.mismatch_ad;
+  var COMP = D.competitor;
+  var NV = D.naver, NT = NV.totals;
+
+  /* ---------- format ---------- */
+  function nf(v){ return Math.round(v).toLocaleString('ko-KR'); }
+  function man(v){ return Math.round(v/1e4).toLocaleString('ko-KR'); }
+  function man1(v){ return (v/1e4).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+  function compact(v){
+    var a = Math.abs(v);
+    if(a >= 1e8) return (v/1e8).toFixed(2).replace(/\.00$/,'') + '억';
+    if(a >= 1e4) return Math.round(v/1e4).toLocaleString('ko-KR') + '만';
+    return nf(v) + '원';
+  }
+  function pct(v,d){ if(v===null||v===undefined||!isFinite(v)) return '—'; return v.toFixed(d===undefined?1:d) + '%'; }
+  function signedPct(v,d){ if(v===null||v===undefined) return '—'; var s=(d===undefined?1:d); return (v>0?'+':(v<0?'−':'')) + Math.abs(v).toFixed(s) + '%p'; }
+  function signedMan(v){ return (v>0?'+':(v<0?'−':'')) + man(Math.abs(v)) + '만'; }
+  function cls(v){ return v>0?'pos':(v<0?'neg':''); }
+
+  /* ---------- 1. KPI ---------- */
+  var kpis = [
+    {lab:'통합 매출', val:'4.96억', sub:'10월 5.14억 대비 <span class="down">−3.5%</span> · 쿠팡+네이버', hl:false},
+    {lab:'쿠팡 매출', val:compact(T.rev), sub:'10월 대비 <span class="down">−3.8%</span> · 비중 95.8%', hl:false},
+    {lab:'네이버 매출', val:compact(NT.rev), sub:'10월 대비 <span class="up">+3.0%</span> · 비중 4.2%', hl:false},
+    {lab:'쿠팡 순익', val:compact(T.net), sub:'순익률 11.3% · 풀필먼트 포함', hl:true},
+    {lab:'네이버 순익', val:compact(NT.net), sub:'자료 기준 47.1%* · 배송·수수료 미반영', hl:false},
+    {lab:'통합 광고비', val:compact(NT.ad + T.ad), sub:'매출의 18.5% · 10월 17.7%', hl:false},
+    {lab:'통합 ROAS', val:pct((NT.adrev + T.adrev)/(NT.ad + T.ad)*100), sub:'10월 328.1% <span class="down">−56.0%p</span>', hl:false},
+    {lab:'쿠팡 BEP ROAS', val:pct(T.bep), sub:'현재 <span class="down">−64.8%p</span> · 광고손익 −1,763만', hl:true}
+  ];
+  var kg = document.getElementById('kpiGrid');
+  kpis.forEach(function(k){
+    var d = document.createElement('div');
+    d.className = 'kpi' + (k.hl?' hl':'');
+    d.innerHTML = '<div class="lab">'+k.lab+'</div><div class="val">'+k.val+'</div><div class="sub">'+k.sub+'</div>';
+    kg.appendChild(d);
+  });
+
+  /* ---------- comparison strip ---------- */
+  var cs = [
+    ['매출', compact(T.rev), compact(COMP.totals.rev), '경쟁사 2.98배'],
+    ['순익률', pct(T.net_r*100), pct(COMP.totals.net_r*100), '순익 5,355만 vs 3.66억'],
+    ['광고비율', pct(T.ad_r*100), pct(COMP.totals.ad_r*100), '경쟁사가 4.4%p 낮음'],
+    ['ROAS', pct(T.roas), pct(COMP.totals.roas), 'BEP 대비 −65%p vs +78%p']
+  ];
+  var cg = document.getElementById('cmpStrip');
+  cs.forEach(function(r){
+    var d=document.createElement('div'); d.className='cmp';
+    d.innerHTML = '<div class="l">'+r[0]+'</div><div class="row"><span class="a">'+r[1]+'</span><span class="b">'+r[2]+'</span></div><div class="d">우리 / 경쟁사 · '+r[3]+'</div>';
+    cg.appendChild(d);
+  });
+
+  /* ---------- 2-1 detail table ---------- */
+  var detailBody = document.querySelector('#detailTable tbody');
+  var detailFoot = document.querySelector('#detailTable tfoot');
+  var dsort = {k:'rev', dir:-1};
+  function roasCell(v){
+    if(!v) return '<td class="muted">—</td>';
+    var c = v>=300?'g':(v>=200?'b':'r');
+    var w = Math.min(100, v/400*100);
+    return '<td><div class="barcell"><div class="track"><div class="fill '+c+'" style="width:'+w+'%"></div></div><span class="n">'+pct(v)+'</span></div></td>';
+  }
+  function renderDetail(){
+    var arr = ITEMS.slice().sort(function(a,b){
+      var x=a[dsort.k], y=b[dsort.k];
+      if(x===null||x===undefined) x=-1e18; if(y===null||y===undefined) y=-1e18;
+      return (x-y)*dsort.dir;
+    });
+    detailBody.innerHTML = arr.map(function(i){
+      return '<tr>'
+        +'<td class="l name">'+i.n+'</td>'
+        +'<td>'+man(i.rev)+'</td>'
+        +'<td>'+nf(i.qty)+'</td>'
+        +'<td class="'+cls(i.net)+'">'+mw(i.net)+'</td>'
+        +'<td><div class="barcell"><div class="track"><div class="fill '+(i.net_r>=0.1?'g':(i.net_r>=0?'a':'r'))+'" style="width:'+Math.min(100,Math.abs(i.net_r)*300)+'%"></div></div><span class="n '+cls(i.net_r)+'">'+pct(i.net_r*100)+'</span></div></td>'
+        +'<td>'+pct(i.cost_r*100)+'</td>'
+        +'<td class="'+(i.cp_r>0.05?'neg':'')+'">'+pct(i.cp_r*100)+'</td>'
+        +'<td class="'+(i.ful_r>0.14?'neg':'')+'">'+pct(i.ful_r*100)+'</td>'
+        +'<td>'+pct(i.ad_r*100)+'</td>'
+        + roasCell(i.roas)
+        +'<td>'+(i.bep?pct(i.bep):'—')+'</td>'
+        +'<td class="'+(i.gap!==null&&i.gap<0?'neg':'pos')+'" style="font-weight:800">'+(i.gap===null?'—':signedPct(i.gap,0))+'</td>'
+        +'<td class="muted">'+(i.o_roas?pct(i.o_roas):'—')+'</td>'
+      +'</tr>';
+    }).join('');
+    detailFoot.innerHTML = '<tr class="total">'
+      +'<td class="l">합계 (미매칭 광고 포함)</td>'
+      +'<td>'+man(T.rev)+'</td><td>'+nf(T.qty)+'</td>'
+      +'<td>'+man(T.net)+'</td><td>'+pct(T.net_r*100)+'</td>'
+      +'<td>'+pct(T.cost/T.rev*100)+'</td><td>'+pct(T.cp/T.rev*100)+'</td><td>'+pct(T.ful/T.rev*100)+'</td><td>'+pct(T.ad_r*100)+'</td>'
+      +'<td>'+pct(T.roas)+'</td><td>'+pct(T.bep)+'</td><td class="neg">−64.8%p</td><td>322.6%</td></tr>';
+  }
+  document.querySelectorAll('#detailTable th.sortable').forEach(function(th){
+    th.addEventListener('click', function(){
+      var k = th.getAttribute('data-k');
+      if(dsort.k===k) dsort.dir *= -1; else { dsort.k=k; dsort.dir=-1; }
+      document.querySelectorAll('#detailTable th.sortable').forEach(function(x){x.classList.remove('on');});
+      th.classList.add('on');
+      renderDetail();
+    });
+  });
+  renderDetail();
+
+  /* ---------- 2-2 BEP table ---------- */
+  var bepBody = document.querySelector('#bepTable tbody');
+  var bepItems = ITEMS.filter(function(i){return i.roas;}).sort(function(a,b){return a.gap-b.gap;});
+  bepBody.innerHTML = bepItems.map(function(i){
+    var w = Math.min(100, i.roas/500*100);
+    var tw = Math.min(100, i.bep/500*100);
+    var ok = i.gap>=0;
+    return '<tr>'
+      +'<td class="l name">'+i.n+'</td>'
+      +'<td>'+pct(i.m*100)+'</td>'
+      +'<td><div class="roasbar"><div class="track"><div class="fill '+(ok?'g':'r')+'" style="width:'+w+'%"></div><div class="tick" style="left:'+tw+'%"></div></div></div></td>'
+      +'<td>'+pct(i.roas)+'</td>'
+      +'<td>'+pct(i.bep)+'</td>'
+      +'<td class="'+(ok?'pos':'neg')+'" style="font-weight:800">'+signedPct(i.gap,0)+'</td>'
+      +'<td><span class="pill '+(ok?'g':'r')+'">'+(ok?'BEP 통과':'BEP 미달')+'</span></td>'
+    +'</tr>';
+  }).join('');
+
+  /* ---------- 2-3 groups ---------- */
+  var groups = [
+    {t:'red', title:'🔴 적자 8종', badge:'즉시 광고 중단', names:['조아제약 키즈빅 칼슘젤리','동화 실크알부민 알부맥스88','광동 칼마디K 아연','라온랩 그레인 버닝','굿헬씨 올리브오일&블루베리','라온랩 마시는 알부민 샷','일동 아이케어 루테인 미니','라온랩 초임계 rTG 오메가3'],
+     line:'매출 3,197만(6.7%)을 쓰면서 순익 -185만. 광고비 796만을 쓰고 광고에서만 433만 손해 — 광고를 끄면 월 +433만이 회수됩니다.'},
+    {t:'amber', title:'🟡 속빈 강정 3종', badge:'마진 수술', names:['퓨어 유기농 레몬즙 100 NFC','더진한 꿀배도라지 스틱','대웅 관절엔 글루코사민 맥스'],
+     line:'매출 6,621만(13.9%)인데 순익은 153만(2.3%). 쿠폰·풀필먼트가 마진을 다 가져갑니다.'},
+    {t:'green', title:'🟢 키울 알짜 2종', badge:'예산 집중', names:['일동 인생샷 젖산마그네슘','일동 두뇌엔 PS 80'],
+     line:'매출 3,322만으로 순익 587만(17.7%). 원가율 28.8%·30.5%로 구조가 가장 좋습니다.'},
+    {t:'blue', title:'🔵 캐시카우 4종', badge:'방어', names:['대웅생명과학 혈행엔 징코맥스','굿헬씨 유기농 컬리케일 100','대웅 헬리코박터 유산균','대웅 간건강 눈건강엔'],
+     line:'매출 3.10억(65.1%)·순익 4,455만으로 전체 순익의 83.2%. 광고매출 감소의 89%가 여기서 났습니다.'}
+  ];
+  var gg = document.getElementById('groupGrid');
+  groups.forEach(function(g){
+    var sel = ITEMS.filter(function(i){return g.names.indexOf(i.n)>=0;});
+    var rev = sel.reduce(function(s,i){return s+i.rev;},0);
+    var net = sel.reduce(function(s,i){return s+i.net;},0);
+    var ad = sel.reduce(function(s,i){return s+i.ad;},0);
+    var rate = net/rev*100;
+    var d = document.createElement('div');
+    d.className = 'gcard '+g.t;
+    d.innerHTML = '<h4>'+g.title+' <span class="pill '+({red:'r',amber:'a',green:'g',blue:'b'})[g.t]+'">'+g.badge+'</span></h4>'
+      +'<div class="nums"><span>매출 <b>'+man(rev)+'만</b></span><span>순익 <b class="'+cls(net)+'">'+man(net)+'만</b></span><span>순익률 <b>'+pct(rate)+'</b></span><span>광고 <b>'+man(ad)+'만</b></span></div>'
+      +'<p class="small" style="color:var(--ink2)">'+g.line+'</p>'
+      +'<ul>'+sel.map(function(i){ return '<li>'+i.n+' — '+man(i.rev)+'만 / <b class="'+cls(i.net)+'">'+man1(i.net)+'만</b> ('+pct(i.net_r*100)+')</li>'; }).join('')+'</ul>';
+    gg.appendChild(d);
+  });
+
+  /* ---------- 2-4 simulator ---------- */
+  var lossItems = ITEMS.filter(function(i){return i.net<0;});
+  var lossList = document.getElementById('lossList');
+  lossItems.forEach(function(i, idx){
+    var l = document.createElement('label');
+    l.className='chk';
+    l.innerHTML = '<input type="checkbox" class="lc" data-i="'+idx+'" checked><span class="nm">'+i.n+'</span><span class="ef">+' + man(i.off) + '만</span>';
+    lossList.appendChild(l);
+  });
+  var lcEls = Array.prototype.slice.call(document.querySelectorAll('.lc'));
+  var lossAll = document.getElementById('lossAll');
+  var mmChk = document.getElementById('mmChk');
+  var consChk = document.getElementById('consChk');
+  var capRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="cap"]'));
+
+  function currentCap(){
+    var v = capRadios.filter(function(r){return r.checked;})[0];
+    return v ? parseFloat(v.value) : 0;
+  }
+  function calc(){
+    var lossSum = 0, checkedCount = 0;
+    lcEls.forEach(function(c){
+      if(c.checked){ var i = lossItems[+c.getAttribute('data-i')]; lossSum += i.off; checkedCount++; }
+    });
+    var cap = currentCap();
+    var cpSum = 0, cpItems = [];
+    if(cap>0){
+      ITEMS.forEach(function(i){
+        var save = i.cp - cap/100*i.rev;
+        if(save>0){ cpSum += save; cpItems.push([i.n, save]); }
+      });
+    }
+    var mm = mmChk.checked ? MM : 0;
+    var cons = 0;
+    if(consChk.checked && cap>0){
+      ITEMS.forEach(function(i){ if(i.cp > cap/100*i.rev) cons -= 0.03*i.rev*i.m; });
+    }
+    var extra = lossSum + cpSum + mm + cons;
+    return {lossSum:lossSum, cpSum:cpSum, mm:mm, cons:cons, extra:extra, cap:cap, cpItems:cpItems, checkedCount:checkedCount};
+  }
+  function renderSim(){
+    var r = calc();
+    var net = T.net + r.extra;
+    var rate = net/T.rev*100;
+    document.getElementById('simNet').innerHTML = man(net) + '<small>만 원</small>';
+    var dl = document.getElementById('simDelta');
+    dl.textContent = signedMan(r.extra) + ' 원 (' + (r.extra>=0?'+':'') + (r.extra/T.net*100).toFixed(1) + '%)';
+    dl.className = 'delta' + (r.extra<0?' neg':'');
+    document.getElementById('simRate').textContent = '순익률 ' + pct(T.net_r*100) + ' → ' + pct(rate);
+    document.getElementById('lossAmt').textContent = '+' + man(r.lossSum) + '만';
+    document.getElementById('cpAmt').textContent = '+' + man(r.cpSum) + '만';
+    document.getElementById('consAmt').textContent = (r.cons? '−'+man(Math.abs(r.cons))+'만' : '-0만');
+    document.getElementById('simBreak').innerHTML =
+      '<div class="row"><span>적자 8종 광고 OFF ('+r.checkedCount+'개)</span><b>'+signedMan(r.lossSum)+'</b></div>'
+      +'<div class="row"><span>쿠폰 상한 '+(r.cap?r.cap+'%':'없음')+'</span><b>'+signedMan(r.cpSum)+'</b></div>'
+      +'<div class="row"><span>미매칭 광고 정리</span><b>'+signedMan(r.mm)+'</b></div>'
+      +'<div class="row"><span>보수적 조정(매출 -3%)</span><b>'+signedMan(r.cons)+'</b></div>'
+      +'<div class="row" style="border-top:1px solid rgba(255,255,255,.16);margin-top:5px;padding-top:7px"><span>합계</span><b>'+signedMan(r.extra)+'</b></div>';
+    document.getElementById('simBase').textContent = man(T.net) + '만 원';
+
+    // coupon affected list
+    var cl = document.getElementById('cpList');
+    if(r.cap>0 && r.cpItems.length){
+      cl.innerHTML = r.cpItems.sort(function(a,b){return b[1]-a[1];}).map(function(x){
+        return '<span>'+x[0]+'</span><span>+'+man1(x[1])+'만</span>';
+      }).join('');
+      document.getElementById('cpSummary').textContent = '영향 품목 '+r.cpItems.length+'개 보기';
+    } else {
+      cl.innerHTML = '<span>해당 없음</span><span>—</span>';
+      document.getElementById('cpSummary').textContent = '영향 품목 보기';
+    }
+
+    // hero numbers mirror the default scenario
+    var hg = document.getElementById('heroGain');
+    if(hg) hg.textContent = signedMan(r.extra) + ' 원';
+    document.getElementById('heroNewNet').textContent = man(net) + '만';
+    document.getElementById('heroNewRate').textContent = pct(rate);
+  }
+  lcEls.forEach(function(c){ c.addEventListener('change', function(){
+    lossAll.checked = lcEls.every(function(x){return x.checked;});
+    renderSim();
+  });});
+  lossAll.addEventListener('change', function(){
+    lcEls.forEach(function(c){ c.checked = lossAll.checked; });
+    renderSim();
+  });
+  mmChk.addEventListener('change', renderSim);
+  consChk.addEventListener('change', renderSim);
+  capRadios.forEach(function(r){ r.addEventListener('change', renderSim); });
+  document.getElementById('simReset').addEventListener('click', function(){
+    lcEls.forEach(function(c){c.checked=true;});
+    lossAll.checked = true;
+    mmChk.checked = true;
+    consChk.checked = false;
+    capRadios.forEach(function(r){ r.checked = (r.value==='3'); });
+    renderSim();
+  });
+  renderSim();
+
+  /* ---------- 3 NAVER ---------- */
+  var nvKpis = [
+    {lab:'11월 매출', val:compact(NT.rev), sub:'10월 대비 <span class="up">+3.0%</span> · 수량 1,255개(−2.6%)'},
+    {lab:'광고비 / 비율', val:compact(NT.ad), sub:'매출의 12.1% · 10월 13.8%'},
+    {lab:'ROAS', val:pct(NT.roas), sub:'10월 503.8% <span class="down">−97.5%p</span>'},
+    {lab:'순익 (자료 기준)', val:compact(NT.net), sub:'47.1% · 배송비·수수료 미반영', hl:true}
+  ];
+  var nkg = document.getElementById('nvKpi');
+  nvKpis.forEach(function(k){
+    var d=document.createElement('div'); d.className='kpi'+(k.hl?' hl':'');
+    d.innerHTML='<div class="lab">'+k.lab+'</div><div class="val">'+k.val+'</div><div class="sub">'+k.sub+'</div>';
+    nkg.appendChild(d);
+  });
+
+  var NVNOTE = {
+    '대웅 헬리코박터 유산균':'ROAS 989% · 저비용 고효율',
+    '대웅 혈행엔 징코맥스':'ROAS 701%',
+    '굿헬씨 유기농 컬리케일 100':'광고 −43.8% → 매출 −33.0%',
+    '대웅 간건강 눈건강엔':'매출 +44.7% · ROAS 284%',
+    '일동 인생샷 젖산마그네슘':'지인구매 20건 포함',
+    '대웅 관절엔 글루코사민 맥스':'ROAS 305%',
+    '동화 실크알부민 알부맥스88':'광고매출 −63.5%',
+    '조아제약 키즈빅 칼슘젤리':'공구 44박스 71.6만 포함',
+    '광동 포스파티딜세린 PS 징코':'광고매출 0 · 순익 21.6만',
+    '대웅 멜라케어린 60정':'ROAS 2,162%',
+    '일동 두뇌엔 PS 80':'지인리뷰 10건 · 광고율 54.8%',
+    '라온랩 그레인 버닝':'ROAS 186%',
+    '일동 아이케어 루테인 미니':'ROAS 322%',
+    '광동 칼마디K 아연':'ROAS 252%',
+    '퓨어 유기농 레몬즙 100 NFC':'매출 −62.4% · 광고매출 0',
+    '굿헬씨 올리브오일&블루베리':'광고매출 0',
+    '더진한 꿀배도라지 스틱':'광고매출 0',
+    '라온랩 초임계 rTG 오메가3':'매출 0 · 광고 −1.6만'
+  };
+  function nvDelta(cur, prev){
+    if(!prev) return '<td class="pos">신규</td>';
+    var d=(cur/prev-1)*100;
+    return '<td class="'+cls(d)+'">'+(d>0?'+':'')+d.toFixed(1)+'%</td>';
+  }
+  var nvb = document.querySelector('#nvTable tbody');
+  var nvf = document.querySelector('#nvTable tfoot');
+  nvb.innerHTML = NV.items.map(function(i){
+    return '<tr>'
+      +'<td class="l name">'+i.n+'</td>'
+      +'<td class="muted">'+(i.o_rev?man(i.o_rev):'—')+'</td>'
+      +'<td>'+man(i.rev)+'</td>'
+      + nvDelta(i.rev, i.o_rev)
+      +'<td>'+nf(i.qty)+'</td>'
+      +'<td>'+mw(i.ad)+'</td>'
+      +'<td>'+mw(i.adrev)+'</td>'
+      +'<td class="'+(i.ad_r>0.25?'neg':'')+'">'+pct(i.ad_r*100)+'</td>'
+      +'<td class="'+(i.roas>=300?'pos':'')+'">'+(i.roas?pct(i.roas):'0%')+'</td>'
+      +'<td class="'+cls(i.net)+'">'+mw(i.net)+'</td>'
+      +'<td class="'+cls(i.net)+'">'+pct(i.net_r*100)+'</td>'
+      +'<td class="l tiny muted">'+(NVNOTE[i.n]||'')+'</td>'
+    +'</tr>';
+  }).join('');
+  nvf.innerHTML = '<tr class="total"><td class="l">합계</td><td>'+man(NT.o_rev)+'</td><td>'+man(NT.rev)+'</td><td class="pos">+3.0%</td><td>'+nf(NT.qty)+'</td><td>'+man(NT.ad)+'</td><td>'+man(NT.adrev)+'</td><td>'+pct(NT.ad_r*100)+'</td><td>'+pct(NT.roas)+'</td><td>'+man(NT.net)+'</td><td>'+pct(NT.net_r*100)+'</td><td class="l tiny muted">배송·수수료 미반영</td></tr>';
+
+  var cliRows = [
+    ['광고비', 645173, 362450, '−43.8%'],
+    ['광고매출', 4383982, 1952898, '−55.5%'],
+    ['총매출', 5205800, 3489160, '−33.0%'],
+    ['순익', 2239352, 1620909, '−27.6%']
+  ];
+  document.getElementById('cliDrop').innerHTML = cliRows.map(function(r){
+    var w = Math.min(100, r[2]/r[1]*100);
+    return '<div class="drop-row"><span class="l">'+r[0]+'</span><span class="a">'+man1(r[1])+'만</span><span class="ar">→</span><span class="b">'+man1(r[2])+'만</span><span class="d down">'+r[3]+'</span><div class="drop-bar"><i style="width:100%"></i><i class="on" style="width:'+w+'%"></i></div></div>';
+  }).join('');
+
+  var adjBody = document.querySelector('#nvAdjust tbody');
+  adjBody.innerHTML = NV.adjust.map(function(a){
+    var it = NV.items.filter(function(x){return x.n===a.n;})[0];
+    var ex = a.unit*a.cnt;
+    var adjRev = it.rev - ex;
+    var adjAd = it.ad/adjRev*100;
+    var txt = a.n.indexOf('키즈빅')>=0
+      ? '공구가 매출의 '+(ex/it.rev*100).toFixed(0)+'% · 상시 매출 '+man(adjRev)+'만'
+      : (a.n.indexOf('PS 80')>=0
+        ? '광고+지인 의존 · 자생 매출 확인 전 증액 금지'
+        : '지인 제외 시 광고율 '+pct(adjAd)+' · 실수요 확인 필요');
+    return '<tr><td class="l name">'+a.n+'</td><td>'+man(it.rev)+'만</td><td class="l">'+a.note+'</td><td>−'+man(ex)+'만</td><td>'+man(adjRev)+'만</td><td class="'+(adjAd>40?'neg':'')+'">'+pct(adjAd)+'</td><td class="l tiny">'+txt+'</td></tr>';
+  }).join('');
+
+  var nvStrat = [
+    {t:'유지 · 확장', h:'유산균 · 징코맥스 · 멜라케어린', k:'ROAS 701~2,162%', p:'네이버의 현금창출원. 파워링크 예산을 소폭 늘리되, 유산균 매출 −9.9%는 노출·품절·입찰 경쟁 원인을 먼저 확인.'},
+    {t:'복구 (1순위)', h:'컬리케일', k:'349만 → 500만', p:'10월 광고 수준으로 복구. 광고비 28만을 아끼려다 매출 172만이 빠진 사례. 12월 ‘광고비 확대’ 계획을 실행.'},
+    {t:'신규', h:'젖산마그네슘 · GFA', k:'12월 2주차', p:'신제품 광고심의 완료. 리뷰마케팅 병행, GFA 리타겟팅 일 1.5만 유지. 지인 20건을 뺀 실수요 확인.'},
+    {t:'정리', h:'오메가3 · PS 80', k:'광고 −1.6만', p:'오메가3는 매출 0으로 광고 중단. PS 80은 지인리뷰·광고 의존(광고율 54.8%)이라 자생 매출 확인 전 증액 금지.'}
+  ];
+  document.getElementById('nvStrategy').innerHTML = nvStrat.map(function(s){
+    return '<div class="card"><div class="tiny" style="font-weight:800;color:var(--blue)">'+s.t+'</div><h4 style="font-size:14px;margin:4px 0 6px">'+s.h+'</h4><div style="font-size:17px;font-weight:800;letter-spacing:-.02em">'+s.k+'</div><p style="font-size:12.4px;color:var(--ink2);margin-top:6px;line-height:1.6">'+s.p+'</p></div>';
+  }).join('');
+
+  /* ---------- 3-1 VS table ---------- */
+  var vsRows = [
+    ['매출', compact(T.rev), compact(COMP.totals.rev), '경쟁사 2.98배'],
+    ['판매수량', nf(T.qty)+'개', nf(COMP.totals.qty)+'개', '경쟁사 1.15배'],
+    ['순이익', man(T.net)+'만', man(COMP.totals.net)+'만', '경쟁사 6.83배'],
+    ['순익률', pct(T.net_r*100), pct(COMP.totals.net_r), '경쟁사 +14.6%p'],
+    ['광고비', man(T.ad)+'만', man(COMP.totals.ad)+'만', '우리 44% 수준'],
+    ['광고비율', pct(T.ad_r*100), pct(COMP.totals.ad_r), '경쟁사 −4.5%p'],
+    ['광고매출 비중', pct((1-T.natural)*100), pct(COMP.totals.adrev_share*100), '우리 +3.5%p'],
+    ['ROAS', pct(T.roas), pct(COMP.totals.roas), '경쟁사 +58.8%p'],
+    ['BEP ROAS', pct(T.bep), pct(COMP.totals.bep)+' (추정)', '우리 +84.0%p (더 불리)'],
+    ['광고 손익', '−1,763만', '+6,339만', '−8,101만'],
+    ['원가율', pct(T.cost/T.rev*100), pct(COMP.totals.cost_r), '우리 −0.9%p'],
+    ['풀필먼트율', pct(T.ful/T.rev*100), pct(COMP.totals.ful_r), '우리 +2.6%p']
+  ];
+  var vsBody = document.querySelector('#vsTable tbody');
+  vsBody.innerHTML = vsRows.map(function(r){
+    return '<tr><td class="l" style="font-weight:700">'+r[0]+'</td><td class="ours" style="font-weight:700">'+r[1]+'</td><td class="them">'+r[2]+'</td><td class="muted">'+r[3]+'</td></tr>';
+  }).join('');
+
+  /* ---------- 3-2 overlap ---------- */
+  function find(n){ return ITEMS.filter(function(i){return i.n===n;})[0]; }
+  var overlaps = [
+    {cat:'젖산마그네슘', ours:'일동 인생샷 젖산마그네슘', comp:COMP.items[0], verdict:'<span class="pill g">키울 것</span> 광고 27→15%만 내려도 순익률 30%대', kind:'g'},
+    {cat:'글루코사민', ours:'대웅 관절엔 글루코사민 맥스', comp:COMP.items[17], verdict:'<span class="pill b">지금 뺏을 것</span> 경쟁사 2페이지 이탈(38위) · 단 광고는 BEP 확인 후', kind:'b'},
+    {cat:'PS 80', ours:'일동 두뇌엔 PS 80', comp:COMP.items[6], verdict:'<span class="pill g">키울 것</span> 광고 36→22% · 자연 비중 42.7→55%', kind:'g'},
+    {cat:'키즈 칼슘', ours:'조아제약 키즈빅 칼슘젤리', comp:COMP.items[12], verdict:'<span class="pill a">방어만</span> 원가 55.3% 재협상 전 확장 금지', kind:'a'},
+    {cat:'알부민', ours:'동화 실크알부민 알부맥스88', comp:COMP.items[4], verdict:'<span class="pill r">회피</span> 양쪽 다 적자(카테고리 함정)', kind:'r'},
+    {cat:'아르기닌', ours:null, comp:COMP.items[11], verdict:'<span class="pill r">진입 금지</span> 경쟁사도 -278만 · 광고 48%', kind:'r'}
+  ];
+  var ob = document.querySelector('#overlapTable tbody');
+  ob.innerHTML = overlaps.map(function(o){
+    var a = o.ours ? find(o.ours) : null;
+    var b = o.comp;
+    return '<tr>'
+      +'<td class="l" style="font-weight:800">'+o.cat+'</td>'
+      +'<td class="l">'+(a?a.n:'<span class="muted">없음</span>')+'</td>'
+      +'<td class="ours">'+(a?man(a.rev)+'만':'—')+'</td>'
+      +'<td class="ours '+(a?cls(a.net):'')+'">'+(a?man1(a.net)+'만 ('+pct(a.net_r*100)+')':'—')+'</td>'
+      +'<td class="ours">'+(a?pct(a.ad_r*100):'—')+'</td>'
+      +'<td class="l">'+b.n+'</td>'
+      +'<td class="them">'+man(b.rev)+'만</td>'
+      +'<td class="them '+(b.net<0?'neg':'')+'">'+man1(b.net)+'만 ('+pct(b.net_r)+')</td>'
+      +'<td class="them">'+pct(b.ad_r)+'</td>'
+      +'<td class="l" style="min-width:250px">'+o.verdict+'</td>'
+    +'</tr>';
+  }).join('');
+
+  /* ---------- 3-4 competitor top10 ---------- */
+  var cb = document.querySelector('#compTable tbody');
+  cb.innerHTML = COMP.items.slice(0,10).map(function(c,idx){
+    return '<tr>'
+      +'<td class="l muted">'+(idx+1)+'</td>'
+      +'<td class="l name">'+c.n+'</td>'
+      +'<td class="l tiny muted">'+c.seller+'</td>'
+      +'<td>'+nf(c.qty)+'</td>'
+      +'<td>'+man(c.rev)+'만</td>'
+      +'<td class="'+cls(c.net)+'">'+man(c.net)+'만</td>'
+      +'<td>'+pct(c.net_r)+'</td>'
+      +'<td>'+pct(c.ad_r)+'</td>'
+      +'<td>'+c.natural+'%</td>'
+      +'<td class="l"><span class="kchip '+(c.kw_drop?'drop':(c.kw_keep?'keep':''))+'">'+(c.kw||'—')+'</span></td>'
+    +'</tr>';
+  }).join('');
+
+  /* ---------- 3-5 roadmap ---------- */
+  var roadmap = [
+    {w:'12월 1주차 · 12/8~14', title:'누수부터 막기', tasks:[
+      ['쿠팡 적자 8종 광고 OFF — 키즈빅·알부맥스88·올리브오일 먼저','+433만/월','온라인팀'],
+      ['쿠팡 미매칭 광고 175,570원 소재 정리','+18만','광고'],
+      ['쿠팡 쿠폰 1단계 상한 5% — 레몬즙 17.2%·칼마디K 13.8%·꿀배 9.1%','+551만','MD'],
+      ['네이버 컬리케일 광고 10월 수준 복구 착수','+62만 목표','네이버'],
+      ['글루코사민 경쟁사 38위 모니터링·오가닉 대응','—','MD']
+    ]},
+    {w:'12월 2주차 · 12/15~21', title:'마진 구조 수술', tasks:[
+      ['쿠팡 쿠폰 2단계 상한 3% — 누적 절감 1,042만','+491만 추가','MD'],
+      ['레몬즙·꿀배는 다입(2~3박스) 번들로 전환, 쿠폰 없이 객단가 방어','—','MD'],
+      ['꿀배도라지 풀필먼트 14.8%(개당 2,604원) → 2~3박스 메인 노출','—','MD'],
+      ['네이버 젖산마그네슘 신제품 광고·리뷰마케팅(2주차)','—','네이버'],
+      ['네이버 GFA 리타겟팅 일 1.5만 성과 점검','—','네이버']
+    ]},
+    {w:'12월 3주차 · 12/22~28', title:'성장 동력 집중', tasks:[
+      ['젖산마그네슘 광고 27.4→20% 이하, 리뷰 340건 유지','순익률 25% 목표','광고'],
+      ['PS 80 광고 35.9→25%, 리뷰 200건 → 자연 비중 55%','순익률 12% 목표','광고'],
+      ['글루코사민 1페이지 오가닉 진입(리뷰·가격·쿠폰 정리 후)','10위권','MD'],
+      ['네이버 유산균·징코맥스 파워링크 예산 점검','ROAS 700% 유지','네이버'],
+      ['절감분 재배치 — BEP 넘는 키워드만 증액','BEP 이상','광고']
+    ]},
+    {w:'12월 4주차 · 12/29~31', title:'점검·확정', tasks:[
+      ['통합 마감: 쿠팡 자연매출 53%·순익률 14%, 네이버 매출 2,500만 확인','KPI','대표'],
+      ['품목별 리뷰·트래픽비 포함 ‘실질 순익’ 표 신설','—','관리'],
+      ['네이버 오메가3 광고 정리·PS 80 자생 매출 확인','—','네이버'],
+      ['27년 1분기 과제·예산 확정(아래 4-7)','—','대표']
+    ]}
+  ];
+  var roadEl = document.getElementById('road');
+  var totalTasks = 0;
+  roadmap.forEach(function(wk){
+    var d = document.createElement('div'); d.className='week';
+    var inner = '<div class="wh"><div class="w">'+wk.w+'</div><h4>'+wk.title+'</h4></div><div class="wb">';
+    wk.tasks.forEach(function(t){
+      totalTasks++;
+      inner += '<label class="task"><input type="checkbox"><span class="txt"><b>'+t[0]+'</b> <span class="who">'+t[2]+'</span><br><span class="tiny muted">'+t[1]+'</span></span></label>';
+    });
+    inner += '</div>';
+    d.innerHTML = inner;
+    roadEl.appendChild(d);
+  });
+  document.getElementById('roadTotal').textContent = totalTasks;
+  function roadCount(){
+    var n = document.querySelectorAll('.task input:checked').length;
+    document.getElementById('roadDone').textContent = n;
+  }
+  document.querySelectorAll('.task input').forEach(function(c){ c.addEventListener('change', roadCount); });
+
+  /* ---------- 3-6 goals ---------- */
+  var goals = [
+    {n:'GOAL 01', t:'자연매출 비중 49.7% → 60%', fig:'60%', sub:'광고매출 비중 50.3% → 40%', p:'상위 6개 키워드 1페이지 안착 + 리뷰 누적(젖산 340건·PS 80 200건). 광고를 줄여도 매출이 받쳐주는 구조.'},
+    {n:'GOAL 02', t:'쿠팡 품목 20 → 12개', fig:'12개', sub:'BEP 미달 8종 정리', p:'광고 집행 19품목 중 18개가 BEP 미달. 젖산·PS 80·글루코사민·징코맥스 4축에 예산을 모으고 나머지는 재고 소진 후 정리.'},
+    {n:'GOAL 03', t:'실질 영업이익률 10%', fig:'10%', sub:'리뷰·트래픽비 포함', p:'현재 순익 11.3%는 리뷰·트래픽·고정비 제외 기준. 품목별 실질 순익을 월 마감에 넣고 관리 지표로 전환.'},
+    {n:'GOAL 04', t:'원가율 41.0% → 38%', fig:'−3%p', sub:'원가 재협상·판매가', p:'알부맥스88(56.8%)·글루코사민(47.3%)·키즈빅(55.3%)은 원가·단가 재협상 없이는 광고를 켤 수 없는 구조.'},
+    {n:'GOAL 05', t:'네이버 월 매출 2,075만 → 3,000만', fig:'+45%', sub:'ROAS 400% 이상 유지', p:'컬리케일 복구 + 유산균·징코맥스 파워링크 확장 + 젖산 신제품 광고. 단, 지인·공구 제외 실질 매출로 판정.'}
+  ];
+  var gel = document.getElementById('goals');
+  goals.forEach(function(g){
+    var d=document.createElement('div'); d.className='goal';
+    d.innerHTML = '<div class="n">'+g.n+'</div><h4>'+g.t+'</h4><div class="fig">'+g.fig+' <span>'+g.sub+'</span></div><p>'+g.p+'</p>';
+    gel.appendChild(d);
+  });
+
+  /* ---------- 4 full table ---------- */
+  var ab = document.querySelector('#allTable tbody');
+  var af = document.querySelector('#allTable tfoot');
+  function deltaCell(cur, prev){
+    if(!prev) return '<td class="muted">신규</td>';
+    var d = (cur/prev-1)*100;
+    return '<td class="'+cls(d)+'">'+(d>0?'+':'')+d.toFixed(1)+'%</td>';
+  }
+  ab.innerHTML = ITEMS.map(function(i){
+    return '<tr>'
+      +'<td class="l name">'+i.n+'</td>'
+      +'<td class="muted">'+(i.o_rev?man(i.o_rev):'—')+'</td>'
+      +'<td>'+man(i.rev)+'</td>'
+      + deltaCell(i.rev, i.o_rev)
+      +'<td>'+nf(i.qty)+'</td>'
+      +'<td>'+man(i.cp)+'</td>'
+      +'<td>'+man(i.cost)+'</td>'
+      +'<td>'+man(i.ad)+'</td>'
+      +'<td>'+man(i.ful)+'</td>'
+      +'<td class="'+cls(i.net)+'" style="font-weight:800">'+mw(i.net)+'</td>'
+      +'<td class="'+cls(i.net)+'">'+pct(i.net_r*100)+'</td>'
+      +'<td class="muted">'+(i.o_roas?pct(i.o_roas):'—')+'</td>'
+      +'<td>'+(i.roas?pct(i.roas):'—')+'</td>'
+    +'</tr>';
+  }).join('') + '<tr><td class="l name muted">미매칭 광고(옵션ID 없음·동영상 소재)</td><td class="muted">—</td><td>0</td><td class="muted">—</td><td>0</td><td>0</td><td>0</td><td>'+man(MM)+'</td><td>0</td><td class="neg" style="font-weight:800">'+man(-MM)+'</td><td class="neg">—</td><td class="muted">—</td><td class="muted">—</td></tr>';
+
+  af.innerHTML = '<tr class="total">'
+    +'<td class="l">합계</td><td>'+man(T.o_rev)+'</td><td>'+man(T.rev)+'</td><td class="neg">−3.8%</td><td>'+nf(T.qty)+'</td>'
+    +'<td>'+man(T.cp)+'</td><td>'+man(T.cost)+'</td><td>'+man(T.ad)+'</td><td>'+man(T.ful)+'</td>'
+    +'<td>'+man(T.net)+'</td><td>'+pct(T.net_r*100)+'</td><td class="muted">322.6%</td><td>'+pct(T.roas)+'</td></tr>';
+
+  /* ---------- 4 naver full table + tabs ---------- */
+  var nab = document.querySelector('#nvAllTable tbody');
+  var naf = document.querySelector('#nvAllTable tfoot');
+  nab.innerHTML = NV.items.map(function(i){
+    return '<tr>'
+      +'<td class="l name">'+i.n+'</td>'
+      +'<td class="muted">'+(i.o_rev?man(i.o_rev):'—')+'</td>'
+      +'<td>'+man(i.rev)+'</td>'
+      + nvDelta(i.rev, i.o_rev)
+      +'<td>'+nf(i.qty)+'</td>'
+      +'<td>'+mw(i.ad)+'</td>'
+      +'<td>'+mw(i.adrev)+'</td>'
+      +'<td>'+(i.roas?pct(i.roas):'0%')+'</td>'
+      +'<td class="'+cls(i.net)+'" style="font-weight:800">'+mw(i.net)+'</td>'
+      +'<td class="'+cls(i.net)+'">'+pct(i.net_r*100)+'</td>'
+    +'</tr>';
+  }).join('');
+  naf.innerHTML = '<tr class="total"><td class="l">합계</td><td>'+man(NT.o_rev)+'</td><td>'+man(NT.rev)+'</td><td class="pos">+3.0%</td><td>'+nf(NT.qty)+'</td><td>'+man(NT.ad)+'</td><td>'+man(NT.adrev)+'</td><td>'+pct(NT.roas)+'</td><td>'+man(NT.net)+'</td><td>'+pct(NT.net_r*100)+'</td></tr>';
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      var id = t.getAttribute('data-tab');
+      document.getElementById('tab-cp').style.display = (id==='cp') ? '' : 'none';
+      document.getElementById('tab-nv').style.display = (id==='nv') ? '' : 'none';
+    });
+  });
+
+  /* ---------- top button ---------- */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 600) topBtn.classList.add('on'); else topBtn.classList.remove('on');
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
