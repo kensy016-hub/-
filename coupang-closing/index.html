@@ -535,7 +535,7 @@
       <tfoot></tfoot>
     </table>
   </div>
-  <p class="tiny muted" style="margin-top:8px">※ 10월 순익은 풀필먼트 자료가 없어 비교하지 않았습니다(매출·ROAS만 비교). 합계 행은 보고서 합계 기준이며, 품목 합산과 광고비 175,570원(미매칭)·광고매출 105,800원(미배분) 차이가 있습니다. 음수는 빨강.</p>
+  <p class="tiny muted" style="margin-top:8px">※ 10월 순익은 풀필먼트 자료가 없어 비교하지 않았습니다(매출·ROAS만 비교). 단위는 만 원입니다. 합계 행은 보고서 합계 기준이며, 품목 합산과 광고비 175,570원(미매칭)·광고매출 105,800원(미배분) 차이가 있습니다. 음수는 빨강.</p>
 
   <h3 class="sub">2-2. 손익분기(BEP) ROAS 진단 <span class="tag">막대 끝 검은 선 = BEP</span></h3>
   <div class="card pad" style="margin-bottom:12px">
@@ -648,7 +648,7 @@
       <tfoot></tfoot>
     </table>
   </div>
-  <p class="tiny muted" style="margin-top:8px">※ 네이버 순익은 매출−원가−광고비 기준으로 <b>배송비·수수료가 빠져 있습니다</b>. 쿠팡 순익(풀필먼트·쿠폰·수수료 포함)과 직접 비교하지 마세요. 광고비·광고매출·순익·ROAS는 월 합계 기준이라 기간을 좁혀도 바뀌지 않습니다.</p>
+  <p class="tiny muted" style="margin-top:8px">※ 네이버 순익은 매출−원가−광고비 기준으로 <b>배송비·수수료가 빠져 있습니다</b>. 쿠팡 순익(풀필먼트·쿠폰·수수료 포함)과 직접 비교하지 마세요. 단위는 만 원이며, 광고비·광고매출·순익·ROAS는 월 합계 기준이라 기간을 좁혀도 바뀌지 않습니다.</p>
 
   <h3 class="sub">3-2. 컬리케일 광고 축소가 남긴 것 <span class="tag">10월 → 11월</span></h3>
   <div class="card pad">
@@ -1063,7 +1063,7 @@
     document.getElementById('simRate').textContent = '순익률 ' + pct(T.net_r*100) + ' → ' + pct(rate);
     document.getElementById('lossAmt').textContent = '+' + man(r.lossSum) + '만';
     document.getElementById('cpAmt').textContent = '+' + man(r.cpSum) + '만';
-    document.getElementById('consAmt').textContent = (r.cons? '−'+man(Math.abs(r.cons))+'만' : '-0만');
+    document.getElementById('consAmt').textContent = (r.cons? '−'+man(Math.abs(r.cons))+'만' : '0만');
     document.getElementById('simBreak').innerHTML =
       '<div class="row"><span>적자 8종 광고 OFF ('+r.checkedCount+'개)</span><b>'+signedMan(r.lossSum)+'</b></div>'
       +'<div class="row"><span>쿠폰 상한 '+(r.cap?r.cap+'%':'없음')+'</span><b>'+signedMan(r.cpSum)+'</b></div>'
@@ -1188,7 +1188,7 @@
     var adjRev = it.rev - ex;
     var adjAd = it.ad/adjRev*100;
     var txt = a.n.indexOf('키즈빅')>=0
-      ? '공구가 매출의 '+(ex/it.rev*100).toFixed(0)+'% · 상시 매출 '+man(adjRev)+'만'
+      ? '공구가 매출의 '+(ex/it.rev*100).toFixed(0)+'% · 상시 매출 '+man1(adjRev)+'만'
       : (a.n.indexOf('PS 80')>=0
         ? '광고+지인 의존 · 자생 매출 확인 전 증액 금지'
         : '지인 제외 시 광고율 '+pct(adjAd)+' · 실수요 확인 필요');
