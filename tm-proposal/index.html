@@ -863,11 +863,17 @@ document.getElementById('edBtn').onclick=function(){
 };
 
 /* 초기화 */
-var armReset=false;
+var armReset=false, resetTimer=null;
 document.getElementById('rsBtn').onclick=function(){
   var b=this;
-  if(!armReset){armReset=true;b.textContent='한 번 더 누르면 초기화';setTimeout(function(){armReset=false;b.textContent='초기화'},3000);return}
-  armReset=false;b.textContent='초기화';
+  if(!armReset){
+    armReset=true; b.textContent='한 번 더 누르면 초기화'; b.classList.add('on');
+    M('한 번 더 누르면 처음 상태로 돌아갑니다. 입력한 값과 고친 문구가 모두 사라져요. (8초 안에 다시 눌러 주세요)');
+    clearTimeout(resetTimer);
+    resetTimer=setTimeout(function(){armReset=false;b.textContent='초기화';b.classList.remove('on')},8000);
+    return
+  }
+  armReset=false; clearTimeout(resetTimer); b.textContent='초기화'; b.classList.remove('on');
   try{localStorage.removeItem(KEY)}catch(e){}
   G={days:30,vat:10,box:3,tm:600000,rate:30,quoteTo:'TM 채널 파트너 (대표)',quoteDate:'2026-12-09'};
   ITEMS=JSON.parse(ORIGJSON);
