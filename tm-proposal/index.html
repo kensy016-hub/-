@@ -103,6 +103,9 @@ input[type=number]{border-color:var(--warn);border-style:solid}
 .rt tr.sel td{background:var(--pri2);font-weight:800}
 .rt tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--pri)}
 .sc td:first-child{white-space:nowrap;font-weight:700;color:var(--pri);width:104px}
+.claims td:first-child,.claims td:nth-child(4),.claims td:last-child,.claims th:nth-child(4),.claims th:last-child{white-space:nowrap}
+@media (max-width:520px){.claims td:nth-child(4),.claims th:nth-child(4){white-space:normal}}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 .quote{margin-top:14px;border:2px solid var(--ink);border-radius:8px;padding:16px}
 .qhd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;gap:8px;flex-wrap:wrap}
 .qhd b{font-size:22px;letter-spacing:10px;font-weight:800}
@@ -127,6 +130,9 @@ body.pdf{--bg:#fff;--card:#fff;--ink:#16302c;--mut:#5c706c;--line:#d5e0dd;--pri:
  body{background:#fff;color:#000;font-size:11.5pt}
  .wrap{max-width:none;padding:0}
  .hd .icobtn,.picks,.bar,.chips,#msg,.sum,.ft{display:none!important}
+ .hd{display:flex;break-after:avoid}
+ .hd .sub{display:none}
+ input[type=date]::-webkit-calendar-picker-indicator{display:none}
  .pg{display:none;border:0;border-radius:0;padding:0;margin:0;break-after:page}
  .pg.on{display:block}
  .pg:last-of-type{break-after:auto}
@@ -575,7 +581,7 @@ function P1(it,k){
 }
 function P2(it,k){
   var h='<h2><span class="num">2장</span>효능효과 · 주의사항 — '+it.short+'</h2>';
-  h+='<div class="tw"><table><tr><th>기능성</th><th>원료</th><th>사용 가능 문구</th><th class="n">1일 섭취량</th><th>근거</th></tr>';
+  h+='<div class="tw"><table class="claims"><tr><th>기능성</th><th>원료</th><th>사용 가능 문구</th><th class="n">1일 섭취량</th><th>근거</th></tr>';
   it.claims.forEach(function(c){h+='<tr><td><b>'+c[0]+'</b></td><td>'+c[1]+'</td><td>'+c[2]+'</td><td class="n">'+c[3]+'</td><td>'+c[4]+'</td></tr>'});
   h+='</table></div>';
   h+='<div class="g2" style="margin-top:12px">';
