@@ -102,6 +102,7 @@ input[type=number]{border-color:var(--warn);border-style:solid}
 .rt tr.rr:hover td{background:var(--pri2)}
 .rt tr.sel td{background:var(--pri2);font-weight:800}
 .rt tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--pri)}
+.blend td:nth-child(3),.blend td:nth-child(4),.blend th:nth-child(3),.blend th:nth-child(4){white-space:nowrap}
 .sc td:first-child{white-space:nowrap;font-weight:700;color:var(--pri);width:104px}
 .claims td:first-child,.claims td:nth-child(4),.claims td:last-child,.claims th:nth-child(4),.claims th:last-child{white-space:nowrap}
 @media (max-width:520px){.claims td:nth-child(4),.claims th:nth-child(4){white-space:normal}}
@@ -563,19 +564,17 @@ function P1(it,k){
   var h='<h2><span class="num">1장</span>제안 컨셉 — '+it.no+'번 '+it.short+'</h2>';
   h+='<p class="tagline"><span class="tag">'+it.tag+'</span><span class="tag i">'+it.theme+'</span></p>';
   h+='<p class="lead">'+it.lead+'</p>';
-  h+='<div class="g2">';
-  h+='<div class="box k"><h3>배합 (1일 기준)</h3><div class="tw"><table><tr><th>원료</th><th class="n">1일량</th><th>구분</th><th>담당</th></tr>';
+  h+='<div class="box k"><h3>배합 (1일 기준)</h3><div class="tw"><table class="blend"><tr><th>원료</th><th class="n">1일량</th><th>구분</th><th>담당</th></tr>';
   it.blend.forEach(function(b){h+='<tr><td>'+b[0]+'</td><td class="n">'+b[1]+'</td><td>'+b[2]+'</td><td>'+b[3]+'</td></tr>'});
   h+='</table></div><p class="tiny">1일 원료 합계 '+fm(mg)+'mg · 설계 정제 수 '+(it.pills||'2정 내외')+'</p></div>';
+  h+='<div class="g2" style="margin-top:12px">';
   h+='<div class="box"><h3>셀링 포인트</h3><ol class="pts">';
   it.points.forEach(function(p){h+='<li>'+p+'</li>'});
-  h+='</ol></div></div>';
-  h+='<div class="g2">';
+  h+='</ol></div>';
   h+='<div class="box"><h3>이런 분께</h3><ul>';
   it.who.forEach(function(w){h+='<li>'+w+'</li>'});
-  h+='</ul></div>';
-  h+='<div class="box"><h3>조달 · 생산</h3><p class="sm">'+it.supply+'</p></div>';
-  h+='</div>';
+  h+='</ul></div></div>';
+  h+='<div class="box" style="margin-top:12px"><h3>조달 · 생산</h3><p class="sm">'+it.supply+'</p></div>';
   if(it.note1) h+='<div class="note">'+it.note1+'</div>';
   return h;
 }
