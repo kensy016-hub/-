@@ -3,162 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GreatPMS_DB 장표 레이아웃 미리보기 · 2026-12-14</title>
+<title>GreatPMS_DB 장표 레이아웃 미리보기 · 2026-12-14 (A4 세로)</title>
 <style>
 :root{--navy:#002060;--gold:#ffc000;--green:#c5e0b3;--org:#c55a11;--mut:#5d6b7d;--line:#d8e0ec;--bg:#eef2f8}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:#16202e;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Nanum Gothic",system-ui,sans-serif;line-height:1.45}
-.wrap{max-width:1320px;margin:0 auto;padding:0 14px 70px}
+body{background:var(--bg);color:#16202e;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Nanum Gothic",system-ui,sans-serif;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 70px}
 
-/* header */
+/* ── 상단 바 ── */
 .bar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:3px solid var(--navy);box-shadow:0 2px 10px #0020601a}
-.bar .in{max-width:1320px;margin:0 auto;padding:11px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.bar h1{margin:0;font-size:17px;color:var(--navy);letter-spacing:-.02em}
-.bar .sub{font-size:12px;color:var(--mut);font-weight:700}
-.badge{background:#fff1e8;border:1px solid #f2c7a8;color:var(--org);font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px}
+.bar .in{max-width:960px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
+.bar .sub{font-size:11.5px;color:var(--mut);font-weight:700}
+.badge{background:#e8f1fd;border:1px solid #b9d3f2;color:#004a87;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
 .tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-.tab{border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:800;padding:8px 13px;border-radius:9px;cursor:pointer}
+.tab{border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer}
 .tab.on{background:var(--navy);color:#fff}
 .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:9px;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
 .btn.p{background:var(--gold);border-color:#e0a800;color:#3a2c00}
-select.pg{font:inherit;font-size:12.5px;font-weight:700;padding:8px 9px;border:1px solid var(--navy);border-radius:9px;color:var(--navy);background:#fff}
+select.pg{font:inherit;font-size:12px;font-weight:700;padding:7px 8px;border:1px solid var(--navy);border-radius:9px;color:var(--navy);background:#fff}
 
-/* notice + checklist */
-.notice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0 12px;font-size:13px}
+/* ── 안내 + 체크리스트 ── */
+.notice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 14px;font-size:12.5px}
 .notice b{color:var(--navy)}
-.notice ul{margin:8px 0 0;padding-left:18px}
+.notice ul{margin:7px 0 0;padding-left:18px}
 .notice li{margin:3px 0}
-.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:8px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:9px}
 @media(max-width:860px){.chk{grid-template-columns:1fr}}
-.chk div{font-size:12.5px;color:#3b4757;background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.chk div{font-size:12px;color:#3b4757;background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:6px 9px}
 .chk div.w{background:#fff1e8;border-color:#f2c7a8;color:#8a3d10;font-weight:700}
 
-/* ---------- 현재 양식 ---------- */
+/* ── ① 현재 양식 ── */
 #viewNow{display:none}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 24px;box-shadow:0 3px 14px #0020601a}
-.sheet h2{margin:0 0 4px;font-size:20px;color:#111}
-.sheet .meta{font-size:12.5px;color:var(--mut);margin-bottom:12px}
-.sheet table{border-collapse:collapse;width:100%;font-size:11.5px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 22px;box-shadow:0 3px 14px #0020601a}
+.sheet h2{margin:0 0 4px;font-size:19px;color:#111}
+.sheet .meta{font-size:12px;color:var(--mut);margin-bottom:12px}
+.sheet table{border-collapse:collapse;width:100%;font-size:11px}
 .sheet th,.sheet td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:middle}
-.sheet th{background:#e8eef7;font-weight:800;text-align:center;font-size:11.5px;white-space:nowrap}
+.sheet th{background:#e8eef7;font-weight:800;text-align:center;font-size:11px;white-space:nowrap}
 .sheet td.c{text-align:center}.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
 .sheet td img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto}
 .sheet .tot{font-weight:900;background:#fff8e3}
-.sheet .dsc{font-size:10.5px;color:#33415a;line-height:1.35;max-width:280px}
+.sheet .dsc{font-size:10px;color:#33415a;line-height:1.35;max-width:280px}
 
-/* ---------- 새 양식(슬라이드) ---------- */
+/* ══════════ ② 새 양식 · A4 세로 ══════════ */
 #viewNew{display:block}
-.sw{margin:0 auto 16px;position:relative}
-.sl{width:1280px;height:720px;background:#fff;position:relative;overflow:hidden;transform-origin:0 0;
-  box-shadow:0 3px 16px #0020602e;color:#16202e}
-.no{position:absolute;right:14px;bottom:8px;font-size:11px;color:#8b95a6}
-.top{height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
-.top h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sw{margin:0 auto 20px;position:relative}
+.sl{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;transform-origin:0 0;
+  box-shadow:0 4px 20px #0020602e;color:#16202e;display:flex;flex-direction:column}
+.pno{position:absolute;right:9mm;bottom:5mm;font-size:10px;color:#8b95a6;font-weight:700;letter-spacing:.04em}
+
+/* 상단 네이비 바 */
+.top{flex:0 0 17mm;align-self:stretch;width:100%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:0 9mm;border-bottom:1.4mm solid var(--gold)}
+.top h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.18;padding-right:8mm}
 .top h1 em{color:var(--gold);font-style:normal}
-.top h1 i{font-style:normal;margin:0 8px;opacity:.6}
-.top small{font-size:11.5px;font-weight:700;opacity:.9}
-.sl .foot{position:absolute;left:30px;bottom:14px;font-size:11px;color:#7c879a;font-weight:700}
+.top h1 i{font-style:normal;margin:0 6px;opacity:.5;font-weight:400}
+.top small{font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.06em;white-space:nowrap}
 
-/* 표지 */
-.cv{background:linear-gradient(120deg,#001b48 0%,#003b6f 45%,#006d75 100%);color:#fff}
-.cv .q{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Georgia,serif;font-size:24px;opacity:.92}
-.cv .band{position:absolute;top:214px;left:50%;transform:translateX(-50%);width:720px;background:#fff;border-radius:12px;
-  text-align:center;padding:26px 20px 20px;color:#006B8F}
-.cv .band .t1{font-size:26px;font-weight:800}
-.cv .band .t2{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
-.cv .band .dt{margin-top:14px;padding-top:12px;border-top:1px solid #dce6f2;font-size:14px;font-weight:800;color:#002060}
-.cv .band .dt b{background:var(--gold);border-radius:6px;padding:2px 9px;color:#3a2c00}
-.cv .to{position:absolute;top:496px;left:0;right:0;text-align:center;font-size:15px;font-weight:700}
-.cv .co{position:absolute;bottom:46px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;opacity:.85}
+.cnt{flex:1;min-height:0;padding:7mm 9mm 11mm;display:flex;flex-direction:column}
 
-/* 제안 요약 */
-.intro .q{position:absolute;top:86px;left:0;right:0;text-align:center;font-family:Georgia,serif;font-size:26px;color:#006B8F}
-.intro .h{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:27px;font-weight:800;color:#002060;line-height:1.4}
-.intro .b{position:absolute;top:250px;left:0;right:0;text-align:center;font-size:14px;color:#3b4757;line-height:1.7}
-.intro .c{position:absolute;top:340px;left:0;right:0;display:flex;justify-content:center;gap:34px}
-.intro .c div{width:168px;height:168px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#fff;font-weight:800;text-align:center;padding:8px}
-.intro .c b{font-size:30px;line-height:1.1}
-.intro .c span{font-size:13px;font-weight:700;margin-top:2px}
+/* ── 표지 ── */
+.cv{background:linear-gradient(155deg,#001b48 0%,#003b6f 50%,#006d75 100%);color:#fff;display:block}
+.cv .eyebrow{position:absolute;top:38mm;left:0;right:0;text-align:center;font-family:Georgia,serif;font-size:17px;opacity:.9;letter-spacing:.02em}
+.cv .band{position:absolute;top:52mm;left:50%;transform:translateX(-50%);width:164mm;background:#fff;border-radius:3mm;
+  text-align:center;padding:12mm 10mm 10mm;color:#006B8F;box-shadow:0 4mm 10mm #00000030}
+.cv .band .t1{font-size:20px;font-weight:800;letter-spacing:.03em}
+.cv .band .t2{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:2mm;color:#00556f}
+.cv .band .dt{margin-top:7mm;padding-top:5mm;border-top:1px solid #dce6f2;font-size:13px;font-weight:800;color:#002060}
+.cv .band .dt b{background:var(--gold);border-radius:1.5mm;padding:1mm 3mm;color:#3a2c00}
+.cv .stats{position:absolute;top:141mm;left:0;right:0;display:flex;justify-content:center;gap:5mm}
+.cv .stats div{border:1px solid #ffffff40;background:#ffffff12;border-radius:2.5mm;padding:3.5mm 5mm;min-width:34mm;text-align:center}
+.cv .stats b{display:block;font-size:21px;color:var(--gold);line-height:1.1}
+.cv .stats span{font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.02em}
+.cv .to{position:absolute;top:182mm;left:0;right:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:.02em}
+.cv .toc{position:absolute;top:203mm;left:50%;transform:translateX(-50%);width:164mm;border-top:1px solid #ffffff33;border-bottom:1px solid #ffffff33;padding:5mm 0}
+.cv .toc .th{font-size:10px;letter-spacing:.22em;opacity:.7;text-align:center;margin-bottom:3.5mm;font-weight:700}
+.cv .toc .row{display:flex;justify-content:space-between;padding:1.6mm 1mm;font-size:12px}
+.cv .toc .row span:first-child{opacity:.95}
+.cv .toc .row i{font-style:normal;opacity:.75;font-size:11px}
+.cv .rule{position:absolute;bottom:36mm;left:50%;transform:translateX(-50%);width:36mm;height:1px;background:#ffffff55}
+.cv .co{position:absolute;bottom:24mm;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;opacity:.85}
+.cv .pno{color:#ffffff80}
 
-/* 요약표 */
-.sm{padding:0}
-.sm table{width:1224px;margin:16px 28px 0;border-collapse:collapse;table-layout:fixed}
-.sm th{background:var(--green);font-size:11.5px;height:30px;border:1px solid #7f7f7f;color:#14351b;font-weight:800}
-.sm td{border:1px solid #7f7f7f;height:42px;padding:2px 5px;font-size:10.5px;line-height:1.2;overflow:hidden}
+/* ── 제안 요약 ── */
+.intro .cnt{align-items:center;text-align:center;justify-content:space-between}
+.intro .q{margin-top:2mm;font-family:Georgia,serif;font-size:15px;color:#006B8F;letter-spacing:.01em}
+.intro .h{margin-top:5mm;font-size:26px;font-weight:800;color:#002060;line-height:1.42;letter-spacing:-.02em}
+.intro .h span{color:var(--org)}
+.intro .b{margin-top:5mm;font-size:12.5px;color:#3b4757;line-height:1.75}
+.intro .b b{color:#002060}
+.intro .grid{margin-top:0;display:grid;grid-template-columns:repeat(2,56mm);gap:7mm 14mm;justify-content:center}
+.intro .circle{width:56mm;height:56mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;text-align:center;padding:4mm;box-shadow:0 1.5mm 4mm #00206024}
+.intro .circle b{font-size:29px;line-height:1.1;letter-spacing:-.01em}
+.intro .circle span{font-size:11px;font-weight:700;margin-top:1mm}
+.intro .cats{margin-top:0;display:flex;flex-wrap:wrap;gap:1.6mm;justify-content:center;max-width:190mm}
+.intro .cats span{background:#eaf1fa;border:1px solid #c2d6ec;border-radius:99px;padding:1mm 2.4mm;font-size:10px;font-weight:800;color:#1b3a63;white-space:nowrap}
+.intro .cats span b{color:#c55a11;margin-left:1mm}
+.intro .gbox{margin-top:0;margin-bottom:1mm;width:100%;background:#f5f8fd;border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm;text-align:left}
+.intro .gbox .gt{font-size:11px;font-weight:800;color:var(--navy);letter-spacing:.06em;margin-bottom:3mm}
+.intro .gbox .cols{display:flex;gap:5mm}
+.intro .gbox .cols div{flex:1;border-left:3px solid #c9d6e6;padding-left:4mm}
+.intro .gbox .cols b{display:block;font-size:12px;color:#002060;margin-bottom:.5mm}
+.intro .gbox .cols span{font-size:10.5px;color:#5d6b7d;line-height:1.5}
+.intro .gbox .gn{margin-top:3mm;font-size:10px;color:#8a3d10;font-weight:700}
+
+/* ── 전제품 요약표 ── */
+.sm .cnt{padding:6mm 9mm 10mm}
+.sm table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sm th{background:var(--green);font-size:10px;height:9.5mm;border:1px solid #7f7f7f;color:#14351b;font-weight:800;letter-spacing:-.02em}
+.sm td{border:1px solid #7f7f7f;height:22.6mm;padding:1mm 1.6mm;font-size:10.5px;line-height:1.3;overflow:hidden;vertical-align:middle}
 .sm td.c{text-align:center}
-.sm td.r{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.sm td img{width:100%;height:38px;object-fit:contain;display:block}
-.sm .bb{font-size:9px;color:#5d6b7d;font-weight:700}
-.sm .nm{font-weight:800;font-size:11px}
+.sm td.img{padding:.8mm .4mm}
+.sm td.img img{width:100%;height:20.2mm;object-fit:contain;display:block}
+.sm td.r{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:9.5px;padding-left:.6mm;padding-right:1.2mm}
+.sm tbody tr:nth-child(even) td{background:#f8fafd}
+.sm .bb{font-size:9.5px;color:#5d6b7d;font-weight:700;letter-spacing:-.02em}
+.sm .nm{font-weight:800;font-size:12px;line-height:1.24;letter-spacing:-.03em}
+.sm .ct{font-size:9.5px;color:#8a3d10;font-weight:700;margin-top:.6mm}
 .sm .s{color:var(--org)}
+.sm td.act{background:#fff4d8}
+.sm th.act{background:#ffd966;color:#4a3400}
 
-/* 제품 슬라이드 */
-.pr .body{position:absolute;top:56px;left:0;right:0;bottom:0;display:flex;gap:16px;padding:16px 28px 34px}
-.pr .imgcol{width:330px;flex:0 0 330px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.pr .imgcol .box{width:330px;height:330px;border:1px solid #e3e9f2;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
-.pr .imgcol img{max-width:318px;max-height:318px;object-fit:contain}
-.pr .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-.pr .chips span{background:#eef3fb;border:1px solid #dbe4f1;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:800;color:#002060}
-.pr .chips span.w{background:#fff1e8;border-color:#f2c7a8;color:#8a3d10}
-.pr .right{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
-.pr table{border-collapse:collapse;width:100%;table-layout:fixed}
-.pr th{background:var(--green);font-size:12px;border:1px solid #7f7f7f;width:96px;height:34px;color:#14351b;text-align:center}
-.pr td{border:1px solid #7f7f7f;padding:3px 8px;font-size:12.5px;line-height:1.3;vertical-align:middle}
-.pr td.prc{font-size:17px;font-weight:800;color:#002060;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;line-height:1.15;padding-right:12px}
-.pr td.prc small{display:block;font-size:10px;font-weight:700;color:#7c879a;white-space:nowrap}
-.pr td.na{color:#9aa4b3;font-size:11.5px}
-.pr .feat{border:1px solid #dbe4f1;border-radius:10px;background:#f8fbff;padding:10px 12px;flex:1 1 auto;overflow:hidden;display:flex;gap:14px}
-.pr .fmain{flex:1 1 58%;min-width:0}
-.pr .forder{flex:1 1 40%;min-width:0;border-left:1px dashed #c9d6e6;padding-left:12px}
-.pr .forder table.ot{width:100%;border-collapse:collapse;margin-top:2px}
-.pr .forder table.ot td{border:0;border-bottom:1px solid #e3e9f2;font-size:11.5px;padding:5px 2px;line-height:1.2}
-.pr .forder table.ot td:last-child{text-align:right;font-weight:800;color:#c55a11;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pr .forder .on{margin-top:6px;font-size:10px;color:#9aa4b3;font-weight:700;line-height:1.4}
-.pr .feat .fh{font-size:11.5px;font-weight:800;color:#002060;margin-bottom:6px;letter-spacing:.02em}
-.pr .feat .fb{font-size:11.4px;line-height:1.55;color:#26364b;white-space:pre-line}
-.pr .note{font-size:11px;color:#8a3d10;font-weight:700}
+.sm .foot{margin-top:3mm;font-size:10px;color:#7c879a;font-weight:700;display:flex;justify-content:space-between;gap:6mm}
 
-/* 마무리 */
-.cl .card{position:absolute;left:150px;top:76px;width:980px;height:560px;background:#fff;border-radius:14px;
-  box-shadow:0 4px 18px #00206024;border:1px solid #e3e9f2;text-align:center;color:#006B8F;padding:30px 30px 22px;
-  display:flex;flex-direction:column;justify-content:center}
-.cl .q{font-family:Georgia,serif;font-size:26px;font-weight:700}
-.cl .tag{font-size:15px;font-weight:800;margin-top:10px}
-.cl .th{font-size:34px;font-weight:800;margin:14px 0 10px;color:#002060}
-.cl table{width:100%;border-collapse:collapse;color:#16202e;margin-top:6px}
-.cl td{border:1px solid #e3e9f2;padding:8px 9px;font-size:13px;text-align:left;height:38px}
-.cl td.k{background:#f4f6f9;font-weight:800;text-align:center;width:110px;color:#002060}
-.cl td.blank{color:#b0b8c4;font-style:italic}
-.cl .warn{position:absolute;left:150px;bottom:16px;width:980px;text-align:center;font-size:11.5px;color:#8a3d10;font-weight:800}
-.cl .cfoot{margin-top:14px;font-size:11px;color:#9aa4b3;font-weight:700}
+/* ── 제품 상세 ── */
+.pr .cnt{padding:6mm 9mm 10mm;gap:5mm}
+.hero{display:flex;gap:6mm;height:126mm;flex:0 0 auto}
+.shot{width:118mm;flex:0 0 118mm;display:flex;flex-direction:column;gap:2.5mm}
+.shotbox{width:118mm;height:118mm;border:1px solid #dde5f0;border-radius:3mm;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shotbox img{max-width:113mm;max-height:113mm;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm;justify-content:center}
+.chips span{background:#eef3fb;border:1px solid #dbe4f1;border-radius:99px;padding:.8mm 2.4mm;font-size:9.5px;font-weight:800;color:#002060}
+.chips span.w{background:#fff1e8;border-color:#f2c7a8;color:#8a3d10}
+.spec{flex:1;min-width:0;display:flex;flex-direction:column;gap:3mm}
+.pcard{background:linear-gradient(135deg,#002060,#003d7a);color:#fff;border-radius:3mm;padding:4mm 5mm;display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.pcard .pl{font-size:10px;font-weight:800;opacity:.85;letter-spacing:.05em}
+.pcard .pv{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard .pv small{font-size:13px;font-weight:700;margin-left:1mm;opacity:.9}
+.pcard .pk{font-size:9.5px;line-height:1.5;opacity:.9;text-align:right;font-weight:700;white-space:nowrap}
+.pcard .pk b{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.01em}
+.pcard .pv{font-size:32px}
+.pg3{margin-top:auto;border-top:1px solid #dfe8f4;padding-top:3mm}
+.pg3 .pgh{font-size:10px;font-weight:800;color:#002060;margin-bottom:1.6mm;display:flex;justify-content:space-between;align-items:baseline}
+.pg3 .pgh i{font-style:normal;font-size:9px;color:#9aa4b3;font-weight:700}
+.pg3 table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pg3 th{width:24mm;background:#eef3fb;border:1px solid #dbe4f1;font-size:9.5px;color:#1b3a63;font-weight:800;height:8.2mm;text-align:center}
+.pg3 td{border:1px solid #dbe4f1;padding:0 3mm;font-size:11px;font-weight:800;color:#3b4757;text-align:right;font-variant-numeric:tabular-nums;height:8.4mm;background:#fff}
+.pg3 tr.on th{background:#002060;color:#fff;border-color:#002060}
+.pg3 tr.on td{background:#fff8e3;color:#002060}
+.pg3 td.tg{display:none}
+.pg3 .hh{background:#e4ecf8;height:6.4mm;font-size:9px;font-weight:800;color:#1b3a63}
+.pg3 .hh i{font-style:normal;font-weight:700;color:#7c879a}
+.pg3 tbody td{width:34mm}
+.pg3 tbody td:first-child{width:24mm}
+.pg3 td{height:8.2mm}
+table.sp{width:100%;border-collapse:collapse;table-layout:fixed;flex:1}
+table.sp th,table.sp td{border:1px solid #9aa7b8;padding:1mm 2.4mm;font-size:11px;line-height:1.3;vertical-align:middle;height:7.4mm}
+table.sp th{background:var(--green);color:#14351b;width:23mm;text-align:center;font-weight:800;font-size:10.5px}
+table.sp td{background:#fff}
+table.sp td.b{font-weight:800}
+table.sp td.na{color:#9aa4b3}
+.low{flex:1;min-height:0;display:flex;gap:5mm}
+.feat,.ord{border:1px solid #dbe4f1;border-radius:3mm;background:#f8fbff;padding:4.5mm 5mm;display:flex;flex-direction:column;min-width:0}
+.feat{flex:1 1 57%}
+.ord{flex:1 1 43%;background:#fffdf7;border-color:#f0e2c8}
+.fh{font-size:11px;font-weight:800;color:#002060;letter-spacing:.04em;margin-bottom:3mm;display:flex;justify-content:space-between;align-items:baseline}
+.fh i{font-style:normal;font-size:9.5px;color:#9aa4b3;font-weight:700}
+.fbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:.32em;justify-content:space-between;font-size:16.4px}
+.sec{display:flex;gap:3mm;align-items:flex-start}
+.sec .lb{flex:0 0 15mm;background:#e6eefa;border:1px solid #cddcf0;color:#002060;border-radius:1.5mm;font-size:9.5px;line-height:1.6;font-weight:800;text-align:center;padding:1mm 0;margin-top:.4mm}
+.sec .txt{flex:1;font-size:1em;line-height:1.65;color:#26364b;letter-spacing:-.02em}
+.sec .txt.strong{font-size:1.03em;font-weight:800;color:#002060}
+ul.bl{margin:0;padding:0;list-style:none;flex:1}
+ul.bl li{position:relative;padding-left:.36em;font-size:1em;line-height:1.62;color:#26364b;margin-bottom:.24em;letter-spacing:-.02em}
+ul.bl li::before{content:"";position:absolute;left:0;top:.62em;width:.14em;height:.14em;border-radius:50%;background:var(--org);opacity:.75}
+.ffoot{margin-top:2mm;padding-top:2mm;border-top:1px dashed #d5dfee;font-size:9px;color:#9aa4b3;font-weight:700}
+table.ot{width:100%;border-collapse:collapse;table-layout:fixed}
+table.ot th{background:#f2e6cc;border:1px solid #cbb98f;font-size:9.5px;color:#5c4300;height:7.5mm;font-weight:800}
+table.ot td{border:1px solid #dccfae;padding:.6mm 2mm;font-size:10.5px;height:12.6mm;vertical-align:middle}
+table.ot td.q{font-weight:800;color:#002060;white-space:nowrap}
+table.ot td.e{text-align:right;color:#5d6b7d;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px}
+table.ot td.m{text-align:right;font-weight:800;color:var(--org);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
+table.ot tr.base td{background:#fff8e3}
+.note{margin-top:2.5mm;font-size:9px;line-height:1.5;color:#8a3d10;font-weight:700}
+.note span{display:block;color:#9aa4b3;font-weight:600}
 
-@media(max-width:1360px){ .wrap{padding:0 8px 70px} }
+/* ── 마무리 ── */
+.cl .cnt{gap:6mm}
+.cl .card{flex:0 0 96mm;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#001b48,#003b6f 55%,#006d75);color:#fff;border-radius:3.5mm;padding:6mm 12mm;text-align:center;
+  box-shadow:0 2mm 6mm #00206030}
+.cl .q{font-family:Georgia,serif;font-size:14px;opacity:.85}
+.cl .th{font-size:36px;font-weight:800;margin:3mm 0 4mm;letter-spacing:-.02em}
+.cl .tag{font-size:12.5px;font-weight:700;opacity:.95}
+.cl .tag b{color:var(--gold)}
+.cl table.co{width:100%;border-collapse:collapse;table-layout:fixed}
+.cl table.co td{border:1px solid var(--line);padding:2mm 3mm;font-size:12px;height:13mm;background:#fff}
+.cl table.co td.k{background:#f4f6f9;font-weight:800;text-align:center;color:#002060;width:24mm;font-size:10.5px}
+.cl table.co td.blank{color:#b0b8c4;font-style:italic}
+.cl .box{border:1px solid #f0e2c8;background:#fffdf7;border-radius:3mm;padding:6mm 8mm;flex:1;min-height:0;display:flex;flex-direction:column}
+.cl .box li::before{top:2.2mm;width:2mm;height:2mm}
+.cl .box .bh{font-size:11px;font-weight:800;color:#8a3d10;letter-spacing:.05em;margin-bottom:3mm}
+.cl .box ul{margin:0;padding:0;list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.cl .box li{position:relative;padding-left:5mm;font-size:11.8px;line-height:1.5;color:#3b4757}
+.cl .box li::before{content:"";position:absolute;left:0;top:1.8mm;width:1.8mm;height:1.8mm;border-radius:50%;background:#d8a03a}
+.cl .box li b{color:#8a3d10}
+.cl .ct2{margin-top:auto;border:1px solid #dbe4f1;background:#f7f9fd;border-radius:3mm;padding:4.5mm 6mm;display:flex;align-items:center;gap:6mm}
+.cl .ct2 b{flex:0 0 auto;font-size:10px;letter-spacing:.1em;color:#002060;background:#e6eefa;border:1px solid #cddcf0;border-radius:1.5mm;padding:1.2mm 2.6mm}
+.cl .ct2 .v{font-size:11.5px;color:#26364b;font-weight:700}
+.cl .ct2 .v span{color:#9aa4b3;font-weight:600}
+.cl .ct{margin-top:2mm;font-size:10px;color:#9aa4b3;font-weight:700;text-align:center}
+
+@media(max-width:960px){ .wrap{max-width:100%} }
 @media(max-width:700px){
   .bar .in{padding:9px 10px;gap:8px}
-  .bar h1{font-size:15px}
+  .bar h1{font-size:14px}
   .tabs{margin-left:0;width:100%}
-  .tab{flex:1 1 auto;font-size:12px;padding:7px 9px}
+  .tab{flex:1 1 auto;font-size:12px;padding:6px 8px}
   .tools{width:100%}
-  .btn{flex:1 1 auto;text-align:center}
+  .btn,select.pg{flex:1 1 auto;text-align:center}
 }
 
-/* 인쇄 */
+/* ── 인쇄 ── */
 .print-only{display:none}
 @media print{
+  @page{size:A4 portrait;margin:0}
   body{background:#fff}
   .bar,.notice,.noprint{display:none!important}
-  .wrap{max-width:none;padding:0}
+  .wrap{max-width:none;padding:0;margin:0}
   body.mode-now #viewNew{display:none!important}
   body.mode-now .sheet{box-shadow:none;border:0;padding:0}
   body.mode-new #viewNow{display:none!important}
-  body.mode-new .sw{margin:0!important;width:auto!important;height:auto!important;page-break-after:always;break-after:page}
-  body.mode-new .sl{transform:none!important;box-shadow:none;page-break-after:always;break-after:page}
-  body.mode-new .sl:last-of-type{page-break-after:auto}
+  body.mode-new .sw{margin:0!important;width:auto!important;height:auto!important;break-after:page;page-break-after:always}
+  body.mode-new .sl{transform:none!important;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  body.mode-new .sw:last-child{break-after:auto;page-break-after:auto}
 }
-#printRule{}
 </style>
 <style id="printRule"></style>
 </head>
@@ -172,9 +254,10 @@ select.pg{font:inherit;font-size:12.5px;font-weight:700;padding:8px 9px;border:1
     </div>
     <div class="tabs">
       <button class="tab" data-v="now">① 현재 양식</button>
-      <button class="tab on" data-v="new">② 새 양식 (더존케이 레이아웃)</button>
+      <button class="tab on" data-v="new">② 새 양식 (A4 세로)</button>
     </div>
     <div class="tools">
+      <span class="badge">A4 세로 210×297mm</span>
       <select class="pg" id="pg">
         <option value="pc">가격그룹: 소비자가</option>
         <option value="pw" selected>가격그룹: 도매가</option>
@@ -187,11 +270,12 @@ select.pg{font:inherit;font-size:12.5px;font-weight:700;padding:8px 9px;border:1
 
 <div class="wrap">
   <div class="notice noprint">
-    <b>무엇을 보시면 됩니다</b> — 지금 앱이 뽑는 양식(①)과, 보내주신 더존케이 입점제안서 양식으로 짜서 <b>PMS 데이터를 그대로 담았을 때(②)</b>를 나란히 비교하실 수 있게 만들었습니다.
+    <b>무엇을 보시면 됩니다</b> — 지금 앱이 뽑는 양식(①)과, 보내주신 더존케이 입점제안서 양식에 PMS 데이터를 그대로 담은 <b>A4 세로 장표(②)</b>를 비교하실 수 있게 만들었습니다.
+    화면 미리보기·인쇄·PDF 모두 <b>A4 세로 1장 = 1페이지</b>로 맞췄습니다.
     데이터는 시트 <code>GreatPMS_DB</code>의 <code>PRODUCTS</code>·가격그룹, 앱 상세설명, 드라이브 <code>zone_k/이미지</code>의 제품컷 22장을 그대로 썼습니다(지어낸 값 없음).
     <ul>
-      <li><b>더존케이 양식에서 가져온 것</b> : 네이비 상단 바 + 금색 강조, 초록 머리글 표, 16:9 장표, 표지 → 제안요약 → 전제품 요약 → 제품별 1장 → 마무리 구성</li>
-      <li><b>PMS 데이터에 맞춰 바꾼 것</b> : 제품컷이 정방형(640×640)이라 <b>왼쪽 이미지 + 오른쪽 표</b>로 배치, 더존케이의 ‘1일섭취량·포장재질’ 대신 PMS에 있는 <b>제조사·원산지·세금구분·카톤입수·유통기한</b> 항목, 가격은 <b>선택한 가격그룹</b> 하나를 크게 표시</li>
+      <li><b>더존케이 양식에서 가져온 것</b> : 네이비 상단 바 + 금색 강조, 초록 머리글 표, 표지 → 제안요약 → 전제품 요약 → 제품별 1장 → 마무리 구성</li>
+      <li><b>PMS 데이터에 맞춰 바꾼 것</b> : 제품컷이 정방형(640×640)이라 <b>좌측 제품컷 + 우측 가격·스펙 카드</b>, 아래는 <b>제품 특징·상세설명 + 발주 수량별 금액표</b> 2단, 더존케이의 ‘1일섭취량·포장재질’ 대신 PMS에 있는 <b>제조사·원산지·세금구분·카톤입수·유통기한</b> 항목, 가격은 <b>선택한 가격그룹</b> 하나를 크게 표시</li>
     </ul>
     <div class="chk" id="chkList"></div>
   </div>
@@ -211,156 +295,290 @@ const GROUPS={pc:'소비자가',pw:'도매가',po:'오프라인'};
 let PG='pw';
 const price=p=>p[PG];
 const priceLabel=()=>GROUPS[PG];
+const uniq=k=>[...new Set(DATA.products.map(p=>p[k]))];
+
+/* 상세설명 구조화 : [기능성] / [특징] - 불릿 / [섭취] / [규격] */
+function parseDesc(t){
+  const out={func:'',feat:[],ect:[]};
+  let mode='';
+  (t||'').split('\n').forEach(raw=>{
+    const l=raw.trim(); if(!l) return;
+    let m=l.match(/^\[([^\]]+)\]\s*(.*)$/);
+    if(m){
+      const key=m[1], rest=m[2];
+      if(key==='기능성'){ out.func=rest; mode=''; }
+      else if(key==='특징'){ mode='feat'; if(rest) out.feat.push(rest); }
+      else{ mode='ect'; if(rest) out.ect.push([key,rest]); }
+      return;
+    }
+    m=l.match(/^[-•·]\s*(.*)$/);
+    if(m){ out.feat.push(m[1]); return; }
+    if(mode==='ect'&&out.ect.length) out.ect[out.ect.length-1][1]+=' '+l;
+    else out.feat.push(l);
+  });
+  return out;
+}
 
 /* ── 표지 ── */
 function cover(){
+  const P=DATA.products, n=P.length, nb=uniq('brand').length, nc=uniq('cat').length;
+  const cs=P.map(p=>Number(p.carton)||0).filter(v=>v>0);
+  const lo=Math.min(...cs), hi=Math.max(...cs);
+  const total=n+5;
   return `<div class="sw"><div class="sl cv">
-    <div class="q">GreatPMS_DB · 상품관리 데이터 기준</div>
+    <div class="eyebrow">GreatPMS_DB · 상품관리 데이터 기준</div>
     <div class="band">
       <div class="t1">주식회사 라온젠</div>
       <div class="t2">상품 제안서</div>
       <div class="dt">기준일 · <b>${DATA.date}</b></div>
     </div>
+    <div class="stats">
+      <div><b>${n}종</b><span>제안 상품</span></div>
+      <div><b>${nb}개</b><span>브랜드</span></div>
+      <div><b>${nc}종</b><span>식품유형</span></div>
+      <div><b>${lo}~${hi}</b><span>카톤입수(EA)</span></div>
+    </div>
     <div class="to">수신 : <u>${DATA.client||'(업체 미지정)'}</u> 귀중</div>
+    <div class="toc">
+      <div class="th">CONTENTS</div>
+      <div class="row"><span>01 &nbsp;제안 요약</span><i>2 page</i></div>
+      <div class="row"><span>02 &nbsp;전제품 요약표 (${n}종)</span><i>3 – 4 page</i></div>
+      <div class="row"><span>03 &nbsp;제품별 상세 장표</span><i>5 – ${total-1} page</i></div>
+      <div class="row"><span>04 &nbsp;문의 · 마무리</span><i>${total} page</i></div>
+    </div>
+    <div class="rule"></div>
     <div class="co">RAONZEN · GREAT PMS</div>
-    <div class="no">1</div>
+    <div class="pno">1 / ${total}</div>
   </div></div>`;
 }
+
 /* ── 제안 요약 ── */
 function intro(){
-  const n=DATA.products.length;
-  const cats=[...new Set(DATA.products.map(p=>p.cat))];
-  const brands=[...new Set(DATA.products.map(p=>p.brand))];
+  const P=DATA.products, n=P.length;
+  const nb=uniq('brand').length, nc=uniq('cat').length;
+  const cs=P.map(p=>Number(p.carton)||0).filter(v=>v>0);
+  const lo=Math.min(...cs), hi=Math.max(...cs);
+  const cats=[...P.reduce((m,p)=>m.set(p.cat,(m.get(p.cat)||0)+1),new Map())];
   return `<div class="sw"><div class="sl intro">
     <div class="top"><h1>제안 요약</h1><small>GreatPMS_DB · ${DATA.date}</small></div>
-    <div class="q">${DATA.date} · 가격그룹 ${priceLabel()}</div>
-    <div class="h">상품관리 DB에서 그대로 뽑은 <span style="color:#c55a11">${n}종</span>을<br>${priceLabel()} 기준으로 제안드립니다.</div>
-    <div class="b">브랜드 ${brands.length}개 · 식품유형 ${cats.length}종 · 판매가·공급가는 가격그룹별 관리<br>
-      이 장표는 앱의 <b>PRODUCTS · 가격그룹 · 상세설명</b>을 그대로 사용합니다.</div>
-    <div class="c">
-      <div style="background:#3092e8"><b>${n}종</b><span>제안 상품</span></div>
-      <div style="background:#2fb000"><b>${brands.length}</b><span>브랜드</span></div>
-      <div style="background:#f0b800"><b>4</b><span>가격그룹</span></div>
-      <div style="background:#bf84c8"><b>${Math.min(...DATA.products.map(p=>Number(p.carton)||0))}~${Math.max(...DATA.products.map(p=>Number(p.carton)||0))}</b><span>카톤입수(EA)</span></div>
+    <div class="cnt">
+      <div class="q">${DATA.date} · 가격그룹 ${priceLabel()}</div>
+      <div class="h">상품관리 DB에서 그대로 뽑은 <span>${n}종</span>을<br>${priceLabel()} 기준으로 제안드립니다.</div>
+      <div class="b">브랜드 ${nb}개 · 식품유형 ${nc}종 · 카톤입수 ${lo}~${hi} EA<br>
+        이 장표는 앱의 <b>PRODUCTS · 가격그룹 · 상세설명</b>을 그대로 사용합니다.</div>
+      <div class="cats">${cats.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')}</div>
+      <div class="grid">
+        <div class="circle" style="background:#3092e8"><b>${n}종</b><span>제안 상품</span></div>
+        <div class="circle" style="background:#2fb000"><b>${nb}</b><span>브랜드</span></div>
+        <div class="circle" style="background:#f0b800"><b>${nc}</b><span>식품유형</span></div>
+        <div class="circle" style="background:#bf84c8"><b>${lo}~${hi}</b><span>카톤입수 (EA)</span></div>
+      </div>
+      <div class="gbox">
+        <div class="gt">가격그룹 안내 — 상단에서 고른 그룹 하나를 모든 장표의 ‘제안단가’로 씁니다</div>
+        <div class="cols">
+          <div><b>소비자가</b><span>소비자 판매 기준가 (VAT 포함)</span></div>
+          <div><b>도매가</b><span>유통·도매 공급 기준가</span></div>
+          <div><b>오프라인</b><span>오프라인 채널 공급 기준가</span></div>
+        </div>
+        <div class="gn">* 가격그룹을 바꾸면 표지부터 마무리까지 모든 장표의 금액이 즉시 다시 계산됩니다.</div>
+      </div>
     </div>
-    <div class="no">2</div>
+    <div class="pno">2 / ${P.length+5}</div>
   </div></div>`;
 }
-/* ── 요약표 ── */
-function summary(part, list, startNo, total){
+
+/* ── 전제품 요약표 ── */
+function summary(part, list, startNo, total, pageNo){
   const rows=list.map((p,i)=>`<tr>
     <td class="c">${startNo+i}</td>
-    <td><img src="${p.img}" alt=""></td>
-    <td><div class="bb">${p.brand}</div><div class="nm">${p.name}</div></td>
-    <td class="c">${p.cat}</td>
-    <td>${p.spec}</td>
+    <td class="img"><img src="${p.img}" alt=""></td>
+    <td><div class="bb">${p.brand}</div><div class="nm">${p.name}</div><div class="ct">${p.cat}</div></td>
+    <td class="c">${p.spec}</td>
     <td class="c">${p.carton}</td>
-    <td class="r">${fmt(price(p))||'-'}</td>
+    <td class="r act">${fmt(price(p))||'-'}</td>
     <td class="r">${fmt(p.pc)}</td>
     <td class="r">${fmt(p.pw)||'-'}</td>
     <td class="r s">${fmt(p.po)||'-'}</td>
   </tr>`).join('');
   return `<div class="sw"><div class="sl sm">
     <div class="top"><h1>전제품 요약 <i>|</i> <em>${priceLabel()} 기준 한눈에 보기</em></h1><small>${part}</small></div>
-    <table>
-      <colgroup><col style="width:34px"><col style="width:56px"><col style="width:300px"><col style="width:86px">
-        <col style="width:160px"><col style="width:52px"><col style="width:92px"><col style="width:88px"><col style="width:88px"><col style="width:88px"></colgroup>
-      <thead><tr><th>No</th><th>이미지</th><th>브랜드 / 제품명</th><th>식품유형</th><th>용량 / 규격</th>
-        <th>카톤</th><th>제안단가</th><th>소비자가</th><th>도매가</th><th>오프라인</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div class="foot" style="position:static;margin:8px 28px 0">※ 금액은 VAT 포함, 카톤 단위는 EA 기준입니다. 원가는 내부용이라 표시하지 않았습니다.</div>
-    <div class="no">${total}</div>
+    <div class="cnt">
+      <table>
+        <colgroup><col style="width:3.6%"><col style="width:9.6%"><col style="width:29%">
+          <col style="width:17%"><col style="width:4.8%"><col style="width:11.4%">
+          <col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"></colgroup>
+        <thead><tr><th>No</th><th>이미지</th><th>브랜드 / 제품명 · 식품유형</th><th>용량 / 규격</th>
+          <th>카톤</th><th class="act">제안단가</th><th>소비자가</th><th>도매가</th><th>오프라인</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="foot"><span>※ 금액은 VAT 포함, 카톤 단위는 EA 기준입니다. 원가는 내부용이라 표시하지 않았습니다.</span><span>노란 칸 = 현재 선택한 가격그룹</span></div>
+    </div>
+    <div class="pno">${pageNo} / ${total}</div>
   </div></div>`;
 }
-/* ── 제품 슬라이드 ── */
+
+/* ── 제품 상세 (A4 1장) ── */
 function product(p, n, total){
-  const na=v=>`<td class="na">미입력</td>`;
+  const na=()=>`<td class="na">미입력</td>`;
   const shelf=p.shelf?`<td>${p.shelf}</td>`:na();
   const ship=p.ship?`<td>${p.ship}</td>`:na();
-  const im=p.imemo?`<div class="chips"><span class="w">메모: ${p.imemo}</span></div>`:'';
+  const im=p.imemo?`<span class="w">메모: ${p.imemo}</span>`:'';
+  const d=parseDesc(p.desc);
+
+  const func=d.func?`<div class="sec"><span class="lb">기능성</span><div class="txt strong">${d.func}</div></div>`:'';
+  const feat=d.feat.length?`<div class="sec"><span class="lb">특징</span><ul class="bl">${d.feat.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  const ect=d.ect.map(([k,v])=>`<div class="sec"><span class="lb">${k}</span><div class="txt">${v}</div></div>`).join('');
+
+  const oq=[1,2,3,5,10,20,30,50];
+  const orows=oq.map(k=>{
+    const ea=(Number(p.carton)||0)*k;
+    const amt=price(p)?Math.round(ea*Number(price(p))):null;
+    return `<tr${k===1?' class="base"':''}><td class="q">${k}카톤</td><td class="e">${ea.toLocaleString('ko-KR')} EA</td>
+      <td class="m">${amt!=null?fmt(amt)+'원':'-'}</td></tr>`;
+  }).join('');
+
   return `<div class="sw"><div class="sl pr">
     <div class="top"><h1><em>${p.brand}</em><i>|</i>${p.name}</h1><small>${p.code}</small></div>
-    <div class="body">
-      <div class="imgcol">
-        <div class="box"><img src="${p.img}" alt="${p.name}"></div>
-        <div class="chips"><span>${p.maker}</span><span>${p.origin}</span><span>${p.tax}</span></div>
-        ${im}
-      </div>
-      <div class="right">
-        <table>
-          <colgroup><col style="width:96px"><col><col style="width:96px"><col style="width:176px"></colgroup>
-          <tr><th>식품유형</th><td>${p.cat}</td><th>제안단가</th>
-              <td class="prc">${fmt(price(p))||'-'}원<small>${priceLabel()} · VAT 포함</small></td></tr>
-          <tr><th>제조사</th><td>${p.maker}</td><th>원산지</th><td>${p.origin}</td></tr>
-          <tr><th>용량 / 규격</th><td><b>${p.spec}</b></td><th>카톤입수</th><td><b>${p.carton} EA</b></td></tr>
-          <tr><th>세금구분</th><td>${p.tax}</td><th>유통기한</th>${shelf}</tr>
-          <tr><th>상품코드</th><td>${p.code}</td><th>배송비</th>${ship}</tr>
-          <tr><th>가격그룹</th>
-              <td colspan="3" style="font-size:11.5px;color:#3b4757">소비자가 ${fmt(p.pc)||'-'} · 도매가 ${fmt(p.pw)||'-'} · 오프라인 ${fmt(p.po)||'-'} <span style="color:#9aa4b3">(원, VAT 포함 · 행사가 미입력)</span></td></tr>
-        </table>
-        <div class="feat">
-          <div class="fmain">
-            <div class="fh">제품 특징 · 상세설명 (PRODUCTS.memo)</div>
-            <div class="fb">${p.desc}</div>
-          </div>
-          <div class="forder">
-            <div class="fh">발주 수량별 금액 (계산)</div>
-            <table class="ot">
-              ${[1,3,5].map(k=>`<tr><td>${k}카톤 (${Number(p.carton)*k} EA)</td>
-                <td>${price(p)?fmt(Number(p.carton)*k*Number(price(p)))+'원':'-'}</td></tr>`).join('')}
-            </table>
-            <div class="on">* ${priceLabel()} 기준, VAT 포함. 운송비는 배송비 항목이 비어 있어 미포함.</div>
-          </div>
+    <div class="cnt">
+      <div class="hero">
+        <div class="shot">
+          <div class="shotbox"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="chips"><span>${p.maker}</span><span>${p.origin}</span><span>${p.tax}</span>${im}</div>
         </div>
-
+        <div class="spec">
+          <div class="pcard">
+            <div>
+              <div class="pl">제안단가 · ${priceLabel()} · VAT 포함</div>
+              <div class="pv">${fmt(price(p))||'-'}<small>원</small></div>
+            </div>
+            <div class="pk">1카톤<br><b>${p.carton} EA</b></div>
+          </div>
+          <table class="sp">
+            <tr><th>식품유형</th><td>${p.cat}</td></tr>
+            <tr><th>제조사</th><td>${p.maker}</td></tr>
+            <tr><th>원산지</th><td>${p.origin}</td></tr>
+            <tr><th>용량 / 규격</th><td class="b">${p.spec}</td></tr>
+            <tr><th>카톤입수</th><td class="b">${p.carton} EA</td></tr>
+            <tr><th>세금구분</th><td>${p.tax}</td></tr>
+            <tr><th>유통기한</th>${shelf}</tr>
+            <tr><th>상품코드</th><td>${p.code}</td></tr>
+            <tr><th>배송비</th>${ship}</tr>
+          </table>
+        </div>
+      </div>
+      <div class="low">
+        <div class="feat">
+          <div class="fh">제품 특징 · 상세설명 <i>PRODUCTS.memo</i></div>
+          <div class="fbody">${func}${feat}${ect}</div>
+          <div class="pg3">
+            <div class="pgh">가격그룹별 단가 <i>VAT 포함 · 현재 장표는 ${priceLabel()} 적용</i></div>
+            <table>
+              <thead><tr><th class="hh">가격그룹</th><th class="hh">카톤 단가</th><th class="hh">1카톤 금액 <i>${p.carton} EA</i></th></tr></thead>
+              <tbody>
+              <tr${PG==='pc'?' class="on"':''}><th>소비자가</th><td>${fmt(p.pc)||'-'}</td><td>${p.pc?fmt(Math.round(Number(p.pc)*Number(p.carton)))+'원':'-'}</td></tr>
+              <tr${PG==='pw'?' class="on"':''}><th>도매가</th><td>${fmt(p.pw)||'-'}</td><td>${p.pw?fmt(Math.round(Number(p.pw)*Number(p.carton)))+'원':'-'}</td></tr>
+              <tr${PG==='po'?' class="on"':''}><th>오프라인</th><td>${fmt(p.po)||'-'}</td><td>${p.po?fmt(Math.round(Number(p.po)*Number(p.carton)))+'원':'-'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ffoot">출처 : GreatPMS_DB 상품관리 · 상세설명 원문</div>
+        </div>
+        <div class="ord">
+          <div class="fh">발주 수량별 금액 <i>${priceLabel()} 기준</i></div>
+          <table class="ot">
+            <thead><tr><th>발주량</th><th>포장 수량</th><th>공급 금액</th></tr></thead>
+            <tbody>${orows}</tbody>
+          </table>
+          <div class="note">* 1카톤 = ${p.carton} EA · VAT 포함, 원 단위 미만 절사
+            <span>* 운송비는 배송비 항목이 비어 있어 미포함입니다.</span></div>
         </div>
       </div>
     </div>
-    <div class="no">${n} / ${total}</div>
+    <div class="pno">${n} / ${total}</div>
   </div></div>`;
 }
+
 /* ── 마무리 ── */
-function closing(n){
+function closing(n, total){
   const c=DATA.company;
   const cell=(k,v)=>`<td class="k">${k}</td>`+(v?`<td>${v}</td>`:`<td class="blank">미설정</td>`);
+  const items=[
+    '<b>SETTINGS.company</b>가 비어 있습니다 — 회사명·대표번호·이메일을 채워야 아래 표가 실제 인쇄물로 완성됩니다.',
+    '유통기한(shelfLife) 22종 모두 미입력 — 제품 장표에 ‘미입력’으로 표시됩니다.',
+    '배송비(shipFee)·단위(unit) 22종 모두 미입력 — 운송비는 견적에 포함되지 않았습니다.',
+    '행사가(grp_def4) 전 상품 미입력 — 가격그룹에서 선택할 수 없습니다.',
+    'RZ-003·RZ-004·RZ-011·RZ-012·RZ-015·RZ-017 은 오프라인가가 비어 있습니다.',
+    'RZ-005 메모 “60정 리뉴얼 확인 후 전달” — 제품컷·규격 확인 후 발주하세요.',
+    '제품컷은 드라이브 zone_k/이미지의 640×640 대표컷 22장을 사용했습니다(용도이미지 아님).',
+    `구성 : 표지 1 + 제안요약 1 + 전제품 요약표 2 + 제품별 상세 22 + 마무리 1 = <b>${total}장</b> (A4 세로)`
+  ];
   return `<div class="sw"><div class="sl cl">
-    <div class="top"><h1>마무리 <i>|</i> <em>회사 정보</em></h1><small>SETTINGS.company</small></div>
-    <div class="card">
-      <div class="q">${DATA.date} 상품 제안서</div>
-      <div class="tag">작성 : 주식회사 라온젠 (대표 유선중)</div>
-      <div class="th">감사합니다.</div>
-      <table>
+    <div class="top"><h1>마무리 <i>|</i> <em>회사 정보 · 안내</em></h1><small>SETTINGS.company</small></div>
+    <div class="cnt">
+      <div class="card">
+        <div class="q">${DATA.date} 상품 제안서 · ${DATA.products.length}종</div>
+        <div class="th">감사합니다.</div>
+        <div class="tag">작성 : <b>주식회사 라온젠</b> (대표 유선중) · 가격그룹 ${priceLabel()} 기준</div>
+      </div>
+      <table class="co">
         <tr>${cell('회사명',c.name)}${cell('대표이사',c.ceo)}</tr>
         <tr>${cell('사업영역',c.biz)}${cell('대표번호',c.tel)}</tr>
         <tr>${cell('이메일',c.email)}${cell('담당자',c.manager)}</tr>
         <tr><td class="k">주소</td><td colspan="3">${c.addr||'미설정'}</td></tr>
       </table>
-      <div class="cfoot">본 제안서는 GreatPMS_DB 상품관리 데이터(${DATA.date})로 생성되었습니다 · 제안 ${DATA.products.length}종 / ${DATA.products.length+5}장</div>
+      <div class="box">
+        <div class="bh">인쇄 전 확인 · 체크리스트</div>
+        <ul>${items.map(t=>`<li>${t}</li>`).join('')}</ul>
+      </div>
+      <div class="ct2"><b>문의</b><div class="v">담당자 ${c.manager||'<span>미설정</span>'} · 대표번호 ${c.tel||'<span>미설정</span>'} · 이메일 ${c.email||'<span>미설정</span>'}</div></div>
+      <div class="ct">본 제안서는 GreatPMS_DB 상품관리 데이터(${DATA.date})로 생성되었습니다 · 제안 ${DATA.products.length}종 / ${total}장</div>
     </div>
-    <div class="warn">▲ 회사명·대표번호·이메일은 앱 설정(SETTINGS.company)에 아직 값이 비어 있습니다 — 새 양식으로 실제 인쇄하려면 이 값부터 채워야 합니다.</div>
-    <div class="no">${n}</div>
+    <div class="pno">${n} / ${total}</div>
   </div></div>`;
 }
 
 function renderNew(){
   const P=DATA.products, total=P.length+5;
-  const half=12;
+  const half=11;
   let h='';
   h+=cover();
   h+=intro();
-  h+=summary('1 / 2', P.slice(0,half), 1, 3);
-  h+=summary('2 / 2', P.slice(half), half+1, 4);
+  h+=summary('1 / 2', P.slice(0,half), 1, total, 3);
+  h+=summary('2 / 2', P.slice(half), half+1, total, 4);
   P.forEach((p,i)=>{ h+=product(p, i+5, total); });
-  h+=closing(total);
+  h+=closing(total, total);
   $('#viewNew').innerHTML=h;
   fit();
+  fitDesc();
+}
+/* 상세설명이 칸을 넘으면 글자 크기를 줄여 맞춘다(잘림 방지) */
+function fitDesc(){
+  document.querySelectorAll('.feat .fbody').forEach(b=>{
+    let fs=16.4;
+    b.style.fontSize=fs+'px';
+    let guard=0;
+    while(guard++<30 && (b.scrollHeight>b.clientHeight+1) && fs>11.8){
+      fs=Math.round((fs-0.4)*10)/10;
+      b.style.fontSize=fs+'px';
+    }
+    const f=b.closest('.feat');
+    while(guard++<40 && (f.scrollHeight>f.clientHeight+1) && fs>10.5){
+      fs=Math.round((fs-0.4)*10)/10;
+      b.style.fontSize=fs+'px';
+    }
+  });
 }
 function fit(){
-  const sc=Math.min(1,(document.querySelector('.wrap').clientWidth-4)/1280);
+  const wrap=document.querySelector('.wrap');
+  const baseW=794, baseH=1123;
+  const avail=wrap.clientWidth-2;
+  const availH=Math.max(460, window.innerHeight-166);
+  const sc=Math.max(.25, Math.min(1, avail/baseW, availH/baseH));
   document.querySelectorAll('.sw').forEach(w=>{
-    w.style.width=(1280*sc)+'px'; w.style.height=(720*sc)+'px';
-    const sl=w.querySelector('.sl'); if(sl) sl.style.transform='scale('+sc+')';
+    w.style.width=(baseW*sc)+'px';
+    w.style.height=(baseH*sc)+'px';
+    const sl=w.querySelector('.sl');
+    if(sl) sl.style.transform='scale('+sc+')';
   });
 }
 addEventListener('resize',fit);
@@ -395,7 +613,7 @@ function renderNow(){
         <tr class="tot"><td colspan="8" class="c">합 계</td><td class="n">${fmt(sum)}</td><td></td></tr>
       </tbody>
     </table>
-    <p style="font-size:11px;color:#8b95a6;margin-top:10px">※ 현재 앱의 리스트형 제안서 미리보기 화면을 그대로 옮겼습니다(2026-12-14 조회, ${priceLabel()} 기준). 실제 저장 파일은 업체별 제안서 양식으로 만들어집니다.</p>
+    <p style="font-size:10.5px;color:#8b95a6;margin-top:10px">※ 현재 앱의 리스트형 제안서 미리보기 화면을 그대로 옮겼습니다(2026-12-14 조회, ${priceLabel()} 기준).</p>
   </div>`;
 }
 
@@ -413,7 +631,7 @@ $('#pg').addEventListener('change',e=>{ PG=e.target.value; renderNew(); renderNo
 $('#btnPdf').addEventListener('click', ()=>{
   const isNew = document.body.classList.contains('mode-new');
   document.getElementById('printRule').textContent = isNew
-    ? '@page{size:13.333in 7.5in;margin:0}'
+    ? '@page{size:A4 portrait;margin:0}'
     : '@page{size:A4 landscape;margin:10mm}';
   setTimeout(()=>window.print(),120);
 });
@@ -427,7 +645,7 @@ const CHECKS=[
  ['','제품컷은 zone_k/이미지의 640×640 대표컷 22장 사용(용도이미지 아님)'],
  ['','RZ-003·RZ-004·RZ-011·RZ-012·RZ-015·RZ-017 은 오프라인가 미입력'],
  ['','RZ-005 메모 “60정 리뉴얼 확인 후 전달” — 장표에 경고칩으로 표시'],
- ['','22종 → 표지1 + 요약1 + 요약표2 + 제품22 + 마무리1 = 27장']
+ ['','A4 세로(210×297mm) · 22종 → 표지1 + 요약1 + 요약표2 + 제품22 + 마무리1 = 27장']
 ];
 $('#chkList').innerHTML=CHECKS.map(([c,t])=>`<div class="${c}">${t}</div>`).join('');
 
