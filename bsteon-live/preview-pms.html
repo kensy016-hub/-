@@ -42,7 +42,7 @@ select.pg{font:inherit;font-size:12.5px;font-weight:700;padding:8px 9px;border:1
 .sheet .meta{font-size:12.5px;color:var(--mut);margin-bottom:12px}
 .sheet table{border-collapse:collapse;width:100%;font-size:11.5px}
 .sheet th,.sheet td{border:1px solid #9aa7b8;padding:5px 6px;vertical-align:middle}
-.sheet th{background:#e8eef7;font-weight:800;text-align:center;font-size:11.5px}
+.sheet th{background:#e8eef7;font-weight:800;text-align:center;font-size:11.5px;white-space:nowrap}
 .sheet td.c{text-align:center}.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
 .sheet td img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto}
 .sheet .tot{font-weight:900;background:#fff8e3}
@@ -389,8 +389,8 @@ function renderNow(){
     <div class="meta">수신 : &nbsp; | &nbsp; 날짜: ${DATA.date} &nbsp; | &nbsp; 적용 가격그룹: ${priceLabel()} &nbsp; | &nbsp; 표시 항목: 이미지·상품코드·규격·단위·단가·수량·금액·상세설명</div>
     <table>
       <thead><tr><th style="width:34px">No</th><th style="width:56px">이미지</th><th style="width:70px">상품코드</th>
-        <th style="width:190px">상품명</th><th style="width:130px">규격</th><th style="width:36px">단위</th>
-        <th style="width:64px">단가</th><th style="width:36px">수량</th><th style="width:70px">금액</th><th>상세설명</th></tr></thead>
+        <th style="width:190px">상품명</th><th style="width:130px">규격</th><th style="width:44px">단위</th>
+        <th style="width:64px">단가</th><th style="width:44px">수량</th><th style="width:70px">금액</th><th>상세설명</th></tr></thead>
       <tbody>${rows}
         <tr class="tot"><td colspan="8" class="c">합 계</td><td class="n">${fmt(sum)}</td><td></td></tr>
       </tbody>
