@@ -31,9 +31,14 @@ body{background:#e9edf3;color:var(--ink);line-height:1.4;-webkit-print-color-adj
 .status{font-size:11px;font-weight:800;color:#2e7d32}
 .status.warn{color:#c55a11}
 select.pg{font:inherit;font-size:12px;font-weight:700;padding:7px 8px;border:1px solid var(--navy);border-radius:8px;color:var(--navy);background:#fff;max-width:230px}
+@media(max-width:860px){.bar .in{overflow-x:hidden}}
 
 .hint{max-width:1280px;margin:10px auto 0;padding:0 14px;font-size:12px;color:#3b4757}
 .hint .box{background:#fff;border:1px solid #d8e0ec;border-radius:10px;padding:9px 13px;line-height:1.6}
+.hint summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:12px;padding:4px 2px;list-style:none;outline:none}
+.hint summary::-webkit-details-marker{display:none}
+.hint summary::before{content:"▸ ";color:#7aa7dd}
+.hint[open] summary::before{content:"▾ "}
 .hint b{color:var(--navy)} .hint em{font-style:normal;color:var(--orange);font-weight:800}
 .hint .kbd{display:inline-block;background:#f2f6fb;border:1px solid #d8e0ec;border-radius:5px;padding:0 5px;font-weight:800;color:var(--navy);font-size:11px}
 
@@ -201,7 +206,7 @@ body.qmode .bar,body.qmode .hint,body.qmode .wrap,body.qmode .panel{display:none
   .bar h1{font-size:13px}
   .tools{margin-left:0;width:100%}
   .tools>*{flex:1 1 auto}
-  select.pg{max-width:none;flex:1 1 100%}
+  select.pg{max-width:100%;width:100%;min-width:0;flex:1 1 100%}
   .wrap{padding:8px 8px 60px}
   .panel{width:100%;max-width:100%}
 }
@@ -230,13 +235,14 @@ body.qmode .bar,body.qmode .hint,body.qmode .wrap,body.qmode .panel{display:none
   </div>
 </header>
 
-<div class="hint noprint">
+<details class="hint noprint" id="hintBox" open>
+  <summary>쓰는 법 · 인쇄 안내 (눌러서 접기)</summary>
   <div class="box">
     <b>쓰는 법</b> — 장표의 글자를 눌러 바로 고치거나(수정 모드), <b>수정란</b>에서 표로 정리해 고칩니다. 고친 내용은 이 브라우저에 자동 저장되고, <em>표지·요약표·제품 장표·견적서가 한 번에 함께 바뀝니다.</em><br>
     <b>인쇄</b> — <span class="kbd">A4 가로 PDF 인쇄</span>를 누르면 1장표 = A4 가로 1페이지로 넘침 없이 인쇄됩니다(인쇄 창에서 ‘PDF로 저장’ 선택).
     <b>보관</b> — <span class="kbd">파일 백업</span>은 수정 내용을 파일로, <span class="kbd">HTML 저장</span>은 지금 화면 그대로 다시 열 수 있는 파일로 저장합니다.
   </div>
-</div>
+</details>
 
 <main class="wrap">
   <div id="view"></div>
@@ -823,6 +829,7 @@ $('#btnQuote').addEventListener('click', ()=>{
 buildSel();
 renderAll();
 renderPanel(1);
+if(window.innerWidth < 900) $('#hintBox').removeAttribute('open');
 let rt = null;
 window.addEventListener('resize', ()=>{
   clearTimeout(rt);
