@@ -1384,6 +1384,7 @@
   var ttl = document.getElementById("mv-title");
   var btnSave = document.getElementById("mv-save");
   var btnClose = document.getElementById("mv-close");
+  var mbody = document.querySelector(".mv-body");
   var cur = null;
   function open(card){
     cur = card;
@@ -1394,6 +1395,7 @@
     ttl.textContent = title;
     btnSave.setAttribute("download", card.getAttribute("data-file") || "map.png");
     img.classList.remove("zoom");
+    if(mbody){ mbody.scrollTop = 0; mbody.scrollLeft = 0; }
     ov.hidden = false;
     document.body.classList.add("mv-open");
     btnClose.focus();
@@ -1420,7 +1422,13 @@
     a.click();
     a.remove();
   });
-  img.addEventListener("click", function(){ img.classList.toggle("zoom"); });
+  img.addEventListener("click", function(){
+    img.classList.toggle("zoom");
+    if(mbody && img.classList.contains("zoom")){
+      mbody.scrollLeft = (mbody.scrollWidth - mbody.clientWidth) / 2;
+      mbody.scrollTop = 0;
+    }
+  });
   ov.addEventListener("click", function(e){
     if(e.target === ov || e.target.classList.contains("mv-body")) close();
   });
