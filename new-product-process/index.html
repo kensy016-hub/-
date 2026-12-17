@@ -357,7 +357,8 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
   .topbar{height:auto;padding:8px 12px;flex-wrap:wrap;gap:8px}
   .topbar .brand{width:100%}
   .tabs{order:3;width:100%;margin:0}
-  .tools{width:100%;justify-content:flex-start;order:4}
+  .tools{width:100%;justify-content:flex-start;order:4;flex-wrap:wrap}
+  #syncState{width:100%}
   .matbar{position:static;padding:8px 12px}
   .matlist{flex:1 1 100%}
   main{padding:12px 12px 40px}
@@ -423,6 +424,21 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
 
 .save{font-size:10.5px;color:#9fb1ce;white-space:nowrap;align-self:center;padding-left:4px}
 .save.ok{color:#7ee2a8}.save.warn{color:#fbbf24}.save.err{color:#fca5a5}
+.save.sync{color:#8fd3ff}.save.sync.ok{color:#7ee2a8}.save.sync.err{color:#fca5a5}
+.tools button.syncbtn{background:#0e7490;border-color:#0e7490;color:#e6f6fb}
+.tools button.syncbtn:hover{background:#0891b2;border-color:#0891b2;color:#fff}
+@media (max-width:1400px){
+  .topbar{gap:6px;padding:0 10px}
+  .topbar .brand{font-size:11.5px}.topbar .brand b{font-size:12.5px}
+  .tabs button{padding:7px 6px;font-size:11px}
+  .tools{gap:3px}.tools button{padding:5px 6px;font-size:10.5px}
+  .save{font-size:10px}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .topbar{height:auto;flex-wrap:wrap;padding:6px 12px;gap:8px}
+  .tools{width:100%;margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+  .matbar{position:static;top:auto}
+}
 .print-doc .topbar,.print-doc .matbar{display:none!important}
 </style>
 </head>
@@ -442,10 +458,12 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
     <button id="btnPptx" title="1P 장표 + B2B 제안서를 PPTX로">PPTX</button>
     <button id="btnPng" title="지금 화면을 그림으로">PNG</button>
     <button id="btnSave" title="지금 상태 즉시 저장">저장</button>
+    <button id="btnSync" class="syncbtn" title="다른 기기에서 올린 최신 내용 당겨오기">새로고침</button>
     <button id="btnShare" class="primary" style="background:#0891b2;border-color:#0891b2" title="올린 서류·수정내용이 통째로 담긴 HTML 1개 내려받기">공유파일</button>
     <button id="btnBackup" title="모든 소재·진행상황·첨부를 JSON 한 파일로">백업</button>
     <button id="btnRestore" title="백업(JSON) 불러오기">불러오기</button>
     <span id="saveState" class="save"></span>
+    <span id="syncState" class="save sync" title="라온젠 Google Drive 공용 저장소 상태"></span>
   </div>
   <input type="file" id="fileRestore" accept=".json,application/json" hidden>
 </header>
@@ -508,6 +526,15 @@ const VSHORT = { '진행(신속)': '신속', '진행(노멀)': '노멀', '홀딩
 const CATS = ['견적서', '제안서', '원료서류', '표시검토', '기타'];
 const STATUS = ['대기', '진행중', '완료', '보류'];
 const LS_KEY = 'raonzen_npd_v2';
+/* ===== 공용 자동저장 — 라온젠 Google Drive (Apps Script 웹앱) ===== */
+const SYNC = {
+  url: 'https://script.google.com/macros/s/AKfycbw7yePZlGfJDHYNNEMPHfjpCdFQo4evkD0MzR6a2YawW8MVGaNzlFdcA7eCNO84ciPb/exec',
+  key: 'raonzen-npd-sync-2027-key-9f4c1',
+  debounce: 700,      // 수정 후 공용 저장까지 대기(ms)
+  poll: 90000,        // 다른 기기 변경 자동 확인 주기(ms)
+  maxBytes: 45000000, // 1회 전송 상한(약 45MB)
+};
+const sync = { at: null, timer: null, pollT: null, lastPush: '', busy: false, fail: 0 };
 const CHECKLIST = [
   ['후보 소재 10건 정리', '키워드 전후(▲▼) 비교', '담당자·일정 배정'],
   ['카테고리·제형 확정', '목표 채널·가격대 결정', '개별인정 원료 유무 확인'],
@@ -648,11 +675,93 @@ function save(silent) {
       if (!silent) toast('자동 저장 공간이 부족합니다 — [파일 백업]으로 보관해 주세요.', true);
     }
   }
+  syncSoon();
+}
+/* ================= 공용 저장소 동기화 ================= */
+function syncClock(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return '--:--';
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function syncLabel(kind, iso) {
+  const el = $('#syncState');
+  if (!el) return;
+  if (kind === 'saved') { el.textContent = '공용 자동저장됨 · ' + syncClock(iso || sync.at); el.className = 'save sync ok'; el.title = '라온젠 Google Drive 공용 저장소에 저장했습니다'; }
+  else if (kind === 'pulled') { el.textContent = '공용 동기화됨 · ' + syncClock(iso); el.className = 'save sync ok'; el.title = '다른 기기에서 올린 최신 내용을 불러왔습니다'; }
+  else if (kind === 'saving') { el.textContent = '공용 저장 중…'; el.className = 'save sync'; el.title = '공용 저장소에 올리는 중'; }
+  else if (kind === 'err') { el.textContent = '공용 저장 실패'; el.className = 'save sync err'; el.title = '인터넷 연결을 확인해 주세요 — 브라우저에는 저장되어 있습니다'; }
+  else if (kind === 'idle') { el.textContent = '공용 연결됨 · ' + syncClock(); el.className = 'save sync'; }
+  else { el.textContent = ''; el.className = 'save sync'; }
+}
+function syncPayload() { return JSON.stringify({ key: SYNC.key, state: S }); }
+function syncPush(force) {
+  if (!SYNC.url || !window.fetch) { syncLabel('err'); return; }
+  const body = syncPayload();
+  if (!force && body === sync.lastPush) return;
+  if (body.length > SYNC.maxBytes) { syncLabel('err'); toast('공용 저장 용량이 너무 큽니다 — 첨부를 줄이거나 [파일 백업]으로 보관해 주세요', true); return; }
+  sync.lastPush = body;
+  sync.busy = true;
+  syncLabel('saving');
+  fetch(SYNC.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' })
+    .then(r => r.json())
+    .then(j => {
+      sync.busy = false;
+      if (j && j.ok) { sync.fail = 0; sync.at = j.savedAt || S.savedAt; syncLabel('saved', sync.at); }
+      else { sync.fail++; sync.lastPush = ''; syncLabel('err'); }
+    })
+    .catch(() => { sync.busy = false; sync.fail++; sync.lastPush = ''; syncLabel('err'); });
+}
+function syncSoon() { clearTimeout(sync.timer); sync.timer = setTimeout(() => syncPush(false), SYNC.debounce); }
+function syncPull(manual) {
+  if (!SYNC.url || !window.fetch) { if (manual) toast('공용 저장소를 쓸 수 없습니다', true); return Promise.resolve(false); }
+  const url = SYNC.url + '?key=' + encodeURIComponent(SYNC.key) + '&t=' + Date.now();
+  return fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' })
+    .then(r => r.json())
+    .then(j => {
+      if (!j || !j.ok) { if (manual) toast('공용 저장소에 연결하지 못했습니다', true); return false; }
+      const remote = j.state;
+      if (!remote || !Array.isArray(remote.materials)) return 'empty';
+      const rs = remote.savedAt || '', ls = (S && S.savedAt) || '';
+      if (ls && (!rs || rs <= ls)) {
+        if (manual) toast('이미 최신 상태입니다 (' + syncClock(rs || ls) + ' 기준)');
+        return false;
+      }
+      applyRemote(remote, manual);
+      return true;
+    })
+    .catch(() => { if (manual) toast('공용 저장소에 연결하지 못했습니다', true); return false; });
+}
+function applyRemote(st, manual) {
+  (st.materials || []).forEach(m => {
+    if (!m.terms) m.terms = { moq: '', lead: '', pay: '' };
+    if (!Array.isArray(m.scores)) m.scores = SPEC.rows.map(() => 0);
+    if (!Array.isArray(m.docs)) m.docs = [];
+    if (!Array.isArray(m.steps) || m.steps.length !== 6) m.steps = buildSteps(m);
+  });
+  S = st;
+  if (!S.materials.some(m => m.id === S.current)) S.current = (S.materials[0] || {}).id;
+  sync.lastPush = JSON.stringify({ key: SYNC.key, state: S });
+  sync.at = st.savedAt || null;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { }
+  renderMatBar(); renderActive();
+  syncLabel('pulled', st.savedAt);
+  if (manual) toast('공용 저장소에서 최신 내용을 불러왔습니다 — 소재 ' + S.materials.length + '개 · 서류 ' + allDocs().length + '건');
+}
+function syncBoot() {
+  if (!SYNC.url) return;
+  syncPull(false).then(r => {
+    if (r === true) return;
+    if (S && S.savedAt) syncPush(true);   // 내 화면이 더 최신이면 공용에 올려 둔다
+    else syncLabel('idle');
+  });
+  clearInterval(sync.pollT);
+  sync.pollT = setInterval(() => { if (!document.hidden) syncPull(false); }, SYNC.poll);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncPull(false); });
 }
 function flashSave(ok) {
   const el = $('#saveState');
   if (!el) return;
-  if (ok === true) { el.textContent = '자동저장 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }).replace('오전 ', '').replace('오후 ', ''); el.className = 'save ok'; }
+  if (ok === true) { const d = new Date(); el.textContent = '자동저장 · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); el.className = 'save ok'; }
   else if (ok === 'part') { el.textContent = '저장됨(백업필요)'; el.className = 'save warn'; }
   else { el.textContent = '저장안됨'; el.className = 'save err'; }
 }
@@ -934,7 +1043,8 @@ function render3() {
   $('#view3').innerHTML = `
   <div class="sect"><h2>서류 저장함</h2>
     <span class="hint">견적서 · 제안서 · 원료서류 · 표시검토 · 기타를 소재별로 보관합니다 (이미지·PDF 미리보기)</span>
-    <span class="grow"><span class="chip-tag" id="docTotal">${allDocs().length}건 보관</span></span>
+    <span class="grow"><span class="chip-tag" id="docTotal">${allDocs().length}건 보관</span>
+      <span class="mut" style="font-size:11px">공용 자동저장 · 상단 새로고침으로 다른 기기 내용 당김</span></span>
   </div>
   <div class="drop" id="drop">
     <div class="big">파일을 여기로 끌어다 놓으세요</div>
@@ -962,7 +1072,7 @@ function render3() {
     <thead><tr><th>분류</th><th>파일</th><th>메모</th><th style="text-align:right">관리</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`
     : '<div class="empty">아직 등록된 서류가 없습니다.<br>위 영역에 견적서·제안서·원료서류를 끌어다 놓거나 <b>파일 선택</b>을 눌러 주세요.</div>'}
-  <div class="mut" style="font-size:11.5px;margin-top:8px">※ 첨부는 브라우저에만 저장됩니다(서버 전송 없음). 직원과 공유하거나 PC를 바꿀 때는 <b>파일 백업(JSON)</b>으로 함께 보관하세요.</div>`;
+  <div class="mut" style="font-size:11.5px;margin-top:8px">※ 올린 서류와 수정 내용은 <b>자동으로 공용 저장소</b>(대표님 Google Drive ‘라온젠_신제품_개발_공유’)에 저장되어, 다른 PC·휴대폰에서 열면 그대로 뜹니다. 상단 <b>새로고침</b>으로 다른 기기 내용을 즉시 당겨올 수 있고, 별도 보관은 <b>파일 백업(JSON)</b>을 쓰세요.</div>`;
   wireDrop();
 }
 function kb(n) { n = +n || 0; return n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
@@ -1866,7 +1976,8 @@ function openMatModal(id, isNew) {
 /* ================= 시작 ================= */
 function boot() {
   if (!window.__CLEAN_HTML__) window.__CLEAN_HTML__ = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  S = loadState() || seedState();
+  const loaded = loadState();
+  S = loaded || seedState();
   if (!S.materials.some(m => m.id === S.current)) S.current = (S.materials[0] || {}).id;
   renderMatBar();
   setTab('1');
@@ -1876,7 +1987,8 @@ function boot() {
   $('#btnXlsx').onclick = exportXlsx;
   $('#btnPptx').onclick = exportPptx;
   $('#btnPng').onclick = exportPng;
-  $('#btnSave').onclick = () => { save(); toast('현재 내용을 브라우저에 저장했습니다'); };
+  $('#btnSave').onclick = () => { save(); syncPush(true); toast('현재 내용을 저장했습니다 — 공용 저장소에도 올렸습니다'); };
+  $('#btnSync').onclick = () => { syncPull(true); };
   $('#btnShare').onclick = exportShareHtml;
   $('#btnBackup').onclick = exportJson;
   $('#btnRestore').onclick = () => $('#fileRestore').click();
@@ -1885,9 +1997,10 @@ function boot() {
   $$('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
   window.addEventListener('resize', () => { clearTimeout(window.__ft); window.__ft = setTimeout(fitA4, 120); });
   window.addEventListener('beforeunload', () => { try { save(true); } catch (e) { } });
-  if (!loadState()) save(true);
+  if (!loaded) { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { } } // savedAt은 건드리지 않고 화면만 준비 → 공용 저장소 내용이 있으면 그걸 우선
   document.title = '라온젠 신제품 개발 원스톱 대시보드 v2';
   console.log('[dashboard] ready · 소재', S.materials.length + '개');
+  syncBoot();
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
