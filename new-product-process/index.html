@@ -397,6 +397,9 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
   .a4,.b2bpage{width:297mm!important;height:209.6mm!important;transform:none!important;box-shadow:none!important;border:0!important}
 }
 
+/* 인쇄 기본 규격 — 1P 장표·B2B 제안서는 A4 가로 (탭2·3은 printPdf()가 세로로 덮어씀) */
+@media print{ @page{ size:A4 landscape; margin:0 } }
+
 .save{font-size:10.5px;color:#9fb1ce;white-space:nowrap;align-self:center;padding-left:4px}
 .save.ok{color:#7ee2a8}.save.warn{color:#fbbf24}.save.err{color:#fca5a5}
 .print-doc .topbar,.print-doc .matbar{display:none!important}
