@@ -13,9 +13,10 @@
   html, body { margin:0; padding:0; background:#e9edf4; }
   body { font-family:'나눔고딕','NanumGothic','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
          color:var(--ink); -webkit-text-size-adjust:100%; }
-  .wrap { width:100%; display:flex; justify-content:center; }
+  .wrap { width:100%; display:flex; flex-direction:column; align-items:center; gap:14px; padding:8px 0 24px; }
   .page { width:297mm; height:209.6mm; background:#fff; position:relative; display:flex; flex-direction:column;
-           box-shadow:0 6px 24px rgba(20,33,61,.18); overflow:hidden; }
+           box-shadow:0 6px 24px rgba(20,33,61,.18); overflow:hidden; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
   /* ── 헤더 */
   header { background:var(--navy); border-bottom:1.1mm solid var(--blue); padding:4.6mm 9mm 4.2mm;
             position:relative; flex:0 0 auto; }
@@ -55,6 +56,26 @@
   .gd::before { content:""; position:absolute; left:0; top:0; bottom:0; width:1.1mm; }
   .gd.blue::before { background:var(--blue); } .gd.teal::before { background:var(--teal); }
   .gd.amber::before { background:var(--amber); }
+  .gd.red::before { background:var(--red); }
+  .mcat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2.6mm; }
+  .mcat { position:relative; border:.3mm solid var(--line); border-radius:1.7mm; background:#fff; padding:2.6mm 2.8mm 2.2mm; overflow:hidden; }
+  .mcat::before { content:""; position:absolute; left:0; right:0; top:0; height:1.1mm; }
+  .mcat.blue::before { background:var(--blue); } .mcat.teal::before { background:var(--teal); }
+  .mcat.amber::before { background:var(--amber); } .mcat.red::before { background:var(--red); }
+  .mcat .mtag { display:inline-block; font-size:5.7pt; font-weight:700; padding:.45mm 2.0mm; border-radius:3mm; background:#eef2f8; }
+  .mcat.blue .mtag { color:var(--blue); } .mcat.teal .mtag { color:var(--teal); }
+  .mcat.amber .mtag { color:var(--amber); } .mcat.red .mtag { color:var(--red); }
+  .mcat h3 { margin:1.6mm 0 1.4mm; font-size:9.2pt; color:var(--navy); }
+  .mcat .mr { font-size:6.3pt; line-height:1.42; color:var(--ink); margin-top:.6mm; }
+  .mcat .mr span { display:inline-block; width:10.5mm; color:var(--gray); font-weight:700; font-size:5.9pt; }
+  table.mkt { width:100%; border-collapse:collapse; table-layout:fixed; flex:1 1 auto; }
+  table.mkt th { background:var(--navy); color:#fff; font-size:6.9pt; font-weight:700; padding:1.6mm 1.8mm; text-align:left; border-right:.2mm solid #2b3a5c; }
+  table.mkt th.ctr { text-align:center; }
+  table.mkt td { border-bottom:.2mm solid var(--line); border-right:.2mm solid #e7ecf4; vertical-align:middle; padding:1.3mm 1.8mm; font-size:6.8pt; }
+  table.mkt tbody tr:nth-child(even) td { background:#f7f9fc; }
+  table.mkt col.mc1 { width:9.8%; } table.mkt col.mc2 { width:17.8%; }
+  table.mkt col.mc3 { width:9.2%; } table.mkt col.mc4 { width:7.4%; }
+  table.mkt col.mc5 { width:46.3%; } table.mkt col.mc6 { width:9.5%; }
   .gd .gt { font-size:6.9pt; line-height:1.2; }
   .gd .gt b { color:var(--navy); }
   .gd.blue .gt b { color:var(--blue); } .gd.teal .gt b { color:var(--teal); }
@@ -328,6 +349,110 @@
 
   <div class="opinion"><span class="lab">써니 의견</span><p>27년 신규는 6~8종으로 좁히고, 3주 연속 ▲ 소재만 Gate 1에 올리십시오. 26년 하반기처럼 광고 효율이 떨어질 때 SKU가 늘면 재고와 광고비가 같이 묶입니다. 제형은 젤리·액상으로 승부하고, 캡슐·정제는 TM·B2B 고가 채널에 배분하는 편이 안전합니다.</p></div>
   <div class="foot">※ 점수 = 항목 배점(20·15·15·20·20·10 = 100점) × 달성도. 판정 규칙 85%↑ 진행(신속) / 70~84% 진행(노멀) / 55~69% 홀딩 / 55%↓ 드랍. 원가율·MOQ·리드타임은 기존 발주 이력과 27년 계획 기준 제안값이며 확정은 Gate 1·3에서, 수치는 1~4번 손익 시뮬레이터로 재검산합니다.</div>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">DOUZONE K &nbsp;|&nbsp; 2027 BUSINESS PLAN &nbsp;·&nbsp; MARKET RESEARCH</div>
+    <h1>신제품 시장조사 카테고리</h1>
+    <div class="sub">2026년 12월 2주차 실측(네이버 데이터랩 · 아이템스카우트 · 식약처 신고 · 홈쇼핑/PPL) 기반 카테고리별 유망 · 보류 소재 분류</div>
+    <div class="brand"><b>2027 사업계획 보고</b><span>주식회사 더존케이 · 영업본부 / 영업기획팀</span></div>
+  </header>
+
+  <div class="sec">
+    <div class="sechead"><span class="bar"></span><h2>③ 4대 신제품 시장조사 카테고리 — 소재 선정 기준</h2>
+      <span class="note">주간 시장조사 대시보드 v7.0 (2026-12-14 실측) 연동</span></div>
+    <div class="mcat-grid">
+      <article class="mcat blue">
+        <span class="mtag">CAT 1 · 건기식</span>
+        <h3>관절 · 뼈 (고시형)</h3>
+        <div class="mr"><span>주력소재</span><b>콘드로이친 2000 · 뮤코다당</b></div>
+        <div class="mr"><span>실측지표</span>검색 73,900 · 경쟁 1.53 · 2000mg 라인 신고 러시</div>
+        <div class="mr"><span>대응방향</span><b>고함량(2,000mg)·복합 설계로 Gate 1 상정</b></div>
+      </article><article class="mcat teal">
+        <span class="mtag">CAT 2 · 건기식</span>
+        <h3>혈행 · 활력 (액상/TM)</h3>
+        <div class="mr"><span>주력소재</span><b>액상 젖산마그네슘 · TM 혈압</b></div>
+        <div class="mr"><span>실측지표</span>검색 173,500 · 경쟁 0.10 · 홈쇼핑 28회 완판 검증</div>
+        <div class="mr"><span>대응방향</span><b>최우선 신속 진행 (쿠팡·라방·TM 2트랙)</b></div>
+      </article><article class="mcat amber">
+        <span class="mtag">CAT 3 · 일반식품</span>
+        <h3>이너뷰티 · 슈퍼푸드</h3>
+        <div class="mr"><span>주력소재</span><b>그린아세로라 · 샐러드젤리 · 삼백초</b></div>
+        <div class="mr"><span>실측지표</span>아세로라 경쟁 0.85 / 샐러드젤리 지수 7.47→2.08 하락</div>
+        <div class="mr"><span>대응방향</span><b>아세로라 선별 검토 · 젤리는 B2B 수주 전용</b></div>
+      </article><article class="mcat red">
+        <span class="mtag">CAT 4 · 리스크군</span>
+        <h3>규제 · 여론 주의 소재</h3>
+        <div class="mr"><span>주력소재</span><b>NMN · 여주 효소 · 상어간유</b></div>
+        <div class="mr"><span>실측지표</span>NMN 20개 중 16개 부당광고 · 상어간유 방송 리스크</div>
+        <div class="mr"><span>대응방향</span><b>신규 개발 보류·드랍 (광고·심의 리스크 차단)</b></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="sec grow">
+    <div class="sechead"><span class="bar"></span><h2>④ 카테고리별 핵심 소재 · 검색량 · 경쟁지수 · 판정표</h2>
+      <span class="note">검색량·상품수·경쟁지수 = 아이템스카우트 기준 · 경쟁 1.0↓ 저경쟁 우위</span></div>
+    <table class="mkt">
+      <colgroup><col class="mc1"><col class="mc2"><col class="mc3"><col class="mc4"><col class="mc5"><col class="mc6"></colgroup>
+      <thead><tr><th class='ctr'>카테고리</th><th class=''>대표 소재</th><th class='ctr'>월 검색량</th><th class='ctr'>경쟁지수</th><th class=''>시장 · PPL · 홈쇼핑 동향 (12월 2주)</th><th class='ctr'>진행 판정</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center"><b>혈행·활력</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">건기식(액상)</em></td>
+          <td><b style="color:var(--navy)">액상 젖산마그네슘</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">173,500</b></td>
+          <td style="text-align:center"><b>0.10</b></td>
+          <td>닥터루템 1,000만 병·홈쇼핑 28회 완판 · 12월 신고 56건(액상 13%) · 초저경쟁 블루오션</td>
+          <td style="text-align:center"><span class="pill v-fast">진행(신속)</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>관절·뼈</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">건기식(정제)</em></td>
+          <td><b style="color:var(--navy)">상어연골 콘드로이친 2000</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">73,900</b></td>
+          <td style="text-align:center"><b>1.53</b></td>
+          <td>2000mg 고함량·복합(MSM/NAG) 신고 급증(26년 57건) · 홈쇼핑 12개월 세트 60만원대</td>
+          <td style="text-align:center"><span class="pill v-normal">진행(노멀)</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>이너뷰티</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">일반식품</em></td>
+          <td><b style="color:var(--navy)">그린아세로라</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">10,430</b></td>
+          <td style="text-align:center"><b>0.85</b></td>
+          <td>30회분 19,890원대 리뷰 2,798건 형성 · 비타민C 원물 소구로 젤리·분말 확장 가능</td>
+          <td style="text-align:center"><span class="pill v-normal">진행(노멀)</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>혈행·TM</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">건기식(고가)</em></td>
+          <td><b style="color:var(--navy)">TM 혈압 신제품 (코큐텐·나토)</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">고정수요</b></td>
+          <td style="text-align:center"><b>TM전용</b></td>
+          <td>혈압 기능성·오메가3 제외 · 1개월 원가 1.5만 이내로 고가 상담(5~15만원) 적합</td>
+          <td style="text-align:center"><span class="pill v-hold">홀딩</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>이너뷰티</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">일반식품</em></td>
+          <td><b style="color:var(--navy)">샐러드 젤리 6100</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">8,530</b></td>
+          <td style="text-align:center"><b>0.25</b></td>
+          <td>데이터랩 지수 7.47→2.08 급락 · 올영 판매 -73%(일 1.4개) → 자사 리스크 크고 B2B만 유효</td>
+          <td style="text-align:center"><span class="pill v-hold">홀딩</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>슈퍼푸드</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">일반식품</em></td>
+          <td><b style="color:var(--navy)">삼백초 · 여주 효소</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">36,990 / 3,310</b></td>
+          <td style="text-align:center"><b>0.57 / 3.77</b></td>
+          <td>삼백초 지수 73→61 · 여주 효소 지수 1.35 정체 — 3주 연속 상승 확인 전까지 대기</td>
+          <td style="text-align:center"><span class="pill v-hold">홀딩</span></td>
+        </tr><tr>
+          <td style="text-align:center"><b>리스크군</b><br><em style="font-style:normal;color:var(--gray);font-size:5.8pt">표시·여론</em></td>
+          <td><b style="color:var(--navy)">NMN · 상어간유</b></td>
+          <td style="text-align:center"><b style="color:var(--blue)">38,640 / 410</b></td>
+          <td style="text-align:center"><b>1.35 / 2.68</b></td>
+          <td>소비자원 NMN 20개 중 16개 부당광고 적발 · 상어간유 KBS 보도 이후 인수공통 여론 리스크</td>
+          <td style="text-align:center"><span class="pill v-drop">드랍</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="opinion"><span class="lab">써니 의견</span><p>12월 2주차 실측 기준 <b>액상 젖산마그네슘</b>(경쟁 0.10)과 <b>콘드로이친 2000</b>이 가장 확실한 주력 후보입니다. 반면 <b>샐러드 젤리</b>는 검색 유행이 꺾여 B2B 제안용으로만 돌리고, <b>NMN·상어간유</b>는 심의·여론 리스크로 신규 투입을 막는 것이 안전합니다.</p></div>
+  <div class="foot">※ 출처: 2026-12-14 주간 건기식 시장조사 대시보드 v7.0 (네이버 데이터랩 주간·아이템스카우트·프로틴팩트 식약처 신고·한국소비자원 발표). 최신 주간 변동은 매주 월요일 08:30 자동 갱신됩니다.</div>
 </div></div>
 <script>
 (function fit(){
