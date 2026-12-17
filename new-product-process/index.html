@@ -86,6 +86,29 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
 
 /* ───────── A4 장표 (탭1 · 탭4 공통) */
 .a4wrap{overflow:hidden;padding-bottom:6px}
+
+/* ───────── 탭5: 시장조사 카테고리 */
+.mcat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.mcat-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px 12px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.mcat-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px}
+.mcat-card.blue::before{background:var(--blue)}.mcat-card.teal::before{background:var(--teal)}
+.mcat-card.amber::before{background:var(--amber)}.mcat-card.red::before{background:var(--red)}
+.mcat-card.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.mcat-card .mtag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px;background:#eef2f8}
+.mcat-card.blue .mtag{color:var(--blue)}.mcat-card.teal .mtag{color:var(--teal)}
+.mcat-card.amber .mtag{color:var(--amber)}.mcat-card.red .mtag{color:var(--red)}
+.mcat-card h3{margin:7px 0 6px;font-size:14px;color:var(--navy)}
+.mcat-card .mr{font-size:11.5px;line-height:1.45;color:var(--ink);margin-top:3px}
+.mcat-card .mr span{display:inline-block;width:54px;color:var(--gray);font-weight:700;font-size:11px}
+.mkt-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
+.mkt-tbl th{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:9px 10px;text-align:left;border-right:1px solid #2b3a5c}
+.mkt-tbl th.ctr{text-align:center}
+.mkt-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line2);font-size:12px;vertical-align:middle}
+.mkt-tbl tbody tr:nth-child(even) td{background:#f8fafc}
+.mkt-op{margin-top:12px;border:1px solid #c7d6ee;background:#f2f6fd;border-left:4px solid var(--amber);border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start}
+.mkt-op b{color:var(--amber);white-space:nowrap;font-size:12.5px}
+.mkt-op p{margin:0;font-size:12px;line-height:1.5;color:var(--ink)}
+@media (max-width:900px){.mcat-grid{grid-template-columns:1fr}.mkt-tbl{display:block;overflow-x:auto}}
 .a4{width:297mm;height:209.6mm;background:#fff;position:relative;display:flex;flex-direction:column;
   transform-origin:top left;box-shadow:0 8px 26px rgba(20,33,61,.14);border-radius:2px;overflow:hidden}
 .a4 header{background:var(--navy);border-bottom:1.1mm solid var(--blue);padding:4.6mm 9mm 4.2mm;position:relative;flex:0 0 auto}
@@ -413,6 +436,7 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
     <button data-tab="2">1~6단계 진행관리</button>
     <button data-tab="3">서류 저장함</button>
     <button data-tab="4">B2B 판매제안서</button>
+    <button data-tab="5">시장조사 카테고리</button>
   </nav>
   <div class="tools">
     <button id="btnPdf" class="primary" title="지금 화면을 A4로 인쇄하거나 PDF로 저장">PDF 인쇄/저장</button>
@@ -437,6 +461,7 @@ main{padding:16px 18px 40px;max-width:1560px;margin:0 auto}
   <section id="view2" class="view" hidden></section>
   <section id="view3" class="view" hidden></section>
   <section id="view4" class="view" hidden></section>
+  <section id="view5" class="view" hidden></section>
 </main>
 <div id="modalwrap" class="modalwrap" hidden></div>
 <div id="toast" class="toast"></div>
@@ -475,7 +500,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 'use strict';
 
 /* ================= 데이터 ================= */
-const SPEC = {"head": ["관리 기준", "판단 기준 — 무엇을 보고 결정하나", "기준선 · 수치 (안)", "점수 (100)", "진행 판정", "담당 · Gate"], "rows": [{"name": "카테고리 명확화", "sub": "식품유형 먼저 확정", "body": ["건기식 고시형: 기능성 표시 가능 / 개별인정형: 원료 확보 후 3~6개월", "일반식품(액상·젤리·분말): 기능성 표시 불가 → 카피 별도 검토", "슈퍼푸드·원물: 원산지·함량 중심, 일반식품으로 유통"], "num": ["개별인정 없으면 **고시형·일반식품 선출시**", "27년 신규 6~8종 중 **건기식 60% 이상**", "표시·광고 심의는 **출시 3주 전** 착수"], "gate": "Gate 1", "owner": "영업기획 · 품질", "wmax": 20, "score": 18}, {"name": "제품 제형 표준", "sub": "타깃 · 편의로 선택", "body": ["젤리(스틱·파우치)=맛·휴대 / 정제=가격·대량 / 캡슐=기능성", "액상(바이알·파우치)=흡수·프리미엄 / 분말(스틱)=단백질·식이섬유", "같은 소재라도 제형을 바꿔 채널을 나눠 먹는 2트랙 전략"], "num": ["리드타임(안) 젤리·정제·분말 **2~3개월**", "캡슐 **2~4개월** / 액상 **3~4개월** (금형 포함)", "신규 제형은 **연 1개**까지만 시험"], "gate": "Gate 1 · 2", "owner": "생산(공장)", "wmax": 15, "score": 13}, {"name": "규격 · 입수 관리", "sub": "채널별 표준 입수", "body": ["체험·라방 14포(1~2주) / 1개월 30포·60정 / 3개월 90포·180정", "1일 섭취량·단위중량을 라벨 기준으로 고정 (예: 2g × 30포)", "카톤은 MOQ 단위로 키즈빅 20입 / PS80 50입 / 마그네슘 20입"], "num": ["MOQ(안) 젤리·스틱 **3,000~5,000** / 정제 **5,000병**", "액상 **2,000박스**, 초도는 1.5개월 판매량", "카톤은 **20 · 50입** 두 가지로 통일"], "gate": "Gate 1 · 3", "owner": "생산 · 물류", "wmax": 15, "score": 11}, {"name": "주간 시장트렌드", "sub": "Up / Down 주단위 연동", "body": ["매주 월요일: 네이버 데이터랩·쿠팡 키워드 전주 대비 ▲▼ 지수", "TV·언론 PPL, 홈쇼핑·라방 편성, SNS·숏폼 바이럴을 같은 표에 병기", "3주 연속 ▲ → Gate 1 상정 / 2주 연속 ▼ → 개발 보류"], "num": ["12월 2주 ▲ **뮤코다당·콘드로이친, 액상 젖산마그네슘**", "▼ **일반 효소 · 삼백초** (데이터랩 지수 하락)", "경쟁지수 낮고 검색량 큰 소재 우선"], "gate": "상시", "owner": "영업기획", "wmax": 20, "score": 17}, {"name": "원가 · 마진 Gate", "sub": "통과 건만 개발", "body": ["목표 원가율: 건기식 30% 이하 / 일반식품 25~30% (부자재 포함)", "공헌이익률 25% 이상 — 채널수수료·물류·광고비 반영 후", "1~4번 손익 시뮬레이터로 BEP ROAS·목표 ROAS 자동 검산"], "num": ["BEP ROAS 쿠팡 **220%** (판매가·원가별 자동 계산)", "목표 ROAS 쿠팡 **350** / 네이버 **400** / 이베이 **300%**", "300% 미달 채널은 **광고 일시정지 후 재설계**"], "gate": "Gate 1 · 3", "owner": "영업기획", "wmax": 20, "score": 12}, {"name": "운영채널 매칭", "sub": "채널별 가격대 · 제형", "body": ["쿠팡(2P 로켓·3P): 9,900~19,900원 대중 제형, 리뷰·광고 효율 중심", "네이버: 19,900~29,900원 콘텐츠형 / 홈쇼핑·라방: 3~5박스 구성", "TM·도매: 1개월 5만~15만원 고가, 상담 스크립트·주의문구 필수"], "num": ["27년 채널 비중 쿠팡 **90.7%** / 네이버 **4.5%**", "이베이 **3.4%** / 기타·SNS **0.8%**", "신제품은 **쿠팡 → 네이버 → 라방** 순 확장"], "gate": "Gate 3", "owner": "온라인팀", "wmax": 10, "score": 8}], "steps": [{"kind": "step", "chip": "STEP 1", "no": "①", "title": "주간 트렌드·소싱 발굴", "detail": "매주 월요일 네이버·쿠팡 키워드 ▲▼, TV·언론 PPL, 홈쇼핑·라방, SNS 숏폼 스캔해 후보 소재 10건 정리", "owner": "영업기획", "out": "주간 후보 리스트"}, {"kind": "gate", "chip": "GATE 1", "no": "②", "title": "내부 상품기획 회의", "detail": "카테고리(건기식·일반식품·슈퍼푸드)·제형·규격·목표 채널·가격대 확정, 개별인정 원료 유무 확인", "owner": "영업본부 + 대표", "out": "기획안 1P"}, {"kind": "step", "chip": "STEP 3", "no": "③", "title": "원가·마진·ROAS 검증", "detail": "OEM 원가·포장·물류 견적 → 원가율·공헌이익·BEP ROAS를 손익 시뮬레이터로 자동 검산", "owner": "영업기획", "out": "원가표 · 손익표"}, {"kind": "gate", "chip": "GATE 2", "no": "④", "title": "샘플·관능 품평회", "detail": "제형·맛·포장 실물 평가, 표시·광고 심의, 인허가(고시형·개별인정) 최종 확인", "owner": "품질 · 생산(공장)", "out": "품평서 · 인허가 체크"}, {"kind": "gate", "chip": "GATE 3", "no": "⑤", "title": "최종 런칭 심의", "detail": "초도 발주(MOQ)·채널 배정·출시가·프로모션 확정, 카톤·물류 기준 승인", "owner": "대표 승인", "out": "발주서 · 채널 배분표"}, {"kind": "step", "chip": "STEP 6", "no": "⑥", "title": "채널 런칭 & 주간 환류", "detail": "쿠팡·네이버·홈쇼핑·라방·TM 동시 오픈 → 4주 ROAS 판정 후 리뉴얼 · 단종 결정", "owner": "온라인팀", "out": "주간 성과 리포트"}], "gates": [{"tag": "GATE 1", "name": "기획 통과", "color": "blue", "goal": "카테고리·제형·규격·채널·가격대 확정", "cond": "원가율 30%↓ · 트렌드 3주 연속 ▲ · 제형 확정", "stop": "미달 시 개발 착수 차단"}, {"tag": "GATE 2", "name": "개발·품질 통과", "color": "teal", "goal": "샘플·관능·포장·표시심의 확인", "cond": "관능 3.5점↑ · 표시심의 완료 · 인허가 확보", "stop": "미달 시 발주 보류"}, {"tag": "GATE 3", "name": "출시 승인", "color": "amber", "goal": "MOQ·채널·마진 최종 확정", "cond": "마진율 25%↑ · MOQ 확보 · 채널 배분표 승인", "stop": "미달 시 출시 연기"}], "opinion": "27년 신규는 6~8종으로 좁히고, 3주 연속 ▲ 소재만 Gate 1에 올리십시오. 26년 하반기처럼 광고 효율이 떨어질 때 SKU가 늘면 재고와 광고비가 같이 묶입니다. 제형은 젤리·액상으로 승부하고, 캡슐·정제는 TM·B2B 고가 채널에 배분하는 편이 안전합니다.", "footnote": "※ 점수 = 항목 배점(20·15·15·20·20·10 = 100점) × 달성도. 판정 규칙 85%↑ 진행(신속) / 70~84% 진행(노멀) / 55~69% 홀딩 / 55%↓ 드랍. 원가율·MOQ·리드타임은 기존 발주 이력과 27년 계획 기준 제안값이며 확정은 Gate 1·3에서, 수치는 1~4번 손익 시뮬레이터로 재검산합니다."};
+const SPEC = {"head": ["관리 기준", "판단 기준 — 무엇을 보고 결정하나", "기준선 · 수치 (안)", "점수 (100)", "진행 판정", "담당 · Gate"], "rows": [{"name": "카테고리 명확화", "sub": "식품유형 먼저 확정", "body": ["건기식 고시형: 기능성 표시 가능 / 개별인정형: 원료 확보 후 3~6개월", "일반식품(액상·젤리·분말): 기능성 표시 불가 → 카피 별도 검토", "슈퍼푸드·원물: 원산지·함량 중심, 일반식품으로 유통"], "num": ["개별인정 없으면 **고시형·일반식품 선출시**", "27년 신규 6~8종 중 **건기식 60% 이상**", "표시·광고 심의는 **출시 3주 전** 착수"], "gate": "Gate 1", "owner": "영업기획 · 품질", "wmax": 20, "score": 18}, {"name": "제품 제형 표준", "sub": "타깃 · 편의로 선택", "body": ["젤리(스틱·파우치)=맛·휴대 / 정제=가격·대량 / 캡슐=기능성", "액상(바이알·파우치)=흡수·프리미엄 / 분말(스틱)=단백질·식이섬유", "같은 소재라도 제형을 바꿔 채널을 나눠 먹는 2트랙 전략"], "num": ["리드타임(안) 젤리·정제·분말 **2~3개월**", "캡슐 **2~4개월** / 액상 **3~4개월** (금형 포함)", "신규 제형은 **연 1개**까지만 시험"], "gate": "Gate 1 · 2", "owner": "생산(공장)", "wmax": 15, "score": 13}, {"name": "규격 · 입수 관리", "sub": "채널별 표준 입수", "body": ["체험·라방 14포(1~2주) / 1개월 30포·60정 / 3개월 90포·180정", "1일 섭취량·단위중량을 라벨 기준으로 고정 (예: 2g × 30포)", "카톤은 MOQ 단위로 키즈빅 20입 / PS80 50입 / 마그네슘 20입"], "num": ["MOQ(안) 젤리·스틱 **3,000~5,000** / 정제 **5,000병**", "액상 **2,000박스**, 초도는 1.5개월 판매량", "카톤은 **20 · 50입** 두 가지로 통일"], "gate": "Gate 1 · 3", "owner": "생산 · 물류", "wmax": 15, "score": 11}, {"name": "주간 시장트렌드", "sub": "Up / Down 주단위 연동", "body": ["매주 월요일: 네이버 데이터랩·쿠팡 키워드 전주 대비 ▲▼ 지수", "TV·언론 PPL, 홈쇼핑·라방 편성, SNS·숏폼 바이럴을 같은 표에 병기", "3주 연속 ▲ → Gate 1 상정 / 2주 연속 ▼ → 개발 보류"], "num": ["12월 2주 ▲ **뮤코다당·콘드로이친, 액상 젖산마그네슘**", "▼ **일반 효소 · 삼백초** (데이터랩 지수 하락)", "경쟁지수 낮고 검색량 큰 소재 우선"], "gate": "상시", "owner": "영업기획", "wmax": 20, "score": 17}, {"name": "원가 · 마진 Gate", "sub": "통과 건만 개발", "body": ["목표 원가율: 건기식 30% 이하 / 일반식품 25~30% (부자재 포함)", "공헌이익률 25% 이상 — 채널수수료·물류·광고비 반영 후", "1~4번 손익 시뮬레이터로 BEP ROAS·목표 ROAS 자동 검산"], "num": ["BEP ROAS 쿠팡 **220%** (판매가·원가별 자동 계산)", "목표 ROAS 쿠팡 **350** / 네이버 **400** / 이베이 **300%**", "300% 미달 채널은 **광고 일시정지 후 재설계**"], "gate": "Gate 1 · 3", "owner": "영업기획", "wmax": 20, "score": 12}, {"name": "운영채널 매칭", "sub": "채널별 가격대 · 제형", "body": ["쿠팡(2P 로켓·3P): 9,900~19,900원 대중 제형, 리뷰·광고 효율 중심", "네이버: 19,900~29,900원 콘텐츠형 / 홈쇼핑·라방: 3~5박스 구성", "TM·도매: 1개월 5만~15만원 고가, 상담 스크립트·주의문구 필수"], "num": ["27년 채널 비중 쿠팡 **90.7%** / 네이버 **4.5%**", "이베이 **3.4%** / 기타·SNS **0.8%**", "신제품은 **쿠팡 → 네이버 → 라방** 순 확장"], "gate": "Gate 3", "owner": "온라인팀", "wmax": 10, "score": 8}], "steps": [{"kind": "step", "chip": "STEP 1", "no": "①", "title": "주간 트렌드·소싱 발굴", "detail": "매주 월요일 네이버·쿠팡 키워드 ▲▼, TV·언론 PPL, 홈쇼핑·라방, SNS 숏폼 스캔해 후보 소재 10건 정리", "owner": "영업기획", "out": "주간 후보 리스트"}, {"kind": "gate", "chip": "GATE 1", "no": "②", "title": "내부 상품기획 회의", "detail": "카테고리(건기식·일반식품·슈퍼푸드)·제형·규격·목표 채널·가격대 확정, 개별인정 원료 유무 확인", "owner": "영업본부 + 대표", "out": "기획안 1P"}, {"kind": "step", "chip": "STEP 3", "no": "③", "title": "원가·마진·ROAS 검증", "detail": "OEM 원가·포장·물류 견적 → 원가율·공헌이익·BEP ROAS를 손익 시뮬레이터로 자동 검산", "owner": "영업기획", "out": "원가표 · 손익표"}, {"kind": "gate", "chip": "GATE 2", "no": "④", "title": "샘플·관능 품평회", "detail": "제형·맛·포장 실물 평가, 표시·광고 심의, 인허가(고시형·개별인정) 최종 확인", "owner": "품질 · 생산(공장)", "out": "품평서 · 인허가 체크"}, {"kind": "gate", "chip": "GATE 3", "no": "⑤", "title": "최종 런칭 심의", "detail": "초도 발주(MOQ)·채널 배정·출시가·프로모션 확정, 카톤·물류 기준 승인", "owner": "대표 승인", "out": "발주서 · 채널 배분표"}, {"kind": "step", "chip": "STEP 6", "no": "⑥", "title": "채널 런칭 & 주간 환류", "detail": "쿠팡·네이버·홈쇼핑·라방·TM 동시 오픈 → 4주 ROAS 판정 후 리뉴얼 · 단종 결정", "owner": "온라인팀", "out": "주간 성과 리포트"}], "gates": [{"tag": "GATE 1", "name": "기획 통과", "color": "blue", "goal": "카테고리·제형·규격·채널·가격대 확정", "cond": "원가율 30%↓ · 트렌드 3주 연속 ▲ · 제형 확정", "stop": "미달 시 개발 착수 차단"}, {"tag": "GATE 2", "name": "개발·품질 통과", "color": "teal", "goal": "샘플·관능·포장·표시심의 확인", "cond": "관능 3.5점↑ · 표시심의 완료 · 인허가 확보", "stop": "미달 시 발주 보류"}, {"tag": "GATE 3", "name": "출시 승인", "color": "amber", "goal": "MOQ·채널·마진 최종 확정", "cond": "마진율 25%↑ · MOQ 확보 · 채널 배분표 승인", "stop": "미달 시 출시 연기"}], "opinion": "27년 신규는 6~8종으로 좁히고, 3주 연속 ▲ 소재만 Gate 1에 올리십시오. 26년 하반기처럼 광고 효율이 떨어질 때 SKU가 늘면 재고와 광고비가 같이 묶입니다. 제형은 젤리·액상으로 승부하고, 캡슐·정제는 TM·B2B 고가 채널에 배분하는 편이 안전합니다.", "footnote": "※ 점수 = 항목 배점(20·15·15·20·20·10 = 100점) × 달성도. 판정 규칙 85%↑ 진행(신속) / 70~84% 진행(노멀) / 55~69% 홀딩 / 55%↓ 드랍. 원가율·MOQ·리드타임은 기존 발주 이력과 27년 계획 기준 제안값이며 확정은 Gate 1·3에서, 수치는 1~4번 손익 시뮬레이터로 재검산합니다.", "marketCats": [{"tag": "CAT 1 · 건기식", "name": "관절 · 뼈 (고시형)", "color": "blue", "pick": "콘드로이친 2000 · 뮤코다당", "fact": "검색 73,900 · 경쟁 1.53 · 2000mg 라인 신고 러시", "action": "고함량(2,000mg)·복합 설계로 Gate 1 상정"}, {"tag": "CAT 2 · 건기식", "name": "혈행 · 활력 (액상/TM)", "color": "teal", "pick": "액상 젖산마그네슘 · TM 혈압", "fact": "검색 173,500 · 경쟁 0.10 · 홈쇼핑 28회 완판 검증", "action": "최우선 신속 진행 (쿠팡·라방·TM 2트랙)"}, {"tag": "CAT 3 · 일반식품", "name": "이너뷰티 · 슈퍼푸드", "color": "amber", "pick": "그린아세로라 · 샐러드젤리 · 삼백초", "fact": "아세로라 경쟁 0.85 / 샐러드젤리 지수 7.47→2.08 하락", "action": "아세로라 선별 검토 · 젤리는 B2B 수주 전용"}, {"tag": "CAT 4 · 리스크군", "name": "규제 · 여론 주의 소재", "color": "red", "pick": "NMN · 여주 효소 · 상어간유", "fact": "NMN 20개 중 16개 부당광고 · 상어간유 방송 리스크", "action": "신규 개발 보류·드랍 (광고·심의 리스크 차단)"}], "marketHead": ["카테고리", "대표 소재", "월 검색량", "경쟁지수", "시장 · PPL · 홈쇼핑 동향 (12월 2주)", "진행 판정"], "marketRows": [{"cat": "혈행·활력", "sub": "건기식(액상)", "item": "액상 젖산마그네슘", "search": "173,500", "comp": "0.10", "trend": "닥터루템 1,000만 병·홈쇼핑 28회 완판 · 12월 신고 56건(액상 13%) · 초저경쟁 블루오션", "verdict": "진행(신속)"}, {"cat": "관절·뼈", "sub": "건기식(정제)", "item": "상어연골 콘드로이친 2000", "search": "73,900", "comp": "1.53", "trend": "2000mg 고함량·복합(MSM/NAG) 신고 급증(26년 57건) · 홈쇼핑 12개월 세트 60만원대", "verdict": "진행(노멀)"}, {"cat": "이너뷰티", "sub": "일반식품", "item": "그린아세로라", "search": "10,430", "comp": "0.85", "trend": "30회분 19,890원대 리뷰 2,798건 형성 · 비타민C 원물 소구로 젤리·분말 확장 가능", "verdict": "진행(노멀)"}, {"cat": "혈행·TM", "sub": "건기식(고가)", "item": "TM 혈압 신제품 (코큐텐·나토)", "search": "고정수요", "comp": "TM전용", "trend": "혈압 기능성·오메가3 제외 · 1개월 원가 1.5만 이내로 고가 상담(5~15만원) 적합", "verdict": "홀딩"}, {"cat": "이너뷰티", "sub": "일반식품", "item": "샐러드 젤리 6100", "search": "8,530", "comp": "0.25", "trend": "데이터랩 지수 7.47→2.08 급락 · 올영 판매 -73%(일 1.4개) → 자사 리스크 크고 B2B만 유효", "verdict": "홀딩"}, {"cat": "슈퍼푸드", "sub": "일반식품", "item": "삼백초 · 여주 효소", "search": "36,990 / 3,310", "comp": "0.57 / 3.77", "trend": "삼백초 지수 73→61 · 여주 효소 지수 1.35 정체 — 3주 연속 상승 확인 전까지 대기", "verdict": "홀딩"}, {"cat": "리스크군", "sub": "표시·여론", "item": "NMN · 상어간유", "search": "38,640 / 410", "comp": "1.35 / 2.68", "trend": "소비자원 NMN 20개 중 16개 부당광고 적발 · 상어간유 KBS 보도 이후 인수공통 여론 리스크", "verdict": "드랍"}], "p2Opinion": "12월 2주차 실측 기준 **액상 젖산마그네슘**(경쟁 0.10)과 **콘드로이친 2000**이 가장 확실한 주력 후보입니다. 반면 **샐러드 젤리**는 검색 유행이 꺾여 B2B 제안용으로만 돌리고, **NMN·상어간유**는 심의·여론 리스크로 신규 투입을 막는 것이 안전합니다.", "p2Footnote": "※ 출처: 2026-12-14 주간 건기식 시장조사 대시보드 v7.0 (네이버 데이터랩 주간·아이템스카우트·프로틴팩트 식약처 신고·한국소비자원 발표). 최신 주간 변동은 매주 월요일 08:30 자동 갱신됩니다."};
 const VERDICTS = ['진행(신속)', '진행(노멀)', '홀딩', '드랍'];
 const VCLS = { '진행(신속)': 'v-fast', '진행(노멀)': 'v-normal', '홀딩': 'v-hold', '드랍': 'v-drop' };
 const VSHORT = { '진행(신속)': '신속', '진행(노멀)': '노멀', '홀딩': '홀딩', '드랍': '드랍' };
@@ -524,7 +549,7 @@ const SEED = [
 ];
 
 let S = null;         // state
-let ui = { tab: '1', search: '', docMat: 'all', docCat: 'all', docQ: '', uploadCat: '견적서' };
+let ui = { tab: '1', search: '', docMat: 'all', docCat: 'all', docQ: '', uploadCat: '견적서', mktCat: 'all' };
 
 /* ================= 유틸 ================= */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1045,18 +1070,104 @@ function b2bPages(m) {
   </div></div>`;
 }
 
+/* ================= 탭5: 시장조사 카테고리 ================= */
+function render5() {
+  const v = $('#view5');
+  const cats = SPEC.marketCats || [];
+  const rows = (SPEC.marketRows || []).filter(r => {
+    if (ui.mktCat === 'all') return true;
+    if (ui.mktCat === '0') return r.cat.includes('관절');
+    if (ui.mktCat === '1') return r.cat.includes('혈행');
+    if (ui.mktCat === '2') return r.cat.includes('이너뷰티') || r.cat.includes('슈퍼푸드');
+    if (ui.mktCat === '3') return r.cat.includes('리스크');
+    return true;
+  });
+  const catHtml = cats.map((c, idx) => `
+    <article class="mcat-card ${esc(c.color)}${ui.mktCat === String(idx) ? ' on' : ''}" data-mcat="${idx}">
+      <span class="mtag">${esc(c.tag)}</span>
+      <h3>${esc(c.name)}</h3>
+      <div class="mr"><span>주력소재</span><b>${esc(c.pick)}</b></div>
+      <div class="mr"><span>실측지표</span>${esc(c.fact)}</div>
+      <div class="mr"><span>대응방향</span><b>${esc(c.action)}</b></div>
+    </article>`).join('');
+
+  const rowHtml = rows.map(r => {
+    const found = S.materials.find(m => r.item.includes(m.name) || m.name.includes(r.item.split(' ')[0]));
+    const actBtn = found
+      ? `<button class="btn" data-gom="${esc(found.id)}">#${pad2(found.no)} 열기</button>`
+      : `<button class="btn blue" data-addm="${esc(r.item)}" data-addcat="${esc(r.cat + ' · ' + r.sub)}">+ 소재 등록</button>`;
+    return `<tr>
+      <td style="text-align:center"><b>${esc(r.cat)}</b><br><span class="mut" style="font-size:11px">${esc(r.sub)}</span></td>
+      <td><b style="color:var(--navy)">${esc(r.item)}</b></td>
+      <td style="text-align:center"><b style="color:var(--blue)">${esc(r.search)}</b></td>
+      <td style="text-align:center"><b>${esc(r.comp)}</b></td>
+      <td>${esc(r.trend)}</td>
+      <td style="text-align:center"><span class="pill ${VCLS[r.verdict] || ''}">${esc(r.verdict)}</span></td>
+      <td style="text-align:center">${actBtn}</td>
+    </tr>`;
+  }).join('');
+
+  v.innerHTML = `
+    <div class="sect">
+      <h2>③ 4대 신제품 시장조사 카테고리 — 12월 2주차 실측(v7.0)</h2>
+      <span class="hint">카테고리 카드를 누르면 아래 표가 필터링됩니다 · 소재 버튼으로 바로 개발 보드에 연결하세요.</span>
+      <div class="grow">
+        <button class="btn${ui.mktCat === 'all' ? ' blue' : ''}" data-mcat="all">전체 보기</button>
+      </div>
+    </div>
+    <div class="mcat-grid">${catHtml}</div>
+    <div class="sect" style="margin-top:6px">
+      <h2>④ 카테고리별 핵심 소재 · 검색량 · 경쟁지수 · 판정표</h2>
+      <span class="hint">검색량·경쟁지수 = 아이템스카우트 · 경쟁 1.0↓ 저경쟁 우위</span>
+    </div>
+    <table class="mkt-tbl">
+      <thead><tr>
+        <th class="ctr" style="width:10%">카테고리</th>
+        <th style="width:17%">대표 소재</th>
+        <th class="ctr" style="width:9%">월 검색량</th>
+        <th class="ctr" style="width:8%">경쟁지수</th>
+        <th style="width:37%">시장 · PPL · 홈쇼핑 동향 (12월 2주)</th>
+        <th class="ctr" style="width:9%">진행 판정</th>
+        <th class="ctr" style="width:10%">보드 연동</th>
+      </tr></thead>
+      <tbody>${rowHtml}</tbody>
+    </table>
+    <div class="mkt-op"><b>써니 의견</b><p>${esc(SPEC.p2Opinion || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p></div>
+    <p class="mut" style="font-size:11px;margin:8px 2px 0">${esc(SPEC.p2Footnote || '')}</p>`;
+
+  $$('[data-mcat]', v).forEach(el => {
+    el.onclick = () => { ui.mktCat = (ui.mktCat === el.dataset.mcat && el.dataset.mcat !== 'all') ? 'all' : el.dataset.mcat; render5(); };
+  });
+  $$('[data-gom]', v).forEach(btn => {
+    btn.onclick = () => { S.current = btn.dataset.gom; save(); renderMatBar(); setTab('1'); };
+  });
+  $$('[data-addm]', v).forEach(btn => {
+    btn.onclick = () => {
+      const nextNo = S.materials.reduce((a, m) => Math.max(a, m.no), 0) + 1;
+      const m = newMaterial(nextNo);
+      m.name = btn.dataset.addm;
+      m.category = btn.dataset.addcat;
+      S.materials.push(m);
+      S.current = m.id;
+      save(); renderMatBar(); setTab('2');
+      toast('#' + pad2(nextNo) + ' ' + m.name + ' 소재를 등록했습니다');
+    };
+  });
+}
+
 /* ================= 탭 전환 / A4 맞춤 ================= */
 function setTab(t) {
   ui.tab = t;
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  ['1', '2', '3', '4'].forEach(x => { const v = $('#view' + x); if (v) v.hidden = x !== t; });
+  ['1', '2', '3', '4', '5'].forEach(x => { const v = $('#view' + x); if (v) v.hidden = x !== t; });
   renderActive();
 }
 function renderActive() {
   if (ui.tab === '1') render1();
   else if (ui.tab === '2') render2();
   else if (ui.tab === '3') render3();
-  else render4();
+  else if (ui.tab === '4') render4();
+  else render5();
 }
 function fitA4() {
   if (window.innerWidth <= 900) {
