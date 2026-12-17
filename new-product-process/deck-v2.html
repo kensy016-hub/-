@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더존케이 2027 신제품 개발 프로세스 v2 | 1장 요약</title>
+<style>
+  :root {
+    --navy:#14213d; --ink:#1e293b; --blue:#2563eb; --teal:#0891b2; --amber:#d97706;
+    --green:#16a34a; --red:#dc2626; --gray:#64748b; --mid:#475569; --line:#d8e0ec; --soft:#eef2f8;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:#e9edf4; }
+  body { font-family:'나눔고딕','NanumGothic','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+         color:var(--ink); -webkit-text-size-adjust:100%; }
+  .wrap { width:100%; display:flex; justify-content:center; }
+  .page { width:297mm; height:209.6mm; background:#fff; position:relative; display:flex; flex-direction:column;
+           box-shadow:0 6px 24px rgba(20,33,61,.18); overflow:hidden; }
+  /* ── 헤더 */
+  header { background:var(--navy); border-bottom:1.1mm solid var(--blue); padding:4.6mm 9mm 4.2mm;
+            position:relative; flex:0 0 auto; }
+  header .kicker { font-size:6.0pt; letter-spacing:.18em; font-weight:700; color:#8fa6c8; }
+  header h1 { margin:1.1mm 0 2.1mm; font-size:22.5pt; line-height:1.02; color:#fff; letter-spacing:-.02em; }
+  header .sub { font-size:7.3pt; color:#b9c6dc; line-height:1.3; max-width:205mm; }
+  header .brand { position:absolute; right:9mm; top:5.4mm; text-align:right; }
+  header .brand b { display:block; font-size:8.9pt; color:#fff; }
+  header .brand span { font-size:6.8pt; color:#9fb1ce; }
+  /* ── 섹션 */
+  .sec { padding:2.6mm 9mm 0; flex:0 0 auto; }
+  .sec.grow { flex:1 1 auto; display:flex; flex-direction:column; min-height:0; padding-bottom:0; }
+  .sechead { display:flex; align-items:center; gap:2mm; margin-bottom:2.0mm; }
+  .sechead .bar { width:1.0mm; height:4.0mm; background:var(--blue); border-radius:.4mm; }
+  .sechead h2 { margin:0; font-size:9.1pt; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+  .sechead .note { margin-left:auto; font-size:6.4pt; color:var(--gray); }
+  /* ── 카드 */
+  .flow { display:flex; align-items:stretch; height:35mm; }
+  .card { flex:1 1 0; min-width:0; border:.3mm solid var(--line); border-radius:1.7mm; background:#fff;
+           padding:2.0mm 2.2mm 1.8mm; display:flex; flex-direction:column; }
+  .card.gate { border:.35mm solid var(--navy); background:#f4f7fd; }
+  .card .head { flex:0 0 auto; }
+  .card .chip { display:inline-block; font-size:5.5pt; font-weight:700; color:var(--blue);
+                 background:#e4ecfa; border-radius:3mm; padding:.45mm 1.9mm .4mm; letter-spacing:.04em; }
+  .card.gate .chip { background:var(--navy); color:#fff; }
+  .card h3 { margin:1.5mm 0 0; font-size:8.4pt; line-height:1.18; color:var(--navy); letter-spacing:-.02em; }
+  .card .body { flex:1 1 auto; padding-top:1.6mm; }
+  .card .detail { margin:0; font-size:6.5pt; line-height:1.46; color:var(--mid); }
+  .card .meta { margin:1.0mm 0 0; font-size:5.6pt; line-height:1.35; color:var(--gray); }
+  .card .meta span { display:inline-block; width:7.2mm; color:var(--gray); }
+  .card .meta b { color:var(--navy); font-weight:700; }
+  .arrow { flex:0 0 1.5mm; display:flex; align-items:center; justify-content:center; font-size:4.8pt; color:#a9b8cf; }
+  /* ── Gate 정의 밴드 */
+  .gatedef { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2mm; margin-top:2.4mm; height:13.4mm; }
+  .gd { position:relative; border:.25mm solid #d5dff0; background:#f4f7fd; border-radius:.8mm;
+         padding:1.4mm 2.2mm 1.2mm 3.0mm; overflow:hidden; }
+  .gd::before { content:""; position:absolute; left:0; top:0; bottom:0; width:1.1mm; }
+  .gd.blue::before { background:var(--blue); } .gd.teal::before { background:var(--teal); }
+  .gd.amber::before { background:var(--amber); }
+  .gd .gt { font-size:6.9pt; line-height:1.2; }
+  .gd .gt b { color:var(--navy); }
+  .gd.blue .gt b { color:var(--blue); } .gd.teal .gt b { color:var(--teal); }
+  .gd.amber .gt b { color:var(--amber); }
+  .gd .gt i { font-style:normal; color:var(--gray); font-size:6.0pt; }
+  .gd .gl { font-size:6.1pt; line-height:1.36; color:var(--ink); }
+  .gd .gl span { display:inline-block; width:7mm; color:var(--gray); font-weight:700; font-size:5.9pt; }
+  /* ── 표 */
+  table.crit { width:100%; border-collapse:collapse; table-layout:fixed; flex:1 1 auto; }
+  table.crit th { background:var(--navy); color:#fff; font-size:6.8pt; font-weight:700; padding:1.5mm 1.8mm 1.4mm;
+                   text-align:left; border-right:.2mm solid #2b3a5c; }
+  table.crit th.ctr { text-align:center; }
+  table.crit td { border-bottom:.2mm solid var(--line); border-right:.2mm solid #e7ecf4; vertical-align:middle; padding:1.0mm 1.8mm; }
+  table.crit col.c1 { width:11.6%; } table.crit col.c2 { width:36.3%; }
+  table.crit col.c3 { width:24.4%; } table.crit col.c4 { width:6.2%; }
+  table.crit col.c5 { width:9.0%; } table.crit col.c6 { width:12.5%; }
+  table.crit tbody tr:nth-child(even) td { background:#f7f9fc; }
+  td.c-name { padding-left:1.4mm; }
+  td.c-name .no { float:left; width:3.2mm; font-size:8.4pt; font-weight:700; color:var(--blue); line-height:1.15; }
+  td.c-name b { display:block; font-size:7.2pt; color:var(--navy); line-height:1.22; }
+  td.c-name em { display:block; font-size:5.7pt; color:var(--gray); font-style:normal; line-height:1.28; margin-top:.2mm; }
+  ul.bul { margin:0; padding:0; list-style:none; }
+  ul.bul li { position:relative; padding-left:2.2mm; font-size:6.5pt; line-height:1.42; color:var(--ink); }
+  ul.bul li + li { margin-top:.4mm; }
+  ul.bul li::before { content:"•"; position:absolute; left:0; top:0; color:#94a3b8; }
+  ul.bul.num li::before { color:var(--blue); }
+  ul.bul b { font-weight:700; color:var(--navy); }
+  td.c-score { text-align:center; }
+  td.c-score b { display:block; font-size:9.6pt; color:var(--blue); line-height:1.0; }
+  td.c-score em { display:block; font-size:5.5pt; color:var(--gray); font-style:normal; margin-top:.3mm; }
+  td.c-verdict { text-align:center; padding:1.0mm .6mm; }
+  .pill { display:inline-block; font-size:6.4pt; font-weight:700; padding:.7mm 1.2mm .6mm; border-radius:1mm; white-space:nowrap; }
+  .v-fast { color:#15803d; background:#ecfdf3; border:.2mm solid #bbf7d0; }
+  .v-normal { color:#1d4ed8; background:#eff6ff; border:.2mm solid #bfdbfe; }
+  .v-hold { color:#b45309; background:#fff7ed; border:.2mm solid #fed7aa; }
+  .v-drop { color:#b91c1c; background:#fef2f2; border:.2mm solid #fecaca; }
+  td.c-gate { text-align:center; }
+  td.c-gate b { display:block; font-size:6.4pt; color:var(--blue); }
+  td.c-gate em { display:block; font-size:5.5pt; color:var(--gray); font-style:normal; margin-top:.4mm; }
+  tr.total td { background:#eaf0f9 !important; border-top:.3mm solid #c9d5e6; }
+  tr.total td.t-label { font-size:7.0pt; font-weight:700; color:var(--navy); text-align:center; }
+  tr.total td.t-desc { font-size:6.1pt; color:var(--ink); }
+  tr.total td.c-score b { font-size:8.8pt; }
+  /* ── 의견 / 각주 */
+  .opinion { margin:2.2mm 9mm 0; border:.25mm solid #c7d6ee; background:#f2f6fd; border-left:1.2mm solid var(--amber);
+              padding:1.4mm 2.4mm; display:flex; gap:2.4mm; align-items:flex-start; flex:0 0 auto; }
+  .opinion .lab { font-size:7.2pt; font-weight:700; color:var(--amber); white-space:nowrap; padding-top:.2mm; }
+  .opinion p { margin:0; font-size:6.2pt; line-height:1.4; color:var(--ink); }
+  .foot { padding:1.2mm 9mm 2.6mm; font-size:5.6pt; color:var(--gray); line-height:1.35; flex:0 0 auto; }
+  @page { size:A4 landscape; margin:0; }
+  @media print {
+    html, body { background:#fff; }
+    .wrap { padding:0 !important; height:auto !important; justify-content:center !important; }
+    .page { box-shadow:none; width:297mm; height:209.6mm; transform:none !important; }
+  }
+  /* 화면 전용 내려받기 */
+  .dl { position:fixed; right:14px; bottom:14px; display:flex; gap:6px; z-index:9; font-size:11.5px; }
+  .dl a { background:rgba(20,33,61,.92); color:#fff; text-decoration:none; padding:7px 12px;
+           border-radius:16px; box-shadow:0 2px 8px rgba(20,33,61,.25); }
+  .dl a:hover { background:#2563eb; }
+  @media print { .dl { display:none !important; } }
+  /* 모바일 */
+  @media screen and (max-width:900px) {
+    body { background:#fff; }
+    .wrap { display:block; padding:0 !important; height:auto !important; }
+    .page { width:auto; height:auto; box-shadow:none; transform:none !important; overflow:visible; }
+    header { padding:6mm 5mm 5mm; }
+    header .brand { position:static; text-align:left; margin-top:2.5mm; }
+    .sec { padding:4mm 5mm 0; }
+    .sechead { flex-wrap:wrap; gap:1.5mm; }
+    .sechead .note { margin-left:0; width:100%; }
+    .flow { height:auto; flex-direction:column; gap:2.4mm; }
+    .arrow { display:none; }
+    .card { padding:3mm; }
+    .card .detail { font-size:7.2pt; }
+    .card h3 { font-size:9pt; }
+    .card .meta { font-size:6.2pt; }
+    .card .meta span { width:11mm; }
+    .gatedef { grid-template-columns:1fr; height:auto; }
+    .gd .gt { font-size:7.6pt; } .gd .gl { font-size:6.8pt; }
+    .sec.grow { display:block; padding-bottom:0; }
+    table.crit, table.crit tbody, table.crit tr, table.crit td { display:block; }
+    table.crit colgroup, table.crit thead { display:none; }
+    table.crit tr { border-bottom:.3mm solid var(--line); padding:3mm 0; }
+    table.crit td { border:0; padding:0; }
+    table.crit tbody tr:nth-child(even) td { background:transparent; }
+    td.c-name { margin-bottom:2mm; }
+    td.c-name .no { float:none; display:inline-block; width:auto; margin-right:1.5mm; font-size:10pt; }
+    td.c-name > div { display:inline; }
+    td.c-name b { display:inline; font-size:9pt; }
+    td.c-name em { display:inline; margin-left:1.5mm; font-size:6.6pt; }
+    ul.bul li { font-size:7pt; line-height:1.5; padding-left:3mm; }
+    ul.bul li + li { margin-top:1mm; }
+    td.c-score, td.c-verdict, td.c-gate { display:inline-block; margin:1.4mm 2mm 0 0; text-align:left; }
+    td.c-score b, td.c-gate b { display:inline; }
+    td.c-score em, td.c-gate em { display:inline; margin-left:1mm; }
+    .opinion { margin:4mm 5mm 0; flex-direction:column; gap:1.5mm; }
+    .opinion p { font-size:7pt; }
+    .foot { padding:2.5mm 5mm 6mm; font-size:6.2pt; }
+  }
+</style>
+</head>
+<body>
+<div class="dl">
+  <a href="new_product_process_2027_v2.pdf" download>PDF (A4 가로)</a>
+  <a href="new_product_process_2027_v2.pptx" download>PPTX</a>
+  <a href="new_product_process_2027_v2.png" download>PNG</a>
+</div>
+<div class="wrap"><div class="page">
+  <header>
+    <div class="kicker">DOUZONE K &nbsp;|&nbsp; 2027 BUSINESS PLAN</div>
+    <h1>신제품 개발 프로세스</h1>
+    <div class="sub">주간 트렌드 발굴 → 3단 Gate(기획·품평·런칭 심의) → 채널 런칭 → 주간 성과 환류 · 아이디어부터 단종 판정까지 한 흐름</div>
+    <div class="brand"><b>2027 사업계획 보고</b><span>주식회사 더존케이 · 영업본부 / 영업기획팀</span></div>
+  </header>
+
+  <div class="sec">
+    <div class="sechead"><span class="bar"></span><h2>① 개발 프로세스 — 6단계 · 3 Gate</h2>
+      <span class="note">Gate를 통과한 건만 다음 단계로 (개발비 · 재고 리스크 차단)</span></div>
+    <div class="flow">
+      <article class="card">
+        <div class="head">
+          <span class="chip">STEP 1</span>
+          <h3>① 주간 트렌드·소싱 발굴</h3>
+        </div>
+        <div class="body">
+          <p class="detail">매주 월요일 네이버·쿠팡 키워드 ▲▼, TV·언론 PPL, 홈쇼핑·라방, SNS 숏폼 스캔해 후보 소재 10건 정리</p>
+          <p class="meta"><span>담당</span><b>영업기획</b></p>
+          <p class="meta"><span>산출물</span><b>주간 후보 리스트</b></p>
+        </div>
+      </article><div class="arrow">▶</div>
+      <article class="card gate">
+        <div class="head">
+          <span class="chip">GATE 1</span>
+          <h3>② 내부 상품기획 회의</h3>
+        </div>
+        <div class="body">
+          <p class="detail">카테고리(건기식·일반식품·슈퍼푸드)·제형·규격·목표 채널·가격대 확정, 개별인정 원료 유무 확인</p>
+          <p class="meta"><span>담당</span><b>영업본부 + 대표</b></p>
+          <p class="meta"><span>산출물</span><b>기획안 1P</b></p>
+        </div>
+      </article><div class="arrow">▶</div>
+      <article class="card">
+        <div class="head">
+          <span class="chip">STEP 3</span>
+          <h3>③ 원가·마진·ROAS 검증</h3>
+        </div>
+        <div class="body">
+          <p class="detail">OEM 원가·포장·물류 견적 → 원가율·공헌이익·BEP ROAS를 손익 시뮬레이터로 자동 검산</p>
+          <p class="meta"><span>담당</span><b>영업기획</b></p>
+          <p class="meta"><span>산출물</span><b>원가표 · 손익표</b></p>
+        </div>
+      </article><div class="arrow">▶</div>
+      <article class="card gate">
+        <div class="head">
+          <span class="chip">GATE 2</span>
+          <h3>④ 샘플·관능 품평회</h3>
+        </div>
+        <div class="body">
+          <p class="detail">제형·맛·포장 실물 평가, 표시·광고 심의, 인허가(고시형·개별인정) 최종 확인</p>
+          <p class="meta"><span>담당</span><b>품질 · 생산(공장)</b></p>
+          <p class="meta"><span>산출물</span><b>품평서 · 인허가 체크</b></p>
+        </div>
+      </article><div class="arrow">▶</div>
+      <article class="card gate">
+        <div class="head">
+          <span class="chip">GATE 3</span>
+          <h3>⑤ 최종 런칭 심의</h3>
+        </div>
+        <div class="body">
+          <p class="detail">초도 발주(MOQ)·채널 배정·출시가·프로모션 확정, 카톤·물류 기준 승인</p>
+          <p class="meta"><span>담당</span><b>대표 승인</b></p>
+          <p class="meta"><span>산출물</span><b>발주서 · 채널 배분표</b></p>
+        </div>
+      </article><div class="arrow">▶</div>
+      <article class="card">
+        <div class="head">
+          <span class="chip">STEP 6</span>
+          <h3>⑥ 채널 런칭 &amp; 주간 환류</h3>
+        </div>
+        <div class="body">
+          <p class="detail">쿠팡·네이버·홈쇼핑·라방·TM 동시 오픈 → 4주 ROAS 판정 후 리뉴얼 · 단종 결정</p>
+          <p class="meta"><span>담당</span><b>온라인팀</b></p>
+          <p class="meta"><span>산출물</span><b>주간 성과 리포트</b></p>
+        </div>
+      </article></div>
+    <div class="gatedef">
+      <div class="gd blue">
+        <div class="gt"><b>GATE 1 · 기획 통과</b><i>&nbsp;&nbsp;→ 미달 시 개발 착수 차단</i></div>
+        <div class="gl"><span>목표</span>카테고리·제형·규격·채널·가격대 확정</div>
+        <div class="gl"><span>통과</span>원가율 30%↓ · 트렌드 3주 연속 ▲ · 제형 확정</div>
+      </div>
+      <div class="gd teal">
+        <div class="gt"><b>GATE 2 · 개발·품질 통과</b><i>&nbsp;&nbsp;→ 미달 시 발주 보류</i></div>
+        <div class="gl"><span>목표</span>샘플·관능·포장·표시심의 확인</div>
+        <div class="gl"><span>통과</span>관능 3.5점↑ · 표시심의 완료 · 인허가 확보</div>
+      </div>
+      <div class="gd amber">
+        <div class="gt"><b>GATE 3 · 출시 승인</b><i>&nbsp;&nbsp;→ 미달 시 출시 연기</i></div>
+        <div class="gl"><span>목표</span>MOQ·채널·마진 최종 확정</div>
+        <div class="gl"><span>통과</span>마진율 25%↑ · MOQ 확보 · 채널 배분표 승인</div>
+      </div></div>
+  </div>
+
+  <div class="sec grow">
+    <div class="sechead"><span class="bar"></span><h2>② 6대 핵심 관리 기준 — Gate 판정에 쓰는 숫자와 규칙</h2>
+      <span class="note">수치는 제안 기준값 · 항목 점수 100점 만점으로 판정</span></div>
+    <table class="crit">
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+      <thead><tr><th class="ctr">관리 기준</th><th class="">판단 기준 — 무엇을 보고 결정하나</th><th class="">기준선 · 수치 (안)</th><th class="ctr">점수 (100)</th><th class="ctr">진행 판정</th><th class="ctr">담당 · Gate</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c-name"><span class="no">1</span><div><b>카테고리 명확화</b><em>식품유형 먼저 확정</em></div></td>
+          <td class="c-body"><ul class="bul"><li>건기식 고시형: 기능성 표시 가능 / 개별인정형: 원료 확보 후 3~6개월</li><li>일반식품(액상·젤리·분말): 기능성 표시 불가 → 카피 별도 검토</li><li>슈퍼푸드·원물: 원산지·함량 중심, 일반식품으로 유통</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>개별인정 없으면 <b>고시형·일반식품 선출시</b></li><li>27년 신규 6~8종 중 <b>건기식 60% 이상</b></li><li>표시·광고 심의는 <b>출시 3주 전</b> 착수</li></ul></td>
+          <td class="c-score"><b>18</b><em>/ 20점</em></td>
+          <td class="c-verdict"><span class="pill v-fast">진행(신속)</span></td>
+          <td class="c-gate"><b>Gate 1</b><em>영업기획 · 품질</em></td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="no">2</span><div><b>제품 제형 표준</b><em>타깃 · 편의로 선택</em></div></td>
+          <td class="c-body"><ul class="bul"><li>젤리(스틱·파우치)=맛·휴대 / 정제=가격·대량 / 캡슐=기능성</li><li>액상(바이알·파우치)=흡수·프리미엄 / 분말(스틱)=단백질·식이섬유</li><li>같은 소재라도 제형을 바꿔 채널을 나눠 먹는 2트랙 전략</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>리드타임(안) 젤리·정제·분말 <b>2~3개월</b></li><li>캡슐 <b>2~4개월</b> / 액상 <b>3~4개월</b> (금형 포함)</li><li>신규 제형은 <b>연 1개</b>까지만 시험</li></ul></td>
+          <td class="c-score"><b>13</b><em>/ 15점</em></td>
+          <td class="c-verdict"><span class="pill v-fast">진행(신속)</span></td>
+          <td class="c-gate"><b>Gate 1 · 2</b><em>생산(공장)</em></td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="no">3</span><div><b>규격 · 입수 관리</b><em>채널별 표준 입수</em></div></td>
+          <td class="c-body"><ul class="bul"><li>체험·라방 14포(1~2주) / 1개월 30포·60정 / 3개월 90포·180정</li><li>1일 섭취량·단위중량을 라벨 기준으로 고정 (예: 2g × 30포)</li><li>카톤은 MOQ 단위로 키즈빅 20입 / PS80 50입 / 마그네슘 20입</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>MOQ(안) 젤리·스틱 <b>3,000~5,000</b> / 정제 <b>5,000병</b></li><li>액상 <b>2,000박스</b>, 초도는 1.5개월 판매량</li><li>카톤은 <b>20 · 50입</b> 두 가지로 통일</li></ul></td>
+          <td class="c-score"><b>11</b><em>/ 15점</em></td>
+          <td class="c-verdict"><span class="pill v-normal">진행(노멀)</span></td>
+          <td class="c-gate"><b>Gate 1 · 3</b><em>생산 · 물류</em></td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="no">4</span><div><b>주간 시장트렌드</b><em>Up / Down 주단위 연동</em></div></td>
+          <td class="c-body"><ul class="bul"><li>매주 월요일: 네이버 데이터랩·쿠팡 키워드 전주 대비 ▲▼ 지수</li><li>TV·언론 PPL, 홈쇼핑·라방 편성, SNS·숏폼 바이럴을 같은 표에 병기</li><li>3주 연속 ▲ → Gate 1 상정 / 2주 연속 ▼ → 개발 보류</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>12월 2주 ▲ <b>뮤코다당·콘드로이친, 액상 젖산마그네슘</b></li><li>▼ <b>일반 효소 · 삼백초</b> (데이터랩 지수 하락)</li><li>경쟁지수 낮고 검색량 큰 소재 우선</li></ul></td>
+          <td class="c-score"><b>17</b><em>/ 20점</em></td>
+          <td class="c-verdict"><span class="pill v-fast">진행(신속)</span></td>
+          <td class="c-gate"><b>상시</b><em>영업기획</em></td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="no">5</span><div><b>원가 · 마진 Gate</b><em>통과 건만 개발</em></div></td>
+          <td class="c-body"><ul class="bul"><li>목표 원가율: 건기식 30% 이하 / 일반식품 25~30% (부자재 포함)</li><li>공헌이익률 25% 이상 — 채널수수료·물류·광고비 반영 후</li><li>1~4번 손익 시뮬레이터로 BEP ROAS·목표 ROAS 자동 검산</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>BEP ROAS 쿠팡 <b>220%</b> (판매가·원가별 자동 계산)</li><li>목표 ROAS 쿠팡 <b>350</b> / 네이버 <b>400</b> / 이베이 <b>300%</b></li><li>300% 미달 채널은 <b>광고 일시정지 후 재설계</b></li></ul></td>
+          <td class="c-score"><b>12</b><em>/ 20점</em></td>
+          <td class="c-verdict"><span class="pill v-hold">홀딩</span></td>
+          <td class="c-gate"><b>Gate 1 · 3</b><em>영업기획</em></td>
+        </tr>
+        <tr>
+          <td class="c-name"><span class="no">6</span><div><b>운영채널 매칭</b><em>채널별 가격대 · 제형</em></div></td>
+          <td class="c-body"><ul class="bul"><li>쿠팡(2P 로켓·3P): 9,900~19,900원 대중 제형, 리뷰·광고 효율 중심</li><li>네이버: 19,900~29,900원 콘텐츠형 / 홈쇼핑·라방: 3~5박스 구성</li><li>TM·도매: 1개월 5만~15만원 고가, 상담 스크립트·주의문구 필수</li></ul></td>
+          <td class="c-num"><ul class="bul num"><li>27년 채널 비중 쿠팡 <b>90.7%</b> / 네이버 <b>4.5%</b></li><li>이베이 <b>3.4%</b> / 기타·SNS <b>0.8%</b></li><li>신제품은 <b>쿠팡 → 네이버 → 라방</b> 순 확장</li></ul></td>
+          <td class="c-score"><b>8</b><em>/ 10점</em></td>
+          <td class="c-verdict"><span class="pill v-normal">진행(노멀)</span></td>
+          <td class="c-gate"><b>Gate 3</b><em>온라인팀</em></td>
+        </tr>
+        <tr class="total">
+          <td class="t-label">합계</td>
+          <td class="t-desc" colspan="2">배점 합계 100점 · 총점 79점 (79%) &nbsp;—&nbsp;
+            85%↑ 진행(신속) / 70~84% 진행(노멀) / 55~69% 홀딩 / 55%↓ 드랍</td>
+          <td class="c-score"><b>79</b></td>
+          <td class="c-verdict"><span class="pill v-normal">진행(노멀)</span></td>
+          <td class="c-gate"><b>종합 판정</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="opinion"><span class="lab">써니 의견</span><p>27년 신규는 6~8종으로 좁히고, 3주 연속 ▲ 소재만 Gate 1에 올리십시오. 26년 하반기처럼 광고 효율이 떨어질 때 SKU가 늘면 재고와 광고비가 같이 묶입니다. 제형은 젤리·액상으로 승부하고, 캡슐·정제는 TM·B2B 고가 채널에 배분하는 편이 안전합니다.</p></div>
+  <div class="foot">※ 점수 = 항목 배점(20·15·15·20·20·10 = 100점) × 달성도. 판정 규칙 85%↑ 진행(신속) / 70~84% 진행(노멀) / 55~69% 홀딩 / 55%↓ 드랍. 원가율·MOQ·리드타임은 기존 발주 이력과 27년 계획 기준 제안값이며 확정은 Gate 1·3에서, 수치는 1~4번 손익 시뮬레이터로 재검산합니다.</div>
+</div></div>
+<script>
+(function fit(){
+  var page=document.querySelector('.page'), wrap=document.querySelector('.wrap');
+  function run(){
+    if(window.innerWidth<=900){ page.style.transform=''; wrap.style.height=''; wrap.style.justifyContent=''; wrap.style.paddingLeft=''; return; }
+    var s=Math.min(1, (window.innerWidth-16)/(page.offsetWidth||1123));
+    if(s<1){ page.style.transform='scale('+s+')'; page.style.transformOrigin='top left';
+      wrap.style.height=(page.offsetHeight*s+16)+'px'; wrap.style.justifyContent='flex-start'; wrap.style.paddingLeft='8px'; }
+    else { page.style.transform=''; wrap.style.height=''; wrap.style.paddingLeft=''; wrap.style.justifyContent='center'; }
+  }
+  run(); window.addEventListener('resize', run);
+})();
+</script>
+</body>
+</html>
