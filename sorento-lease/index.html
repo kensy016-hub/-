@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장기렌트 비교 대시보드 — 라온젠 법인 · 2027년 6월 인도 기준</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='45' font-size='32' font-family='sans-serif' text-anchor='middle'%3E%F0%9F%9A%99%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#14213d;--navy2:#1b2e52;--ink:#1e293b;--blue:#2563eb;--blue-d:#1d4ed8;
+  --teal:#0891b2;--amber:#d97706;--green:#16a34a;--red:#dc2626;--violet:#7c3aed;
+  --gray:#64748b;--mid:#475569;--line:#dbe3ee;--line2:#e7ecf4;--soft:#f4f7fd;--bg:#eef2f7;
+  --r:12px;--sh:0 1px 2px rgba(20,33,61,.06),0 8px 22px rgba(20,33,61,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Noto Sans KR','Noto Sans CJK KR','맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;font-size:13.5px;line-height:1.5;
+  font-variant-numeric:tabular-nums;overflow-x:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+select,input{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── 상단 바 */
+.topbar{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(20,33,61,.22)}
+.topbar .row{display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.brand b{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand .ver{font-size:10.5px;color:#9fb1ce;border:1px solid #3b4d70;border-radius:20px;padding:1px 7px}
+.tabs{display:flex;gap:3px;margin-left:auto;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:transparent;border:0;color:#b9c6dc;padding:8px 11px;border-radius:8px;white-space:nowrap;font-size:12px;font-weight:700}
+.tabs button:hover{background:#22304f;color:#fff}
+.tabs button.on{background:#fff;color:var(--navy)}
+
+main{max-width:1340px;margin:0 auto;padding:18px 16px 70px}
+section{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── 공통 */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:16px 18px}
+h2{font-size:17px;margin:26px 0 10px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2:first-child{margin-top:4px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+  background:var(--navy);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+h3{font-size:13.5px;margin:14px 0 8px;color:var(--navy)}
+.sub{color:var(--gray);font-size:11.5px;line-height:1.55}
+.lead{font-size:13px;color:var(--mid);margin:0 0 12px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 8px;border:1px solid;line-height:1.5;white-space:nowrap}
+.b-done{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.b-wait{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.b-info{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.b-red{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.b-gray{background:#f8fafc;border-color:#e2e8f0;color:#475569}
+.b-9{background:#ecfeff;border-color:#a5f3fc;color:#0e7490}
+
+/* 결론 배너 */
+.concl{background:linear-gradient(135deg,#14213d,#20365e 70%,#1d4ed8);color:#fff;border-radius:14px;
+  padding:18px 20px;box-shadow:0 10px 28px rgba(20,33,61,.24);margin-bottom:6px}
+.concl .k{font-size:11px;font-weight:800;letter-spacing:.09em;color:#93b4f0;margin-bottom:7px}
+.concl p{margin:0;font-size:15px;font-weight:700;line-height:1.55;letter-spacing:-.01em}
+.concl .mini{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#c7d6ee}
+.concl .mini b{color:#fff;font-size:12.5px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:12px 0 4px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--sh)}
+.kpi .t{font-size:11px;color:var(--gray);font-weight:700;margin-bottom:5px}
+.kpi .v{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.kpi .v small{font-size:11.5px;font-weight:700;color:var(--gray)}
+.kpi .d{font-size:10.5px;color:var(--gray);margin-top:4px}
+.kpi.hi{border-color:#bfdbfe;background:linear-gradient(180deg,#f5f9ff,#fff)}
+.kpi.hi .v{color:var(--blue-d)}
+.kpi.ok .v{color:var(--green)}
+
+/* 표 */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.scroll-hint{font-size:10.5px;color:var(--gray);margin:6px 0 0;display:none}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;font-size:12.5px}
+th{background:#f7f9fc;color:var(--mid);font-size:11px;font-weight:800;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid var(--line)}
+th:first-child{background:#f7f9fc;z-index:4}
+tbody tr:hover td{background:#fbfdff}
+tbody tr:hover td:first-child{background:#f4f9ff}
+tr.best td{background:#f0fdf4}
+tr.best td:first-child{background:#eafaf0}
+.cmp1 th,.cmp1 td{text-align:center}
+.cmp1 th:first-child,.cmp1 td:first-child{text-align:left}
+.cmp1 td:nth-child(4){font-weight:700}
+.cname{font-weight:700;color:var(--navy)}
+.cname small{display:block;font-weight:600;color:var(--gray);font-size:11px}
+.two{display:block;font-size:10.5px;color:var(--gray);font-weight:600;margin-top:1px}
+.tot{font-weight:800;color:var(--navy)}
+.pos{color:var(--green);font-weight:700}
+.neg{color:var(--red);font-weight:700}
+.dim{color:#94a3b8}
+.foot{font-size:11px;color:var(--gray);line-height:1.7;margin-top:10px}
+.foot b{color:var(--mid)}
+
+/* 컨트롤 */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;box-shadow:var(--sh);margin-bottom:10px}
+.ctrl .grp{display:flex;align-items:center;gap:6px}
+.ctrl .lbl{font-size:10.5px;font-weight:800;color:var(--gray);letter-spacing:.03em}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f8fafc}
+.seg button{border:0;background:transparent;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--mid);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg.blue button.on{background:var(--blue)}
+select{border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:#fff;font-size:11.5px;font-weight:700;color:var(--mid)}
+
+/* TOP3 */
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(276px,1fr));gap:12px}
+.t3{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.t3::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.t3.a2::before{background:var(--teal)}.t3.a3::before{background:var(--amber)}
+.t3 .rk{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.t3 .rk i{font-style:normal;width:20px;height:20px;border-radius:6px;background:#eff6ff;color:var(--blue-d);
+  font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.t3.a2 .rk i{background:#ecfeff;color:#0e7490}.t3.a3 .rk i{background:#fffbeb;color:#b45309}
+.t3 .rk strong{font-size:13.5px;color:var(--navy);letter-spacing:-.01em}
+.t3 .price{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin:4px 0 2px}
+.t3 .price small{font-size:11px;font-weight:700;color:var(--gray);letter-spacing:0}
+.t3 ul{margin:8px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--mid);line-height:1.65}
+.t3 ul li{padding-left:12px;position:relative}
+.t3 ul li::before{content:'·';position:absolute;left:3px;color:#94a3b8;font-weight:800}
+.t3 .note{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;color:var(--gray)}
+
+/* 보증금 카드 */
+.depgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(242px,1fr));gap:10px}
+.dep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--sh)}
+.dep .h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:7px}
+.dep .h b{font-size:12.5px;color:var(--navy);letter-spacing:-.01em}
+.dep .h b small{display:block;font-size:10.5px;color:var(--gray);font-weight:600}
+.dep .yield{font-size:15px;font-weight:800;color:var(--green);white-space:nowrap}
+.dep .yield small{font-size:10px;color:var(--gray);font-weight:700;display:block;text-align:right}
+.dep .bars{margin:6px 0 8px}
+.dep .brow{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gray);margin-bottom:3px}
+.dep .brow .lab{width:38px;flex:0 0 auto;font-weight:700}
+.dep .brow .track{flex:1 1 auto;height:9px;background:#eef2f7;border-radius:5px;overflow:hidden}
+.dep .brow .fill{height:100%;border-radius:5px}
+.dep .brow .fill.g0{background:#cbd5e1}
+.dep .brow .fill.g1{background:linear-gradient(90deg,#2563eb,#0891b2)}
+.dep .brow .val{width:60px;flex:0 0 auto;text-align:right;font-weight:700;color:var(--mid)}
+.dep .m{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);border-top:1px dashed var(--line);padding-top:7px}
+.dep .m b{color:var(--navy)}
+
+/* 스택 바 */
+.stack{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.srow{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line2)}
+.srow:last-child{border-bottom:0}
+.srow .nm{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.35}
+.srow .nm small{display:block;font-size:10px;color:var(--gray);font-weight:600}
+.sbar{position:relative;height:20px;background:#f1f5f9;border-radius:5px;overflow:hidden;display:flex}
+.sbar span{height:100%;display:block}
+.s-rent{background:#14213d}.s-vat{background:#94a3b8}.s-fuel{background:#0891b2}.s-cons{background:#f59e0b}.s-fam{background:#7c3aed}
+.sbar .mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#dc2626;box-shadow:0 0 0 1px #fff}
+.srow .sum{text-align:right;font-size:12.5px;font-weight:800;color:var(--navy)}
+.srow .sum small{display:block;font-size:10px;color:var(--gray);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:10.5px;color:var(--mid)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* 체크리스트 */
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.chk .card{padding:14px 16px}
+.chk .card h3{margin-top:0}
+ul.li{margin:0;padding:0;list-style:none;font-size:12px;color:var(--mid);line-height:1.7}
+ul.li li{padding-left:16px;position:relative;margin-bottom:5px}
+ul.li li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:800;font-size:11px}
+ul.li.warn li::before{content:'!';color:var(--amber)}
+ul.li.x li::before{content:'✕';color:var(--red)}
+
+/* 프로모션 */
+.promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.pr{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:11px;padding:12px 14px;box-shadow:var(--sh)}
+.pr > b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:3px}
+.pr span{font-size:11.5px;color:var(--mid)}
+.pr .tag{font-size:10px;font-weight:800;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:20px;padding:1px 7px;display:inline-block;margin-top:6px}
+
+/* 타임라인 */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tli{position:relative;padding:0 0 16px 0}
+.tli:last-child{padding-bottom:0}
+.tli::before{content:'';position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--line)}
+.tli.now::before{border-color:var(--blue);box-shadow:0 0 0 4px #dbeafe}
+.tli.done::before{border-color:var(--green);background:var(--green)}
+.tli .when{font-size:11px;font-weight:800;color:var(--blue-d);letter-spacing:.01em}
+.tli .what{font-size:12.5px;font-weight:700;color:var(--navy);margin:2px 0 2px}
+.tli .desc{font-size:11.5px;color:var(--gray)}
+
+/* 출처 */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:10px}
+.lk{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh);color:inherit}
+.lk:hover{border-color:#bfdbfe;text-decoration:none;box-shadow:0 4px 16px rgba(37,99,235,.12)}
+.lk b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:2px}
+.lk .tel{font-size:14px;font-weight:800;color:var(--blue-d);letter-spacing:.01em}
+.lk .url{font-size:10.5px;color:var(--gray);word-break:break-all;margin-top:3px}
+.lk .role{font-size:10.5px;color:var(--mid);margin-top:4px}
+
+/* 의견 */
+.op{display:grid;gap:10px}
+.op .o{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;box-shadow:var(--sh);display:flex;gap:11px}
+.op .o .n{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.op .o .c > b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:3px}
+.op .o .c p{margin:0;font-size:12px;color:var(--mid);line-height:1.6}
+
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 16px;font-size:12px;color:#78350f;line-height:1.65}
+.warnbox b{color:#92400e}
+.note-box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:11.5px;color:var(--mid);line-height:1.7}
+
+@media(max-width:860px){
+  body{font-size:13px}
+  .topbar .row{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 10px 0}
+  .brand{padding-bottom:7px}
+  .tabs{margin-left:0;padding-bottom:7px;gap:2px}
+  .tabs button{padding:7px 9px;font-size:11.5px}
+  main{padding:12px 10px 60px}
+  h2{font-size:15.5px;margin:20px 0 9px}
+  .pad{padding:13px 13px}
+  .concl{padding:15px 16px}
+  .concl p{font-size:13.5px}
+  .kpi .v{font-size:17px}
+  .scroll-hint{display:block}
+  .srow{grid-template-columns:1fr auto;grid-template-areas:"nm sum" "bar bar";gap:4px 8px;padding:8px 0}
+  .srow .nm{grid-area:nm;font-size:11px}
+  .srow .sum{grid-area:sum;font-size:12px}
+  .srow .sbar{grid-area:bar;width:100%!important;height:22px;margin-top:3px}
+  .t3 .price{font-size:20px}
+  .dep .brow .val{width:54px;font-size:9.5px}
+}
+@media(max-width:430px){
+  .brand b{font-size:13.5px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  .topbar{position:static}.tabs{display:none}
+  body{background:#fff}section{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="row">
+    <div class="brand">🚙 <b>장기렌트 비교 대시보드</b><span class="ver">2026-12-18 · 주식회사 라온젠 법인</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="sum" class="on">한눈 요약</button>
+      <button data-tab="cmp">전체 비교</button>
+      <button data-tab="cost">경비 분리</button>
+      <button data-tab="tax">법인·일정</button>
+      <button data-tab="etc">의견·출처</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════ 1. 한눈 요약 ══════════════════ -->
+<section id="p-sum">
+
+  <div class="concl">
+    <div class="k">결론</div>
+    <p>2027년 6월 인도 기준, 기존 쏘렌토(월 697,400원)에서 <b>2027 쏘렌토 HEV 프레스티지</b>(보증금 30% · 월 453,900원)로 바꾸면 렌트료만 <b>월 24만 3,500원</b>, 유류비까지 넣으면 <b>월 33만원 안팎</b>이 줄어듭니다. 4년 누적 1,169만~1,596만 원.</p>
+    <div class="mini">
+      <span>기존 만기 <b>2027-06-26</b> · <b id="dday">D-190</b></span>
+      <span>자동 재견적 알림 <b>2027-02-26(금) 09:00</b> 등록됨 · <b id="dday2">D-70</b></span>
+      <span>가격 기준일 <b>2026-12-02</b>(카카야 특판가)</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="t">기존 계약 월 렌트료</div><div class="v">697,400<small>원</small></div><div class="d">130호2836 · 보증금 1,000만 · 연 2만km</div></div>
+    <div class="kpi hi"><div class="t">신형 2027 쏘렌토 HEV</div><div class="v">453,900<small>원</small></div><div class="d">프레스티지 5인승 · 보증금 30%(1,219만)</div></div>
+    <div class="kpi ok"><div class="t">4년 누적 절감(렌트료만)</div><div class="v">1,169<small>만원</small></div><div class="d">월 243,500원 × 48개월 = 11,688,000원</div></div>
+    <div class="kpi"><div class="t">법인 실질 최저(부가세 공제 후)</div><div class="v">434,000<small>원</small></div><div class="d">카니발 9인승 가솔린 477,400 − 43,400</div></div>
+  </div>
+
+  <h2><span class="no">1</span>기존 계약 vs 신형 2027 쏘렌토 HEV</h2>
+  <div class="tbl-wrap">
+    <table class="cmp1" style="min-width:620px">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>기존 계약 <span class="dim">(130호2836)</span></th>
+          <th>신형 2027 쏘렌토 HEV <span class="dim">(프레스티지 5인승)</span></th>
+          <th>차이</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="cname">차량 / 트림</td><td>쏘렌토 2.5 가솔린 <b>시그니처</b></td><td>쏘렌토 1.6 터보 HEV <b>프레스티지</b></td><td class="dim">트림 한 단계 아래</td></tr>
+        <tr><td class="cname">인승 / 연료</td><td>6인승 / 가솔린</td><td>5인승 / 하이브리드</td><td class="dim">6인승 시그니처 = 51~53만 원대</td></tr>
+        <tr><td class="cname">계약 기간</td><td>2023-06-27 ~ 2027-06-26 (48개월)</td><td>2027-06 인도 ~ 2031-06 (48개월 가정)</td><td class="dim">동일 48개월</td></tr>
+        <tr><td class="cname">보증금</td><td>1,000만 원</td><td>1,219만 원 <span class="two">차량가 4,063만의 30%</span></td><td class="dim">+219만</td></tr>
+        <tr><td class="cname">약정거리</td><td>연 2만 km</td><td>연 1만 km <span class="two">2만km 교차확인 488,410원(무보증)</span></td><td class="dim">주행거리 영향 미미</td></tr>
+        <tr><td class="cname">월 렌트료</td><td><b>697,400</b>원</td><td><b>453,900</b>원</td><td class="pos">−243,500 (−34.9%)</td></tr>
+        <tr><td class="cname">48개월 렌트료 합계</td><td>33,475,200원</td><td>21,787,200원</td><td class="pos">−11,688,000원</td></tr>
+        <tr><td class="cname">월 유류비 <span class="two">연 2만km 동일 환산</span></td><td>약 286,000원</td><td>약 197,000원</td><td class="pos">−89,000원</td></tr>
+        <tr><td class="cname">월 총부담 <span class="two">렌트료 + 유류비(2만km)</span></td><td>약 983,400원</td><td>약 650,900원</td><td class="pos">−332,500원 (−33.8%)</td></tr>
+        <tr><td class="cname">4년 총부담 <span class="two">렌트료 + 유류비</span></td><td>약 4,720만 원</td><td>약 3,124만 원</td><td class="pos">−약 1,596만 원</td></tr>
+        <tr><td class="cname">잔가 <span class="two">만기 인수 시</span></td><td class="dim">계약서 확인 필요</td><td>차량가의 69% (약 2,803만 원)</td><td class="dim">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">→ 표를 옆으로 넘겨서 보세요</p>
+  <p class="foot">
+    <b>읽는 법</b> · 신형 견적은 2026-12-02 카카야 특판가(48개월·연 1만km·보증금 30%)이고, 기존 계약은 대표님이 확인해 주신 조건(보증금 1,000만·연 2만km·월 697,400원)입니다.
+    주행거리 조건이 달라 <b>유류비는 기존과 같은 연 2만km로 환산</b>해 비교했습니다(카카야 1만km 값 × 2). 렌트료는 1만km·2만km 차이가 거의 없어(488,300 vs 488,410) 그대로 비교했습니다.
+    신형 HEV 시그니처 <b>6인승</b>은 프레스티지 5인승(453,900원)에 트림·시트 상승분을 얹은 <b>51~53만 원대 추정</b>이며 실제 견적은 2027-04에 다시 뽑아야 합니다.
+  </p>
+
+  <h2><span class="no">2</span>추천 TOP 3</h2>
+  <div class="top3">
+    <div class="t3 a1">
+      <div class="rk"><i>1</i><strong>2027 쏘렌토 하이브리드</strong></div>
+      <div class="price">453,900<small>원 / 월 (프레스티지 5인승 · 보증금 30%)</small></div>
+      <ul>
+        <li>시그니처 <b>6인승</b>은 월 <b>51~53만 원대 추정</b> — 지금 타는 6인승 구성 유지 가능</li>
+        <li>가솔린 대비 유류비 <b>월 44,500원 절감</b>(98,500 vs 143,000) → HEV가 총부담에서 유리</li>
+        <li>잔가 69%로 높아 만기 인수·재계약 모두 편함</li>
+        <li>2027년형은 <b>연식변경</b> — 100W C타입 USB 신규, HEV 시그니처·X-Line 19인치 휠 기본</li>
+        <li>풀체인지 <b>MQ5는 2028년 생산</b> 계획 → 2027년 6월 인도분이 최신 연식</li>
+      </ul>
+      <div class="note">부가세 공제 없음(5인승 승용) · 손금한도 연 800만 원 이내라 전액 비용 인정</div>
+    </div>
+    <div class="t3 a2">
+      <div class="rk"><i>2</i><strong>카니발 9인승</strong></div>
+      <div class="price">434,000<small>원 / 실질 (가솔린 · 부가세 공제 후)</small></div>
+      <ul>
+        <li>가솔린 477,400원 → 부가세 43,400원 공제 → <b>실질 434,000원</b></li>
+        <li>HEV 490,300원 → <b>실질 445,700원</b> (유류비까지 넣으면 더 유리)</li>
+        <li>9인승 = 승합차 → <b>부가세 공제 + 업무용승용차 손금한도(연 800만) 미적용</b></li>
+        <li>3열까지 있어 5인 가족 + 장인·장모 동승, 짐 여유</li>
+        <li>잔가 65~70%로 인수 부담 낮음</li>
+      </ul>
+      <div class="note">전장 5,155mm 주차 부담 · 출고 7·9인승 1.5개월 → 5월 발주 필수</div>
+    </div>
+    <div class="t3 a3">
+      <div class="rk"><i>3</i><strong>기아 EV5 에어</strong></div>
+      <div class="price">391,100<small>원 / 월 (롱레인지 · 보증금 30%)</small></div>
+      <ul>
+        <li>스탠다드 <b>408,000원</b> / 롱레인지 <b>391,100원</b> — 월 렌트료 자체가 최저</li>
+        <li>충전비 월 2~3만 원 → <b>모든 경비 합쳐도 월 44만 원대</b>, 전 차종 중 최저</li>
+        <li>보증금 효과가 가장 큼(롱레인지 월 95,700원 인하 · 연 7.9%)</li>
+        <li>보증금 30% 기준 <b>1,311만~1,444만 원</b> — 요청 범위 그대로</li>
+        <li>잔가 59%로 낮아 만기 인수는 불리</li>
+      </ul>
+      <div class="note">집·사무실 충전 환경 필수 · 장거리·겨울 주행 제약 · 부가세 공제 없음</div>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:12px">
+    <b>참고 — 2027년형 연식변경 업그레이드 포인트</b> (기아 2026-08-27 출시 'The 2027 쏘렌토')
+    · 1열 콘솔·시트백 측면 <b>100W C타입 USB</b> 신규 적용
+    · <b>HEV 시그니처·X-Line에 19인치 휠 기본</b>
+    · 신규 외장색 <b>블랙 제이드 그린</b>(정글 그린 대체), 헤드램프·그릴·리어램프·범퍼 라인 다듬음
+    · X-Line 다크 건메탈 포인트
+    · <b>2.2 디젤 단종</b>
+    · 가격: 가솔린 3,641만~4,341만 / HEV 2WD 세제혜택 후 3,963만~4,670만.
+    <br><b>풀체인지 MQ5</b> — 2026-10-26 기아 노사 고용안정위원회 합의로 <b>화성1공장 2028년 생산</b> 보도. 다만 <b>기아 공식 출시일은 아직 발표되지 않았습니다</b>(2026-12-07 기준 확인). 2027년형이 한 세대 더 현역이므로, 2027-06 인도 차량이 곧바로 구형이 될 위험은 낮습니다.
+  </div>
+
+</section>
+
+<!-- ══════════════════ 2. 전체 비교 ══════════════════ -->
+<section id="p-cmp" hidden>
+
+  <h2><span class="no">1</span>국산·수입 RV 전체 비교 <span class="sub">48개월 · 연 1만km · 부가세·보험·자동차세 포함 렌트료</span></h2>
+
+  <div class="ctrl">
+    <div class="grp"><span class="lbl">구분</span>
+      <div class="seg" id="segGrp">
+        <button data-grp="국산" class="on">국산 14</button>
+        <button data-grp="수입">수입 SUV 8</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">연료</span>
+      <div class="seg" id="segFuel">
+        <button data-fuel="전체" class="on">전체</button>
+        <button data-fuel="가솔린">가솔린</button>
+        <button data-fuel="HEV">HEV</button>
+        <button data-fuel="전기">전기</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">기준</span>
+      <div class="seg blue" id="segDep">
+        <button data-dep="30" class="on">보증금 30%</button>
+        <button data-dep="0">무보증</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">정렬</span>
+      <select id="sortSel">
+        <option value="m">기준 월 렌트료 낮은 순</option>
+        <option value="m0">무보증 월 낮은 순</option>
+        <option value="tot">48개월 합계 낮은 순</option>
+        <option value="res">잔가 높은 순</option>
+        <option value="price">차량가 낮은 순</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table id="cmpTbl">
+      <thead>
+        <tr>
+          <th>차종 / 트림</th>
+          <th>인승</th>
+          <th>연료</th>
+          <th>차량가</th>
+          <th>무보증 월</th>
+          <th>보증금(30%)</th>
+          <th>보증금 적용 월</th>
+          <th>48개월 합계</th>
+          <th>잔가</th>
+          <th>월 유류·충전비</th>
+          <th>연료비 포함 월</th>
+        </tr>
+      </thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">→ 표를 옆으로 넘겨서 보세요</p>
+  <p class="foot" id="cmpFoot"></p>
+
+  <h2><span class="no">2</span>보증금 1,000만~1,500만 원 예치 효과 <span class="sub">무보증 대비 월 인하분 · 4년 절감 · 연 수익률</span></h2>
+  <div class="depgrid" id="depGrid"></div>
+  <p class="foot">
+    <b>계산</b> · 보증금은 만기 전액 반환되므로 <b>예치금을 굴리지 못하는 기회비용</b>과 비교해야 합니다.
+    법인 예금금리 <b>연 3%</b> 가정 시, 쏘렌토 가솔린 1,092만 원을 넣으면 4년간 이자 131만 원을 포기하는 대신 렌트료 <b>258만 원</b>을 아낍니다 → 순이익 <b>127만 원</b>, <b>연 5.9%</b> 운용효과.
+    보증금 효과는 <b>100만 원당 월 4,800원 안팎(≈1%)</b>으로 거의 선형입니다.
+  </p>
+
+  <div class="warnbox" style="margin-top:12px">
+    <b>수입 SUV 읽는 법 — 순수 장기렌트 기준만 사용</b><br>
+    · 비교 사이트의 수입 SUV 값은 <b>48개월·연 2만km·무보증 실측 렌트료</b>이고, 렌트 견적 금융사가 <b>1곳뿐</b>이라 협상 여지가 작습니다. 여기에 주행거리 인하(−3.4%)와 보증금 효과(−7.6~−11%)를 적용한 값이 '보증금 적용 월'의 <b>추정</b>입니다.<br>
+    · 볼보 XC60·테슬라 모델 Y 등은 <b>리스(보험 별도)</b> 값이어서 이 비교에서 제외했습니다. 렌트와 리스는 보험 포함 여부가 달라 같은 줄에 놓으면 오해가 생깁니다.<br>
+    · 보증금 30%가 요청 범위(1,000만~1,500만 원)에 들어오는 수입차는 <b>RAV4(1,497만)</b>뿐이고, 나머지는 보증금 20% 기준입니다.
+  </div>
+</section>
+
+<!-- ══════════════════ 3. 경비 분리 ══════════════════ -->
+<section id="p-cost" hidden>
+
+  <h2><span class="no">1</span>모든 경비 항목별 분리 <span class="sub">렌트료 하나로 비교하지 않고, 실제로 나가는 돈을 항목별로</span></h2>
+  <p class="lead">렌트료에는 차량 대여료·자동차세·기본(임직원 한정) 보험이 이미 들어 있습니다. 여기에 <b>가족운전 특약·유류비·소모품</b>이 더해지고, 9인승은 <b>부가세가 환급</b>되며, 법인은 <b>비용처리로 세금이 줄어듭니다</b>. 아래 표는 이 6가지를 모두 분리해 <b>월 현금지출</b>과 <b>세제 반영 실질 부담</b>을 함께 보여 줍니다.</p>
+
+  <div class="ctrl">
+    <div class="grp"><span class="lbl">가족운전 특약</span>
+      <div class="seg" id="segFam">
+        <button data-fam="0" class="on">임직원 한정 (0원)</button>
+        <button data-fam="30000">+3만</button>
+        <button data-fam="50000">+5만</button>
+        <button data-fam="80000">+8만</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">소모품·정비</span>
+      <div class="seg" id="segCons">
+        <button data-cons="15000">1.5만</button>
+        <button data-cons="20000" class="on">2.0만</button>
+        <button data-cons="25000">2.5만</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">연 주행거리</span>
+      <div class="seg" id="segKm">
+        <button data-km="10000" class="on">1만km</button>
+        <button data-km="15000">1.5만km</button>
+        <button data-km="20000">2만km</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">법인세율</span>
+      <div class="seg" id="segRate">
+        <button data-rate="0.09" class="on">9%</button>
+        <button data-rate="0.19">19%</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">예금금리</span>
+      <div class="seg" id="segIntr">
+        <button data-intr="0.03" class="on">3.0%</button>
+        <button data-intr="0.035">3.5%</button>
+        <button data-intr="0.04">4.0%</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack" id="stackBox"></div>
+  <div class="legend">
+    <span><i class="s-rent"></i>기본 렌트료(공급가)</span>
+    <span><i class="s-vat"></i>부가세(5·7인승만 지출)</span>
+    <span><i class="s-fuel"></i>유류·충전비</span>
+    <span><i class="s-cons"></i>소모품·정비</span>
+    <span><i class="s-fam"></i>가족운전 특약</span>
+    <span><i style="background:#dc2626;width:2px;height:11px"></i>세제 반영 실질 부담</span>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:12px">
+    <table id="costTbl">
+      <thead>
+        <tr>
+          <th>차종 / 트림</th>
+          <th>① 기본 월 렌트료<br><span class="dim">공급가 + 부가세</span></th>
+          <th>② 가족운전<br>특약</th>
+          <th>③ 유류·충전비</th>
+          <th>④ 소모품<br>·정비</th>
+          <th>⑤ 부가세<br>매입공제</th>
+          <th>= 월 현금지출</th>
+          <th>⑥ 법인세<br>절세(참고)</th>
+          <th>= 세제 반영<br>실질 월 부담</th>
+          <th>48개월 누적<br><span class="dim">현금 기준</span></th>
+          <th>⑦ 보증금 효과<br><span class="dim">월 인하 / 순이익</span></th>
+        </tr>
+      </thead>
+      <tbody id="costBody"></tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">→ 표를 옆으로 넘겨서 보세요</p>
+  <p class="foot" id="costFoot"></p>
+
+  <div class="warnbox" style="margin-top:12px">
+    <b>⑦ 보증금 예치 효과 읽는 법</b> — 보증금은 만기 전액 돌려받지만, 넣어 둔 4년 동안 굴리지 못합니다.
+    <b>월 인하분 × 48</b>에서 <b>보증금 × 예금금리 × 4년</b>을 뺀 값이 순이익이고, <b>월 인하분 × 12 ÷ 보증금</b>이 연 환산 수익률입니다.
+    쏘렌토 가솔린(1,092만)은 연 <b>5.9%</b>, EV5 롱레인지(1,444만)는 연 <b>7.9%</b>로 법인 예금(3% 안팎)보다 유리합니다.
+  </div>
+</section>
+
+<!-- ══════════════════ 4. 법인·일정 ══════════════════ -->
+<section id="p-tax" hidden>
+
+  <h2><span class="no">1</span>5·7인승 vs 9인승 — 세제가 갈립니다</h2>
+  <div class="chk">
+    <div class="card">
+      <h3>5·7인승 승용 SUV <span class="badge b-gray">쏘렌토·싼타페·콜레오스·EV5·EV3·수입</span></h3>
+      <ul class="li x">
+        <li><b>부가세 매입세액공제 불가</b> — 부가가치세법 제39조①5호. 월 43만 원이면 <b>월 3만 9,000원 안팎</b>을 그대로 비용으로 떠안습니다.</li>
+        <li>업무용승용차 <b>연 800만 원 손금한도</b> 적용. 다만 렌트료 중 70%를 감가상각 상당액으로 보면 연 365만 원 수준이라 <b>한도 이내 → 실질 전액 손금</b>.</li>
+        <li>운행기록부를 쓰지 않으면 차량 관련비용 <b>1,500만 원까지만</b> 인정 — 다른 차와 합산되면 초과할 수 있습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>9인승 <span class="badge b-9">카니발 9인승 · 팰리세이드 9인승</span></h3>
+      <ul class="li">
+        <li>승합차로 보아 <b>부가세 매입세액공제 가능</b> — 카니발 가솔린 <b>월 43,400원</b>, HEV <b>44,600원</b>, 팰리세이드 <b>52,100원</b> 환급.</li>
+        <li><b>업무용승용차 규정(연 800만 원 한도) 미적용</b> → 손금한도 걱정 없음.</li>
+        <li>렌트사 명의 등록이라 <b>취득세·등록비 없음</b>, 8,000만 원 이상 연두색 번호판 규정도 해당 없음.</li>
+        <li class="dim" style="padding-left:16px">대표 개인 용도가 크면 <b>사적 사용분(가지급금·소득처분)</b> 이슈 → 세무사 확인.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="no">2</span>보험·서류 체크리스트</h2>
+  <div class="chk">
+    <div class="card">
+      <h3>보험 — 여기서 사고가 납니다</h3>
+      <ul class="li warn">
+        <li><b>임직원 한정 특약</b>으로 견적을 낮추면 <b>배우자·자녀가 운전하면 보상되지 않습니다.</b> 5인 가족용 차량이면 반드시 <b>가족 한정·부부 한정</b>으로 재견적.</li>
+        <li>가족 운전 가능 특약 시 <b>보험료 월 3만~8만 원</b> 추가 — 이번 비교표의 ②항목입니다.</li>
+        <li><b>업무전용자동차보험 미가입 시 법인은 차량 관련비용 손금 0원</b>(법인세법 시행령 제50조의2). 렌트사 기본 포함 보험이 업무전용인지 계약서로 확인.</li>
+        <li>운행기록부 작성 권장 — 월 50만 원 수준이면 한도 이내지만 다른 차량과 합산 시 초과 가능.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>법인 심사 서류</h3>
+      <ul class="li">
+        <li>사업자등록증</li>
+        <li>법인인감증명서</li>
+        <li>재무제표 (국세청 발급)</li>
+        <li>대표자 신분증</li>
+      </ul>
+      <p class="sub" style="margin:8px 0 0">3~4월 견적과 동시에 심사를 돌려야 5월 발주 일정이 밀리지 않습니다.</p>
+    </div>
+  </div>
+
+  <h2><span class="no">3</span>2026년 12월 공식 프로모션 <span class="sub">지금 값이지 2027년 값이 아닙니다 — 방향 판단용</span></h2>
+  <div class="promo">
+    <div class="pr"><b>기아 쏘렌토 · 카니발</b><span>최대 <b>300만 원</b> 할인 (12월 구매 조건)</span><div class="tag">2027년 재확인 필요</div></div>
+    <div class="pr"><b>기아 EV5</b><span><b>100만 원</b> 할인</span><div class="tag">2027년 재확인 필요</div></div>
+    <div class="pr"><b>현대캐피탈</b><span>리스·렌트 <b>할인</b> 조건 운영</span><div class="tag">금융사별 비교</div></div>
+    <div class="pr" style="border-left-color:var(--red)"><b>하이브리드 개별소비세</b><span><b>100만 원 감면 12/31 일몰</b> — 2027년 계약 시 HEV 차량가가 100만 원 오를 수 있음</span><div class="tag" style="color:#b91c1c;background:#fef2f2;border-color:#fecaca">일몰 변수</div></div>
+  </div>
+
+  <h2><span class="no">4</span>만기 역산 타임라인 <span class="sub">2027-06-26 만기 · 인도까지 거꾸로 계산</span></h2>
+  <div class="card pad">
+    <div class="tl">
+      <div class="tli now">
+        <div class="when">2026-12-18 (오늘)</div>
+        <div class="what">비교·방향 확정 <span class="badge b-info">진행 중</span></div>
+        <div class="desc">차종·보증금 구조를 정하는 단계. 지금 금액은 2026-12 가격표라 계약 시점 값이 아닙니다.</div>
+      </div>
+      <div class="tli">
+        <div class="when">2027-01 ~ 02</div>
+        <div class="what">현재 계약서·약정거리·초과 정산 조건 확보</div>
+        <div class="desc">130호2836 계약서(렌트사 앱·서류)로 잔여 약정거리와 반납 조건을 먼저 확인합니다. 반납 2~3주 전 검사 예약도 이때 가닥.</div>
+      </div>
+      <div class="tli done">
+        <div class="when">2027-02-26 (금) 09:00</div>
+        <div class="what">자동 재견적 알림 <span class="badge b-done">등록됨</span></div>
+        <div class="desc">알림이 오면 이 대시보드의 차종·보증금 조건 그대로 최신 가격표를 다시 조회합니다.</div>
+      </div>
+      <div class="tli">
+        <div class="when">2027-03 ~ 04</div>
+        <div class="what">3~4곳 동시 견적 + 법인 심사</div>
+        <div class="desc">렌트사 3~4곳 + 카카야·딜러나라로 동일 조건 3중 비교. 같은 차·같은 조건에서도 업체 간 48개월 530만 원 차이가 났습니다(쏘렌토 무보증 최저 488,410 ~ 599,500).</div>
+      </div>
+      <div class="tli">
+        <div class="when">2027-05</div>
+        <div class="what">발주</div>
+        <div class="desc">카니발 9인승은 출고 1.5개월, 쏘렌토는 4~6주(HEV 4~5주) → 5월 발주로 6월 인도 확보.</div>
+      </div>
+      <div class="tli">
+        <div class="when">2027-06</div>
+        <div class="what">신차 인도 · 기존 차 반납</div>
+        <div class="desc">반납 2~3주 전 검사 예약, 주행거리 초과 정산 확인. 만기 2027-06-26.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warnbox" style="margin-top:14px">
+    <b>따로 챙길 것 — SK렌터카 팰리세이드(230호7058, 개인 명의, 월 915,500원, 2025-09-05~2029-09-04)</b><br>
+    2026-03 이후 청구서가 확인되지 않습니다(2025-09~2026-02 6건만 확인). 조기 반납·명의 변경·결제수단 변경 중 무엇인지 모릅니다.
+    만약 <b>계약이 살아 있다면</b> 같은 차급 신규 견적(팰리세이드 9인승 익스클루시브 보증금 1,343만 · 월 573,300원)보다 <b>월 34만 원 이상 비쌉니다.</b>
+    쏘렌토보다 이 계약을 먼저 정리하는 게 순서일 수 있습니다.
+  </div>
+</section>
+
+<!-- ══════════════════ 5. 의견·출처 ══════════════════ -->
+<section id="p-etc" hidden>
+
+  <h2><span class="no">1</span>써니 의견</h2>
+  <div class="op">
+    <div class="o"><div class="n">1</div><div class="c">
+      <b>결론은 "쏘렌토 HEV, 6인승 시그니처 우선"입니다.</b>
+      <p>지금 타는 차와 같은 차급·같은 6인승을 유지하면서 렌트료가 월 24만 원 줄고, 유류비까지 넣으면 33만 원 줄어듭니다. 잔가가 69%로 높아 만기 인수·재계약 어느 쪽으로도 손해가 적습니다. 2027년형이 연식변경이고 풀체인지가 2028년이라 1년 뒤에도 최신 연식이라는 점도 이 선택을 편하게 만듭니다.</p>
+    </div></div>
+    <div class="o"><div class="n">2</div><div class="c">
+      <b>법인 세무만 보면 카니발 9인승이 이깁니다.</b>
+      <p>부가세 43,400원 환급 + 손금한도 미적용으로 실질 렌트료가 434,000원 — 쏘렌토 5인승(434,500원)과 사실상 같습니다. 여기에 유류비를 얹으면 HEV 9인승이 쏘렌토 HEV보다 월 3~4만 원 무겁고, 전장 5,155mm 주차 부담이 남습니다. <b>주차 공간이 확보되고 3열이 필요하면 카니발 HEV, 아니면 쏘렌토 HEV</b>가 제 답입니다.</p>
+    </div></div>
+    <div class="o"><div class="n">3</div><div class="c">
+      <b>모든 경비를 합치면 EV5가 최저입니다.</b>
+      <p>렌트료 408,000원 + 충전 25,000원 + 소모품 12,000원 = 월 44만 5천 원으로, 쏘렌토 HEV(월 57만 원)보다 12만 원 이상 쌉니다. 다만 잔가 59%, 겨울·장거리 제약, 사무실 충전 가능 여부에 전부 달려 있습니다. <b>구로 사무실에 충전 자리가 있으면 1순위로 올릴 만합니다.</b></p>
+    </div></div>
+    <div class="o"><div class="n">4</div><div class="c">
+      <b>수입 SUV는 이 예산대에서 검토 대상이 아닙니다.</b>
+      <p>순수 렌트 실측이 RAV4 114만 9,720원, X3 136만 2,680원, Q5 145만 4,530원으로 국산의 2.4~3.0배이고, 금융사가 1곳뿐이라 협상 여지도 작습니다. 리스 값(보험 별도)을 렌트와 나란히 놓으면 실제보다 싸 보이니 섞어 보지 않는 게 좋습니다.</p>
+    </div></div>
+    <div class="o"><div class="n">5</div><div class="c">
+      <b>12/31 개소세 일몰은 HEV에 불리한 변수입니다.</b>
+      <p>하이브리드 개별소비세 100만 원 감면이 12/31에 끝나면 HEV 차량가가 100만 원 오르고, 렌트료로는 월 2만 원 안팎 밀릴 수 있습니다. 카카야의 HEV 차량가 4,063만 원은 감면 전 기준(기아 발표 세제혜택 후 3,963만 원)이라, 2027년 견적에서 이 100만 원을 확인해야 합니다.</p>
+    </div></div>
+    <div class="o"><div class="n">6</div><div class="c">
+      <b>지금은 "방향"만 정하고, 금액은 2027-04에 다시 뽑으십시오.</b>
+      <p>이 표의 모든 금액은 2026-12-02 가격표입니다. 차종·보증금 구조·법인 세무 판단은 지금 정해도 되지만, 실제 계약 금액은 2027년형 프로모션·개소세·재고 상황이 바뀌므로 4월 재견적이 필수입니다. 지금 결론을 "예약"으로 남기지 마시고 <b>조건표</b>로만 쓰시면 됩니다.</p>
+    </div></div>
+  </div>
+
+  <h2><span class="no">2</span>확인이 필요한 것</h2>
+  <div class="note-box">
+    <b>1.</b> SK렌터카 팰리세이드(230호7058) 계약이 살아 있는지 — 살아 있으면 월 34만 원 이상 비싼 계약을 정리하는 게 먼저입니다.<br>
+    <b>2.</b> 130호2836 기존 계약서의 잔여 약정거리·초과 정산 단가·잔가 조건(만기 인수 여부).<br>
+    <b>3.</b> 법인 보험 조건 — 임직원 한정 vs 가족 운전 가능(보험료 월 3~8만 원 차이).<br>
+    <b>4.</b> 그랑 콜레오스 HEV <b>테크노</b>에서 잔가 50%·보증금 30% 기준 월 <b>374,200원</b>이 나옵니다. 다른 트림(아이코닉 502,600원)과 배치되지 않는 값이라 <b>재확인 대상</b>입니다. 사실이라면 최저가 후보가 새로 생깁니다.<br>
+    <b>5.</b> EV5 롱레인지(486,800원)가 스탠다드(494,900원)보다 무보증 렌트료가 낮은 역전 — 프로모션·보조금 반영 차이로 보이며 계약 전 재확인.<br>
+    <b>6.</b> 옵션(유광·선루프 등) 미포함 기본 사양 기준입니다. 옵션을 넣으면 월 2만~5만 원 올라갑니다.
+  </div>
+
+  <h2><span class="no">3</span>공식 문의처 · 비교 사이트</h2>
+  <div class="links">
+    <a class="lk" href="https://www.kia.com/kr/buy/quick-counsel/guide" target="_blank" rel="noopener">
+      <b>기아 공식 구매상담</b>
+      <div class="tel">080-200-2000</div>
+      <div class="url">kia.com/kr/buy/quick-counsel/guide</div>
+      <div class="role">쏘렌토·카니발·EV5 트림별 조건 확인</div>
+    </a>
+    <a class="lk" href="https://www.skdirect.co.kr/consultation" target="_blank" rel="noopener">
+      <b>SK렌터카</b>
+      <div class="tel">1599-3651</div>
+      <div class="url">skdirect.co.kr/consultation</div>
+      <div class="role">법인 장기렌트 상담 · 기존 팰리세이드 계약 확인</div>
+    </a>
+    <a class="lk" href="https://direct.lotterentacar.net" target="_blank" rel="noopener">
+      <b>롯데렌터카</b>
+      <div class="tel">1588-1230 · 02-2057-1231</div>
+      <div class="url">direct.lotterentacar.net</div>
+      <div class="role">법인 장기렌트 견적</div>
+    </a>
+    <a class="lk" href="https://kakaya.kr/" target="_blank" rel="noopener">
+      <b>카카야</b>
+      <div class="url">kakaya.kr</div>
+      <div class="role">이 표의 기준 견적(2026-12-02 특판 · 금융·렌트사 15곳)</div>
+    </a>
+    <a class="lk" href="https://dealerworld.io/rent-lease" target="_blank" rel="noopener">
+      <b>딜러나라</b>
+      <div class="url">dealerworld.io/rent-lease</div>
+      <div class="role">쏘렌토 48개월 무보증 14곳 비교(업체 간 차이 확인)</div>
+    </a>
+    <a class="lk" href="https://pickcar.kr/cars" target="_blank" rel="noopener">
+      <b>픽카</b>
+      <div class="url">pickcar.kr/cars</div>
+      <div class="role">차종별 48·60개월 조건</div>
+    </a>
+    <a class="lk" href="https://rensamo.rchada.com/data/rent-prices/" target="_blank" rel="noopener">
+      <b>렌사모</b>
+      <div class="url">rensamo.rchada.com/data/rent-prices/</div>
+      <div class="role">152차종 48개월 무보증 가격표</div>
+    </a>
+  </div>
+
+  <h2><span class="no">4</span>근거 · 기준일</h2>
+  <div class="note-box">
+    <b>가격</b> · 카카야 Self견적 2026-12-02 특판 가격표(재고 2026-12-17) · 딜러나라 2026-12-18 · 픽카·렌사모 2026-12-18<br>
+    <b>교차 확인</b> · 쏘렌토 48개월 무보증 연 1만km 488,300원 ↔ 연 2만km 488,410원(딜러나라 일반업체 6곳 최저)<br>
+    <b>세법</b> · 법인세법 제27조의2, 부가가치세법 제39조①5호, 법인세법 시행령 제50조의2<br>
+    <b>2027년형 정보</b> · 현대자동차그룹 뉴스룸(2026-08-27), 기아 공식 차량 페이지, 보도(2026-10-26 노사 생산계획 — <b>기아 공식 출시일 발표 아님</b>)<br>
+    <b>기존 계약</b> · 대표님 확인 조건(130호2836, 2023-06-27~2027-06-26, 가솔린 2.5 시그니처 6인승, 보증금 1,000만·연 2만km·월 697,400원)<br>
+    <b>주의</b> · 렌트료·유류비·세제 효과는 모두 48개월·연 1만km·기본 사양 기준 추정이며, 실제 계약 조건과 다를 수 있습니다. 세제 효과는 참고값으로 세무사 확인이 필요합니다.
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ───────────── 데이터 (근거: handoffs/🚙-쏘렌토급-장기렌트-비교/report.md · scrape/kakaya.json) ───────────── */
+var CARS = [
+  {id:'s-g-5',  name:'쏘렌토 가솔린 2.5 2WD', trim:'프레스티지 5인승', grp:'국산', fuel:'가솔린', seats:5, price:36410000, m0:488300,  dep:10920000, m30:434500, res:72, fuelCost:143000, fuelEst:false, tag:'기존과 같은 차급'},
+  {id:'s-g-7',  name:'쏘렌토 가솔린 2.5 2WD', trim:'프레스티지 7인승', grp:'국산', fuel:'가솔린', seats:7, price:37100000, m0:500500,  dep:11130000, m30:445600, res:72, fuelCost:143000, fuelEst:false, tag:''},
+  {id:'s-h-5',  name:'쏘렌토 HEV 1.6 2WD', trim:'프레스티지 5인승', grp:'국산', fuel:'HEV', seats:5, price:40630000, m0:516100,  dep:12189000, m30:453900, res:69, fuelCost:98500,  fuelEst:false, tag:'추천 1순위'},
+  {id:'st-g',   name:'싼타페 가솔린 2.5 2WD', trim:'익스클루시브 5인승', grp:'국산', fuel:'가솔린', seats:5, price:36570000, m0:510200,  dep:10970000, m30:456100, res:70, fuelCost:145000, fuelEst:true, tag:''},
+  {id:'st-h',   name:'싼타페 HEV 1.6', trim:'익스클루시브 5인승', grp:'국산', fuel:'HEV', seats:5, price:41220000, m0:545700,  dep:12366000, m30:480000, res:67, fuelCost:100000, fuelEst:true, tag:''},
+  {id:'cl-g',   name:'그랑 콜레오스 가솔린 2.0', trim:'테크노', grp:'국산', fuel:'가솔린', seats:5, price:35810000, m0:511100,  dep:10740000, m30:450600, res:57, fuelCost:145000, fuelEst:true, tag:'잔가 57%'},
+  {id:'cl-h',   name:'그랑 콜레오스 HEV 1.5', trim:'아이코닉', grp:'국산', fuel:'HEV', seats:5, price:43250000, m0:567600,  dep:12975000, m30:502600, res:57, fuelCost:100000, fuelEst:true, tag:''},
+  {id:'cv-g',   name:'카니발 3.5 가솔린', trim:'프레스티지 9인승', grp:'국산', fuel:'가솔린', seats:9, price:36860000, m0:538300,  dep:11060000, m30:477400, res:65, fuelCost:172000, fuelEst:false, tag:'부가세 공제'},
+  {id:'cv-h',   name:'카니발 HEV 1.6', trim:'프레스티지 9인승', grp:'국산', fuel:'HEV', seats:9, price:41410000, m0:560400,  dep:12423000, m30:490300, res:70, fuelCost:110000, fuelEst:false, tag:'부가세 공제'},
+  {id:'pl',     name:'팰리세이드 2.5 9인승', trim:'익스클루시브 2WD', grp:'국산', fuel:'가솔린', seats:9, price:44780000, m0:640600,  dep:13430000, m30:573300, res:62, fuelCost:200000, fuelEst:true, tag:'부가세 공제'},
+  {id:'ev5-s',  name:'EV5 에어 스탠다드 2WD', trim:'전기', grp:'국산', fuel:'전기', seats:5, price:43710000, m0:494900,  dep:13110000, m30:408000, res:59, fuelCost:25000,  fuelEst:false, tag:'유지비 최저'},
+  {id:'ev5-l',  name:'EV5 에어 롱레인지 2WD', trim:'전기', grp:'국산', fuel:'전기', seats:5, price:47660000, m0:486800,  dep:14440000, m30:391100, res:59, fuelCost:25000,  fuelEst:false, tag:'렌트료 최저'},
+  {id:'ev3',    name:'EV3 에어 스탠다드 2WD', trim:'전기·소형', grp:'국산', fuel:'전기', seats:5, price:42030000, m0:418300,  dep:12610000, m30:334700, res:59, fuelCost:25000,  fuelEst:true, tag:'한 급 아래'},
+  {id:'ts',     name:'투싼 가솔린 1.6T', trim:'프리미엄 2WD', grp:'국산', fuel:'가솔린', seats:5, price:31120000, m0:428700,  dep:9340000,  m30:377300, res:70, fuelCost:135000, fuelEst:true, tag:'한 급 아래'},
+  /* 수입 — 순수 장기렌트만. m0 = 48개월·연 2만km·무보증 실측, m30 = 연 1만km·보증금 반영 추정 */
+  {id:'rav4',   name:'토요타 RAV4 HEV 2WD', trim:'XLE', grp:'수입', fuel:'HEV', seats:5, price:49900000, m0:1149720, dep:14970000, m30:1025000, m30low:990000, m30high:1060000, res:null, fuelCost:null, est:true, note:'보증금 30%(1,497만) — 요청 범위에 드는 유일한 수입차'},
+  {id:'nx',     name:'렉서스 NX350h', trim:'2WD', grp:'수입', fuel:'HEV', seats:5, price:67830000, m0:1377310, dep:13570000, m30:1230000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,357만)'},
+  {id:'x3',     name:'BMW X3 20 xDrive', trim:'2WD', grp:'수입', fuel:'가솔린', seats:5, price:70400000, m0:1362680, dep:14080000, m30:1220000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,408만)'},
+  {id:'q5',     name:'아우디 Q5 40 TFSI', trim:'2WD', grp:'수입', fuel:'가솔린', seats:5, price:69900000, m0:1454530, dep:13980000, m30:1300000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,398만)'},
+  {id:'glb',    name:'벤츠 GLB250 4MATIC', trim:'4WD', grp:'수입', fuel:'가솔린', seats:5, price:72000000, m0:1405030, dep:14400000, m30:1250000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,440만)'},
+  {id:'glc',    name:'벤츠 GLC300 4MATIC', trim:'4WD', grp:'수입', fuel:'가솔린', seats:5, price:82500000, m0:1561450, dep:16500000, m30:1390000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,650만) — 요청 범위 초과'},
+  {id:'exp',    name:'포드 익스플로러 2.3', trim:'ST-Line', grp:'수입', fuel:'가솔린', seats:7, price:78700000, m0:1584220, dep:15740000, m30:1410000, res:null, fuelCost:null, est:true, note:'보증금 20%(1,574만) — 요청 범위 초과'},
+  {id:'q3',     name:'아우디 Q3 40 TFSI', trim:'2WD', grp:'수입', fuel:'가솔린', seats:5, price:61900000, m0:1187560, dep:null,     m30:1050000, res:null, fuelCost:null, est:true, note:'보증금 조건 확인되지 않음'}
+];
+
+var state = { grp:'국산', fuel:'전체', dep:30, sort:'m', fam:0, cons:20000, km:10000, rate:0.09, intr:0.03 };
+
+/* ───────────── 유틸 ───────────── */
+function won(n){ return (n==null) ? '—' : Math.round(n).toLocaleString('ko-KR'); }
+function wonU(n){ return (n==null) ? '—' : Math.round(n).toLocaleString('ko-KR') + '원'; }
+function man(n){
+  if(n==null) return '—';
+  var v = n/10000;
+  var s = (Math.abs(v%1) < 1e-9) ? String(Math.round(v)) : v.toFixed(1);
+  if(/\.[0-9]0$/.test(s)) s = s.slice(0,-2);
+  return Number(s).toLocaleString('ko-KR') + '만';
+}
+function splitVat(m){ var sup = Math.round(m/1.1/100)*100; return { sup:sup, vat:m-sup }; }
+function cur(c){ return state.dep===30 ? c.m30 : c.m0; }
+function isEV(c){ return c.fuel==='전기'; }
+
+/* ───────────── 탭 ───────────── */
+var TABS = {sum:'p-sum', cmp:'p-cmp', cost:'p-cost', tax:'p-tax', etc:'p-etc'};
+document.getElementById('tabs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tab]'); if(!b) return;
+  var k = b.dataset.tab;
+  Object.keys(TABS).forEach(function(t){
+    document.getElementById(TABS[t]).hidden = (t!==k);
+    var btn = document.querySelector('#tabs button[data-tab="'+t+'"]');
+    if(btn) btn.classList.toggle('on', t===k);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ───────────── D-day ───────────── */
+(function(){
+  var now = new Date();
+  function dd(iso){ return Math.ceil((new Date(iso) - now)/86400000); }
+  var a = dd('2027-06-26T00:00:00+09:00'), b = dd('2027-02-26T09:00:00+09:00');
+  var e1 = document.getElementById('dday'), e2 = document.getElementById('dday2');
+  if(e1) e1.textContent = a>=0 ? 'D-'+a : 'D+'+Math.abs(a);
+  if(e2) e2.textContent = b>=0 ? 'D-'+b : 'D+'+Math.abs(b);
+})();
+
+/* ───────────── 전체 비교 ───────────── */
+function bindSeg(id, key, cast, after){
+  document.getElementById(id).addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    state[key] = cast ? cast(b.dataset[key]) : b.dataset[key];
+    if(after) after();
+  });
+}
+bindSeg('segGrp','grp',null,renderCmp);
+bindSeg('segFuel','fuel',null,renderCmp);
+bindSeg('segDep','dep',Number,renderCmp);
+document.getElementById('sortSel').addEventListener('change', function(){ state.sort=this.value; renderCmp(); });
+
+function renderCmp(){
+  var rows = CARS.filter(function(c){ return c.grp===state.grp; });
+  if(state.fuel!=='전체') rows = rows.filter(function(c){ return c.fuel===state.fuel; });
+
+  rows.sort(function(a,b){
+    if(state.sort==='m0') return a.m0-b.m0;
+    if(state.sort==='tot') return cur(a)*48 - cur(b)*48;
+    if(state.sort==='res') return (b.res||0)-(a.res||0);
+    if(state.sort==='price') return a.price-b.price;
+    return cur(a)-cur(b);
+  });
+
+  var best = Infinity;
+  rows.forEach(function(c){ best = Math.min(best, cur(c)); });
+
+  var html = rows.map(function(c){
+    var m = cur(c), isBest = (m===best && rows.length>1);
+    var fuelCell = c.fuelCost==null ? '<span class="dim">미산정</span>'
+      : (c.fuelEst ? '약 ' : '') + won(c.fuelCost) + (c.fuelEst ? ' <span class="two">추정</span>' : '');
+    var baseCell = state.dep===30
+      ? (c.m30low ? '약 '+man(c.m30low)+'~'+man(c.m30high) : '<span class="tot">'+won(c.m30)+'</span>' + (c.est?' <span class="two">추정·1만km</span>':''))
+      : '<span class="tot">'+won(c.m0)+'</span>' + (c.est?' <span class="two">실측·2만km</span>':'');
+    var sumCell = m*48;
+    return '<tr'+(isBest?' class="best"':'')+'>'
+      + '<td class="cname">'+c.name+(c.tag?' <span class="badge '+(c.tag.indexOf('추천')===0?'b-info':(c.tag==='부가세 공제'?'b-9':'b-gray'))+'">'+c.tag+'</span>':'')+'<small>'+c.trim+'</small></td>'
+      + '<td>'+c.seats+'인승</td>'
+      + '<td>'+c.fuel+'</td>'
+      + '<td>'+man(c.price)+'</td>'
+      + '<td>'+won(c.m0)+(c.est?' <span class="two">2만km 실측</span>':'')+'</td>'
+      + '<td>'+(c.dep?man(c.dep):'<span class="dim">—</span>')+'</td>'
+      + '<td>'+baseCell+'</td>'
+      + '<td>'+man(sumCell)+'</td>'
+      + '<td>'+(c.res?c.res+'%':'<span class="dim">—</span>')+'</td>'
+      + '<td>'+fuelCell+'</td>'
+      + '<td class="tot">'+(c.fuelCost==null ? '<span class="dim">—</span>' : (c.fuelEst?'약 ':'')+won(m+c.fuelCost))+'</td>'
+      + '</tr>';
+  }).join('');
+
+  document.getElementById('cmpBody').innerHTML = html;
+
+  var foot = '';
+  if(state.grp==='국산'){
+    foot = '<b>국산 14개 조건</b> · 모두 48개월·연 1만km·보증금 30%(1,000만~1,344만 원) 기준 카카야 특판가입니다. '
+      + 'EV5가 롱레인지(486,800)에서 스탠다드(494,900)보다 낮게 나오는 역전은 프로모션·보조금 반영 차이로 보여 계약 전 재확인 대상입니다. '
+      + '유류·충전비 중 <b>추정</b> 표시는 쏘렌토·카니발·EV5 실측치를 같은 배기량·차급에 준용한 값입니다.';
+  } else {
+    foot = '<b>수입 SUV 8종</b> · 무보증 월은 <b>48개월·연 2만km·무보증 실측</b>, 보증금 적용 월은 여기에 주행거리 인하(−3.4%)와 보증금 효과(−7.6~−11%)를 적용한 <b>연 1만km 추정</b>입니다. '
+      + '렌트 견적 금융사가 1곳뿐이라 실제 견적과 차이가 날 수 있고, 유류비는 차종별로 산정하지 않았습니다. '
+      + '리스(보험 별도) 조건은 렌트와 기준이 달라 이 표에서 제외했습니다.';
+  }
+  document.getElementById('cmpFoot').innerHTML = foot;
+}
+
+function renderDep(){
+  var rows = CARS.filter(function(c){ return c.grp==='국산' && c.dep && c.m0>c.m30; });
+  rows.forEach(function(c){
+    c._sav = c.m0 - c.m30;
+    c._y4 = c._sav*48;
+    c._opp = c.dep*state.intr*4;
+    c._net = c._y4 - c._opp;
+    c._yield = c._sav*12/c.dep*100;
+  });
+  rows.sort(function(a,b){ return b._yield-a._yield; });
+  var maxM = Math.max.apply(null, rows.map(function(c){ return c.m0; }));
+  var bestY = rows[0]._yield;
+
+  document.getElementById('depGrid').innerHTML = rows.map(function(c){
+    var w0 = c.m0/maxM*100, w1 = c.m30/maxM*100;
+    return '<div class="dep" style="'+(Math.abs(c._yield-bestY)<0.001?'border-color:#a7f3d0;background:linear-gradient(180deg,#f6fffa,#fff)':'')+'">'
+      + '<div class="h"><b>'+c.name+'<small>'+c.trim+' · 보증금 '+man(c.dep)+'원</small></b><div class="yield">연 '+c._yield.toFixed(1)+'%<small>예금 '+ (state.intr*100).toFixed(1) +'% 대비</small></div></div>'
+      + '<div class="bars">'
+      + '  <div class="brow"><span class="lab">무보증</span><span class="track"><span class="fill g0" style="width:'+w0.toFixed(1)+'%"></span></span><span class="val">'+won(c.m0)+'</span></div>'
+      + '  <div class="brow"><span class="lab">보증금</span><span class="track"><span class="fill g1" style="width:'+w1.toFixed(1)+'%"></span></span><span class="val">'+won(c.m30)+'</span></div>'
+      + '</div>'
+      + '<div class="m"><span>월 인하 <b class="pos">−'+won(c._sav)+'</b></span><span>4년 절감 <b>'+man(c._y4)+'</b></span><span>순이익 <b class="pos">'+man(c._net)+'</b></span></div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ───────────── 경비 분리 ───────────── */
+bindSeg('segFam','fam',Number,renderCost);
+bindSeg('segCons','cons',Number,renderCost);
+bindSeg('segKm','km',Number,renderCost);
+bindSeg('segRate','rate',Number,renderCost);
+bindSeg('segIntr','intr',Number,renderCost);
+
+function costOf(c){
+  var v = splitVat(c.m30);
+  var consBase = state.cons * (isEV(c) ? 0.6 : 1);
+  var fuel = Math.round(c.fuelCost * state.km / 10000);
+  var vatBack = c.seats>=9 ? v.vat : 0;
+  var cash = c.m30 + state.fam + fuel + consBase - vatBack;
+  var taxable = (c.seats>=9 ? v.sup : c.m30);
+  var tax = Math.round(taxable * state.rate);
+  var depSav = (c.m0 && c.m0>c.m30) ? c.m0 - c.m30 : 0;
+  var depFour = depSav*48, depOpp = c.dep ? c.dep*state.intr*4 : 0;
+  return { sup:v.sup, vat:v.vat, cons:Math.round(consBase), fuel:fuel, vatBack:vatBack,
+           cash:cash, tax:tax, real:cash-tax, depSav:depSav, depNet:depFour-depOpp };
+}
+
+function renderCost(){
+  var rows = CARS.filter(function(c){ return c.grp==='국산'; });
+  rows.forEach(function(c){ c._c = costOf(c); });
+  rows.sort(function(a,b){ return a._c.real - b._c.real; });
+  var maxCash = Math.max.apply(null, rows.map(function(c){ return c._c.cash; }));
+
+  /* 스택 바 */
+  var bars = rows.map(function(c){
+    var k = c._c, w = k.cash/maxCash*100;
+    var segs = ''
+      + '<span class="s-rent" style="width:'+(k.sup/w*100).toFixed(2)+'%"></span>'
+      + (c.seats>=9 ? '' : '<span class="s-vat" style="width:'+(k.vat/w*100).toFixed(2)+'%"></span>')
+      + '<span class="s-fuel" style="width:'+(k.fuel/w*100).toFixed(2)+'%"></span>'
+      + '<span class="s-cons" style="width:'+(k.cons/w*100).toFixed(2)+'%"></span>'
+      + (state.fam>0 ? '<span class="s-fam" style="width:'+(state.fam/w*100).toFixed(2)+'%"></span>' : '');
+    var mk = Math.max(0, Math.min(100, k.real/k.cash*w));
+    return '<div class="srow">'
+      + '<div class="nm">'+c.name+'<small>'+c.trim+(c.seats>=9?' · 부가세 환급':(isEV(c)?' · 소모품 60%':'') )+'</small></div>'
+      + '<div class="sbar" style="width:'+w.toFixed(1)+'%">'+segs+'<span class="mark" style="left:'+mk.toFixed(2)+'%"></span></div>'
+      + '<div class="sum">'+won(k.cash)+'<small>실질 '+won(k.real)+'</small></div>'
+      + '</div>';
+  }).join('');
+  document.getElementById('stackBox').innerHTML = bars;
+
+  /* 상세 표 */
+  var html = rows.map(function(c){
+    var k = c._c;
+    return '<tr>'
+      + '<td class="cname">'+c.name+'<small>'+c.trim+(c.seats>=9?' · 9인승 승합':'')+'</small></td>'
+      + '<td><b>'+won(c.m30)+'</b><span class="two">'+won(k.sup)+' + '+won(k.vat)+'</span></td>'
+      + '<td>'+(state.fam? '+'+won(state.fam) : '<span class="dim">0</span>')+'</td>'
+      + '<td>'+won(k.fuel)+(c.fuelEst?'<span class="two">추정</span>':'')+'</td>'
+      + '<td>'+won(k.cons)+(isEV(c)?'<span class="two">전기차</span>':'')+'</td>'
+      + '<td>'+(k.vatBack? '<span class="pos">−'+won(k.vatBack)+'</span>' : '<span class="dim">0 (불공제)</span>')+'</td>'
+      + '<td class="tot">'+won(k.cash)+'</td>'
+      + '<td class="pos">−'+won(k.tax)+'</td>'
+      + '<td class="tot" style="color:#1d4ed8">'+won(k.real)+'</td>'
+      + '<td>'+won(k.cash*48)+'</td>'
+      + '<td>'+(k.depSav? '−'+won(k.depSav)+'<span class="two">순이익 '+man(k.depNet)+'</span>' : '<span class="dim">—</span>')+'</td>'
+      + '</tr>';
+  }).join('');
+  document.getElementById('costBody').innerHTML = html;
+
+  /* 요약 문장 */
+  var top = rows[0], t2 = rows[1];
+  document.getElementById('costFoot').innerHTML =
+    '<b>지금 설정</b> · 가족운전 특약 '+(state.fam? '+'+won(state.fam)+'원':'0원(임직원 한정)')
+    + ' · 소모품 '+won(state.cons)+'원(전기차 60%) · 연 '+won(state.km/10000)+'만km · 법인세율 '+(state.rate*100)+'% · 예금금리 '+(state.intr*100).toFixed(1)+'%<br>'
+    + '<b>가장 낮은 실질 월 부담</b> — '+top.name+' '+top.trim+' <b>'+won(top._c.real)+'원</b> (현금 '+won(top._c.cash)+'원, 렌트료 '+won(top.m30)+'원). '
+    + '그다음이 '+t2.name+' '+won(t2._c.real)+'원.<br>'
+    + '<b>①공급가/부가세</b>는 보증금 30% 렌트료를 10% 역산한 값입니다(렌트료는 부가세 포함). '
+    + '<b>⑤부가세 공제</b>는 9인승만 해당하며 5·7인승은 부가세를 비용으로 떠안습니다. '
+    + '<b>⑥법인세 절세</b>는 렌트료 손금 인정액 × 법인세율의 참고값으로, 유류비·소모품 손금과 이월결손금은 반영하지 않았습니다.';
+}
+
+/* 초기 렌더 */
+renderCmp();
+renderDep();
+renderCost();
+</script>
+</body>
+</html>
