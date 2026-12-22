@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141a16">
-<meta name="description" content="판매가·원가·수수료·배송비를 넣으면 공헌이익·원가율·손익분기 ROAS·목표 마진 판매가를 바로 계산합니다.">
+<meta name="description" content="판매가·원가·수수료·배송비와 할인·포장·사은품·반품 옵션을 넣으면 공헌이익·원가율·BEP ROAS(손익분기)·목표 판매가를 바로 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="원가·ROAS 계산기">
 <meta property="og:title" content="원가·ROAS 계산기">
-<meta property="og:description" content="판매가·원가·수수료·배송비를 넣으면 공헌이익·손익분기 ROAS·목표 판매가를 바로 계산합니다.">
+<meta property="og:description" content="판매가·원가·수수료·배송비와 할인·반품 옵션을 넣으면 공헌이익·원가율·BEP ROAS(손익분기)·목표 판매가를 바로 계산합니다.">
 <meta property="og:url" content="https://kensy016-hub.github.io/-/roas-calc/">
 <meta property="og:image" content="https://kensy016-hub.github.io/-/roas-calc/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -31,6 +31,7 @@
     --lcd-bg:#0a0f0b; --lcd-ink:#9bf0b3; --lcd-dim:#5d8168; --lcd-neg:#ff9a83;
     --pos:#5ee0a0; --neg:#ff9a83; --stamp:#e0715c;
   }
+  .bep-badge.pos,.bep-badge.neg{color:#0a1410}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -124,6 +125,27 @@ header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;line-hei
 .ri input::placeholder{color:var(--muted);opacity:.55}
 .ri em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);flex:0 0 auto}
 
+/* ── 추가 옵션 (접기/펼치기) ──────── */
+details.more{border-top:1px solid var(--line)}
+details.more summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 0;cursor:pointer;list-style:none;font-size:13px;font-weight:800;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary .sl{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+details.more summary small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+details.more .caret{font-style:normal;font-size:11px;color:var(--muted);transition:transform .15s;flex:0 0 auto}
+details.more[open] .caret{transform:rotate(180deg)}
+.more-badge{
+  flex:0 0 auto;font-size:10px;font-weight:800;color:var(--card);background:var(--ink);
+  padding:2px 6px;border-radius:6px;letter-spacing:0;line-height:1.4;
+}
+.more-body{padding:0 0 4px}
+.more-body .row{padding:7px 0}
+.more-body .ri input{font-size:16px;max-width:104px;letter-spacing:-.4px}
+.more-note{margin:2px 0 6px;font-size:10.5px;line-height:1.5;color:var(--muted);font-weight:600}
+
 /* ── 구간 선택·칩 ─────────────────── */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--chip);flex:0 0 auto}
 .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;padding:6px 9px;cursor:pointer}
@@ -158,6 +180,46 @@ header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;line-hei
 .bd.sum .v{font-size:19px;letter-spacing:-.8px}
 .tear + .bd.sum{border-top:0;padding-top:6px}
 .note{margin:0 0 10px;font-size:11px;line-height:1.5;color:var(--muted);font-weight:600}
+
+/* ── BEP ROAS 강조 블록 ───────────── */
+.bep{
+  margin:12px 0 2px;padding:12px 13px 11px;border-radius:12px;
+  background:var(--chip);border:1px solid var(--line);
+}
+.bep-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bep-title{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.bep-badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;flex:0 0 auto;white-space:nowrap}
+.bep-badge.pos{background:var(--pos);color:#fff}
+.bep-badge.neg{background:var(--neg);color:#fff}
+.bep-badge.neu{background:var(--line);color:var(--muted)}
+.bep-row{display:flex;align-items:baseline;gap:8px;margin-top:3px;flex-wrap:wrap}
+.bep-val{
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:30px;font-weight:700;
+  letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.bep-val small{font-size:13px;font-weight:800;margin-left:2px;letter-spacing:0}
+.bep-val.neg{color:var(--neg)}
+.bep-gap{margin-left:auto;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bep-gap.pos{color:var(--pos)}
+.bep-gap.neg{color:var(--neg)}
+.bep-gap.neu{color:var(--muted)}
+.bep-sub{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.bep-basis{margin-top:6px;padding-top:6px;border-top:1px dashed var(--dash);font-size:10.5px;line-height:1.5;color:var(--muted);font-weight:600}
+.bep-basis b{color:var(--ink)}
+
+/* ── 한 줄 개념 ───────────────────── */
+.concept{margin:12px 0 6px;padding:11px 12px 10px;border-radius:12px;border:1px solid var(--line)}
+.concept .sec2{font-family:Galmuri11,'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.13em;color:var(--muted);margin-bottom:5px}
+.concept .cp{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dotted var(--line);font-size:12px;line-height:1.45}
+.concept .cp:last-of-type{border-bottom:0}
+.concept .cp b{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--card);background:var(--ink);
+  padding:2px 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;letter-spacing:0;
+}
+.concept .cp span{font-weight:700;color:var(--ink);min-width:0}
+.concept .cp span em{font-style:normal;color:var(--muted);font-weight:600}
+.concept .cb{margin-top:6px;padding-top:6px;border-top:1px dashed var(--dash);font-size:10.5px;line-height:1.5;color:var(--muted);font-weight:600}
+.concept .cb b{color:var(--ink)}
 
 /* ── ROAS 게이지 ──────────────────── */
 .gauge{position:relative;height:9px;border-radius:5px;margin:4px 0 26px;
@@ -214,10 +276,14 @@ footer p b{color:var(--ink)}
   .ri input{max-width:130px}
   .seg button{padding:6px 7px}
   .rl{font-size:13px}
+  .more-body .ri input{max-width:96px}
 }
 @media (max-width:359px){
   .rl{font-size:12.5px}
   .ri input{font-size:17px;max-width:112px}
+  .more-body .ri input{max-width:88px;font-size:15px}
+  .bep-val{font-size:26px}
+  .bep-gap{font-size:11.5px}
 }
 </style>
 </head>
@@ -274,18 +340,54 @@ footer p b{color:var(--ink)}
           <span class="rl">배송비<small>판매자 부담</small></span>
           <span class="ri"><input id="ship" data-key="ship" data-fmt="1" inputmode="numeric" autocomplete="off" aria-label="배송비"><em>원</em></span>
         </div>
+
+        <details class="more" id="moreOpts">
+          <summary>
+            <span class="sl">추가 옵션 <small>할인·물류·반품 등</small><span class="more-badge" id="optBadge" hidden>0개 적용</span></span>
+            <i class="caret">▾</i>
+          </summary>
+          <div class="more-body">
+            <div class="row">
+              <span class="rl">할인·쿠폰<small>판매자 부담 · 정가에서 차감</small></span>
+              <span class="seg" id="discSeg"><button type="button" data-disc="amt">원</button><button type="button" data-disc="pct">%</button></span>
+              <span class="ri"><input id="disc" data-key="disc" data-fmt="1" inputmode="numeric" autocomplete="off" aria-label="판매자 부담 할인"><em id="discUnit">원</em></span>
+            </div>
+            <div class="row">
+              <span class="rl">포장·풀필먼트<small>배송비와 별도 · 건당</small></span>
+              <span class="ri"><input id="pack" data-key="pack" data-fmt="1" inputmode="numeric" autocomplete="off" aria-label="포장·입출고·풀필먼트 비용"><em>원</em></span>
+            </div>
+            <div class="row">
+              <span class="rl">사은품·부자재<small>건당 원가</small></span>
+              <span class="ri"><input id="gift" data-key="gift" data-fmt="1" inputmode="numeric" autocomplete="off" aria-label="사은품·부자재 원가"><em>원</em></span>
+            </div>
+            <div class="row">
+              <span class="rl">예상 반품률<small>발송 건 중 반품 비율</small></span>
+              <span class="ri"><input id="ret" data-key="ret" data-fmt="1" data-dec="1" inputmode="decimal" autocomplete="off" aria-label="예상 반품률"><em>%</em></span>
+            </div>
+            <div class="row">
+              <span class="rl">반품 1건당 손실<small>왕복택배·폐기 등 · 예 5,000원</small></span>
+              <span class="ri"><input id="retLoss" data-key="retLoss" data-fmt="1" inputmode="numeric" autocomplete="off" aria-label="반품 1건당 추가 손실"><em>원</em></span>
+            </div>
+            <p class="more-note">반품률을 넣으면 “반품 1건 = 마진 0 + 반품 손실 1회”로 기대값을 계산합니다. 할인은 결제금액에서 먼저 빼고 수수료·부가세도 할인 후 금액 기준이에요. 모두 0이면 원래 계산과 똑같습니다.</p>
+          </div>
+        </details>
       </section>
 
       <div id="panes">
       <section class="card" id="pane1">
         <div class="sec"><b>영수증</b> · 1개 팔 때</div>
-        <div class="bd"><span class="k">매출 <small>부가세 별도</small></span><span class="v" id="bdNet">0</span></div>
+        <div class="bd"><span class="k">매출 <small id="bdNetLbl">부가세 별도</small></span><span class="v" id="bdNet">0</span></div>
         <div class="bd"><span class="k">원가</span><span class="v neg" id="bdCost">0</span></div>
         <div class="bd"><span class="k">수수료 <small id="bdFeePct">0%</small></span><span class="v neg" id="bdFee">0</span></div>
         <div class="bd"><span class="k">배송비</span><span class="v neg" id="bdShip">0</span></div>
+        <div class="bd" id="rowPack" hidden><span class="k">포장·풀필먼트</span><span class="v neg" id="bdPack">0</span></div>
+        <div class="bd" id="rowGift" hidden><span class="k">사은품·부자재</span><span class="v neg" id="bdGift">0</span></div>
+        <div class="bd" id="rowRet" hidden><span class="k">반품 예상손실 <small id="bdRetPct">0%</small></span><span class="v neg" id="bdRet">0</span></div>
         <div class="tear"></div>
-        <div class="bd sum"><span class="k">공헌이익</span><span class="v" id="bdCm">0</span></div>
-        <div class="bd"><span class="k">소비자가 <small>부가세 포함</small></span><span class="v" id="bdCons">0</span></div>
+        <div class="bd sum"><span class="k" id="bdCmLabel">공헌이익</span><span class="v" id="bdCm">0</span></div>
+        <div class="bd"><span class="k" id="bdConsLbl">소비자가 <small>부가세 포함</small></span><span class="v" id="bdCons">0</span></div>
+        <div class="bd" id="rowDisc" hidden><span class="k">할인·쿠폰 <small>판매자 부담</small></span><span class="v neg" id="bdDisc">0</span></div>
+        <div class="bd" id="rowPay" hidden><span class="k">결제금액 <small>부가세 포함 · 할인 후</small></span><span class="v" id="bdPay">0</span></div>
         <div class="bd"><span class="k">납부 부가세 <small>참고</small></span><span class="v" id="bdVat">0</span></div>
 
         <div class="sec"><b>목표 마진으로 가격 정하기</b></div>
@@ -310,6 +412,13 @@ footer p b{color:var(--ink)}
       </section>
 
       <section class="card" id="pane2" hidden>
+        <div class="bep" id="bepBlock">
+          <div class="bep-top"><span class="bep-title">BEP ROAS · 손익분기</span><span class="bep-badge neu" id="bepBadge">—</span></div>
+          <div class="bep-row"><span class="bep-val" id="bepVal">—</span><span class="bep-gap neu" id="bepGap"></span></div>
+          <div class="bep-sub" id="bepSub"></div>
+          <div class="bep-basis">기준: <b>부가세 포함 결제금액</b> 매출 ÷ 광고비 (쿠팡·네이버 광고관리자와 같은 방식)</div>
+        </div>
+
         <div class="sec"><b>광고 손익</b> · 1건 기준</div>
         <div class="bd"><span class="k">광고 전 이익</span><span class="v" id="adCm">0</span></div>
         <div class="row">
@@ -335,6 +444,13 @@ footer p b{color:var(--ink)}
         <div class="bd sum"><span class="k">월 예상 순이익 <small>30일</small></span><span class="v" id="adMonth">0</span></div>
         <div class="sec"><b>하루 판매량별</b> 월 순이익</div>
         <div class="qty" id="qtyTable"></div>
+
+        <div class="concept" id="concept">
+          <div class="sec2">한 줄 개념</div>
+          <div class="cp"><b>ROAS</b><span>광고비 대비 매출 비율 <em>= 매출 ÷ 광고비 × 100%</em></span></div>
+          <div class="cp"><b>BEP ROAS</b><span>광고비 빼고 딱 본전(순이익 0원)이 되는 최소 ROAS <em>— 이보다 높으면 흑자, 낮으면 적자</em></span></div>
+          <div class="cb">ROAS의 매출은 쿠팡·네이버 광고관리자처럼 <b>부가세 포함 결제금액</b>(할인 후) 기준입니다. <b>BEP ROAS = 결제금액(부가세 포함) ÷ 공헌이익 × 100%</b></div>
+        </div>
       </section>
       </div>
   </div>
@@ -360,9 +476,12 @@ footer p b{color:var(--ink)}
   </section>
 
   <footer>
-    <p><b>공헌이익</b> = 매출(부가세 별도) − 원가 − 수수료 − 배송비</p>
-    <p><b>손익분기 ROAS</b> = 소비자가(부가세 포함) ÷ 공헌이익 · 이보다 높아야 광고하고 남습니다</p>
-    <p>부가세는 손님이 낸 돈을 대신 내는 것이라 공헌이익에서 빼지 않고 따로 보여 줍니다.</p>
+    <p><b>공헌이익</b> = 매출(할인 후 · 부가세 별도) − 원가 − 수수료 − 배송비 − 포장·풀필먼트 − 사은품·부자재 − 반품 예상손실</p>
+    <p><b>반품 예상손실</b> = 반품률 × (정상 1건 공헌이익 + 반품 1건당 손실) · 반품 1건이면 마진 0에 손실 1회가 더 나가는 기대값</p>
+    <p><b>BEP ROAS(손익분기 ROAS)</b> = 결제금액(부가세 포함) ÷ 공헌이익 × 100 · 이보다 높아야 광고하고 남습니다. ROAS 매출은 쿠팡·네이버 광고관리자처럼 부가세 포함 결제금액 기준입니다</p>
+    <p><b>원가율</b> = (원가 + 포장·풀필먼트 + 사은품·부자재 + 반품 손실 기대값) ÷ 매출 · <b>목표 판매가</b>는 100원 단위로 올림해 목표를 확실히 넘기게 보여 줍니다</p>
+    <p><b>납부 부가세(참고)</b> = (매출 − 원가 − 포장·사은품 − 수수료) × 10% · 배송비와 반품 손실의 매입세액은 뺀 단순 추정입니다</p>
+    <p>부가세는 손님이 낸 돈을 대신 내는 것이라 공헌이익에서 빼지 않고 따로 보여 줍니다. 추가 옵션을 비워 두면 기본 계산은 처음과 똑같습니다.</p>
   </footer>
 </div>
 <div id="toast"></div>
@@ -376,9 +495,12 @@ var K = {
   price:'rcalc.price', cost:'rcalc.cost', fee:'rcalc.fee', ship:'rcalc.ship',
   vat:'rcalc.vat', tmode:'rcalc.tmode', target:'rcalc.target',
   roas:'rcalc.roas', daily:'rcalc.daily', name:'rcalc.name',
-  slot:'rcalc.slot', tab:'rcalc.tab'
+  slot:'rcalc.slot', tab:'rcalc.tab',
+  disc:'rcalc.disc', discMode:'rcalc.discMode', pack:'rcalc.pack',
+  gift:'rcalc.gift', ret:'rcalc.ret', retLoss:'rcalc.retLoss'
 };
-var DEF = {price:19900, cost:3000, fee:10.8, ship:2500, vat:'in', tmode:'cm', target:20, roas:400, daily:30};
+var DEF = {price:19900, cost:3000, fee:10.8, ship:2500, vat:'in', tmode:'cm', target:20, roas:400, daily:30,
+           disc:0, discMode:'amt', pack:0, gift:0, ret:0, retLoss:0};
 
 var ST = {};
 
@@ -431,7 +553,9 @@ function fmtIn(el){
 function loadState(){
   var p = lsGet(K.price), c = lsGet(K.cost), f = lsGet(K.fee), s = lsGet(K.ship),
       v = lsGet(K.vat), tm = lsGet(K.tmode), t = lsGet(K.target),
-      r = lsGet(K.roas), d = lsGet(K.daily);
+      r = lsGet(K.roas), d = lsGet(K.daily),
+      dc = lsGet(K.disc), dm = lsGet(K.discMode), pk = lsGet(K.pack),
+      gf = lsGet(K.gift), rt = lsGet(K.ret), rl = lsGet(K.retLoss);
   ST.price  = p === null ? DEF.price  : num(p);
   ST.cost   = c === null ? DEF.cost   : num(c);
   ST.fee    = f === null ? DEF.fee    : num(f);
@@ -441,39 +565,109 @@ function loadState(){
   ST.target = t === null ? DEF.target : num(t);
   ST.roas   = r === null ? DEF.roas   : num(r);
   ST.daily  = d === null ? DEF.daily  : num(d);
+  ST.disc     = dc === null ? DEF.disc : Math.max(0, num(dc));
+  ST.discMode = (dm === 'pct') ? 'pct' : 'amt';
+  if(ST.discMode === 'pct' && ST.disc > 100) ST.disc = 100;
+  ST.pack    = pk === null ? DEF.pack : Math.max(0, num(pk));
+  ST.gift    = gf === null ? DEF.gift : Math.max(0, num(gf));
+  ST.ret     = rt === null ? DEF.ret : Math.min(100, Math.max(0, num(rt)));
+  ST.retLoss = rl === null ? DEF.retLoss : Math.max(0, num(rl));
   var nm = lsGet(K.name); $('saveName').value = nm === null ? '' : nm;
+  syncDiscInput();
+}
+function syncDiscInput(){
+  var el = $('disc');
+  if(ST.discMode === 'pct'){ el.setAttribute('data-dec','1'); el.setAttribute('inputmode','decimal'); }
+  else { el.removeAttribute('data-dec'); el.setAttribute('inputmode','numeric'); }
 }
 function saveNum(key){
   lsSet(K[key], String(ST[key]));
 }
 
 /* ── 계산 ────────────────────────────────── */
-function calc(){
-  var P = ST.price, C = ST.cost, F = ST.fee, SH = ST.ship;
-  var incl = ST.vat === 'in';
-  var net  = incl ? P/1.1 : P;          // 매출(부가세 별도)
-  var cons = incl ? P : P*1.1;          // 소비자가(부가세 포함)
-  var fee  = net * F/100;
-  var cm   = net - C - fee - SH;        // 공헌이익
-  var cmR  = net > 0 ? cm/net*100 : 0;
-  var costR= net > 0 ? C/net*100 : 0;
-  var vat  = Math.max(0,(net - C - fee)*0.1);
-  var bepRoas = cm > 0 ? cons/cm*100 : NaN;
-  return {P:P,C:C,F:F,SH:SH,incl:incl,net:net,cons:cons,fee:fee,cm:cm,cmR:cmR,costR:costR,vat:vat,bepRoas:bepRoas};
+function retRate(){ return Math.min(100, Math.max(0, ST.ret))/100; }
+
+/* 할인 후 결제금액(부가세 포함)과 매출(부가세 별도)을 기준으로 1건 손익 계산 */
+function calcAt(net, cons){
+  var C = ST.cost, F = ST.fee, SH = ST.ship, PC = ST.pack + ST.gift;
+  var R = retRate(), L = ST.retLoss;
+  var fee = net * F/100;
+  var cmKeep = net - C - fee - SH - PC;          // 정상 판매 1건 공헌이익
+  var retCost = R * (cmKeep + L);                // 반품 예상손실 = 반품률 × (마진 + 반품 손실)
+  var cm = cmKeep - retCost;                     // 기대 공헌이익 (발송 1건 기준)
+  var costBase = C + PC + R * L;                 // 원가성 비용 = 원가 + 포장·사은품 + 반품 손실 기대값
+  return {
+    net:net, cons:cons, fee:fee, cmKeep:cmKeep, retCost:retCost, cm:cm,
+    cmR: net > 0 ? cm/net*100 : 0,
+    costR: net > 0 ? costBase/net*100 : 0,
+    vat: Math.max(0, (net - C - PC - fee) * 0.1),
+    bepRoas: cm > 0 ? cons/cm*100 : NaN
+  };
 }
+function calc(){
+  var P = ST.price, incl = ST.vat === 'in';
+  var consList = incl ? P : P*1.1;               // 정가 소비자가(부가세 포함)
+  var discAmt;
+  if(ST.discMode === 'pct') discAmt = consList * Math.min(100, Math.max(0, ST.disc)) / 100;
+  else discAmt = Math.min(consList, Math.max(0, ST.disc));
+  var cons = consList - discAmt;                 // 결제금액(부가세 포함 · 할인 후)
+  if(cons < 0) cons = 0;
+  var net = cons/1.1;                            // 매출(부가세 별도 · 할인 후)
+  var m = calcAt(net, cons);
+  m.P = P; m.incl = incl; m.consList = consList; m.discAmt = discAmt;
+  return m;
+}
+/* 목표 마진(공헌이익률 또는 원가율)을 만족하는 '판매가(정가)' — 100원 단위 올림 */
 function recommend(d){
   var t = ST.target;
   if(!(t > 0)) return null;
+  var C = ST.cost, F = ST.fee, SH = ST.ship, PC = ST.pack + ST.gift;
+  var R = retRate(), L = ST.retLoss;
+  var netEff;                                    // 할인 후 공급가
   if(ST.tmode === 'cm'){
-    var den = 1 - d.F/100 - t/100;
+    var den = (1 - R) * (1 - F/100) - t/100;
     if(den <= 0.001) return null;
-    var netR = (d.C + d.SH)/den;
-    return {net:netR, cmR:t, mode:'cm'};
+    var num_ = (1 - R) * (C + SH + PC) + R * L;
+    if(!(num_ > 0)) return null;
+    netEff = num_ / den;
+  } else {
+    var base = C + PC + R * L;
+    if(!(base > 0)) return null;
+    netEff = base / (t/100);
   }
-  var netC = d.C/(t/100);
-  var feeC = netC*d.F/100;
-  var cmC  = netC - d.C - feeC - d.SH;
-  return {net:netC, cmR:(netC>0 ? cmC/netC*100 : 0), mode:'cost'};
+  var pctDisc = 0, amtDisc = 0;
+  if(ST.discMode === 'pct'){ pctDisc = Math.min(100, Math.max(0, ST.disc)); if(pctDisc >= 100) return null; }
+  else amtDisc = Math.max(0, ST.disc);
+  var consEff = netEff * 1.1;
+  var consList = ST.discMode === 'pct' ? consEff / (1 - pctDisc/100) : consEff + amtDisc;
+  var netList = consList / 1.1;
+  var shown, effCons, effNet;
+  if(d.incl){
+    shown = Math.ceil(consList/100 - 1e-9) * 100;
+    effCons = ST.discMode === 'pct' ? shown * (1 - pctDisc/100) : Math.max(0, shown - amtDisc);
+    effNet = effCons / 1.1;
+  } else {
+    shown = Math.ceil(netList/100 - 1e-9) * 100;
+    var listedCons = shown * 1.1;
+    effCons = ST.discMode === 'pct' ? listedCons * (1 - pctDisc/100) : Math.max(0, listedCons - amtDisc);
+    effNet = effCons / 1.1;
+  }
+  var em = calcAt(effNet, effCons);
+  return {shown:shown, effCons:effCons, effNet:effNet, cmR:em.cmR, mode:ST.tmode};
+}
+function recErr(){
+  var t = ST.target, C = ST.cost, F = ST.fee, SH = ST.ship, PC = ST.pack + ST.gift;
+  var R = retRate(), L = ST.retLoss;
+  if(!(t > 0)) return (ST.tmode === 'cm' ? '목표 공헌이익률' : '목표 원가율') + '을 0보다 크게 넣어 주세요.';
+  if(ST.discMode === 'pct' && ST.disc >= 100) return '할인율이 100%면 매출이 0이라 목표 판매가를 계산할 수 없습니다.';
+  if(ST.tmode === 'cm'){
+    var den = (1 - R) * (1 - F/100) - t/100;
+    if(den <= 0.001) return '수수료율·반품률을 감안하면 목표 공헌이익률이 너무 높아 계산할 수 없습니다.';
+    if(!((1 - R) * (C + SH + PC) + R * L > 0)) return '원가·배송비·옵션 비용이 모두 0원이면 공헌이익률로 가격을 정할 수 없습니다.';
+  } else {
+    if(!(C + PC + R * L > 0)) return '원가·옵션 비용이 모두 0원이면 원가율로 가격을 정할 수 없습니다.';
+  }
+  return '목표 판매가를 계산할 수 없습니다.';
 }
 
 /* ── 표시 ────────────────────────────────── */
@@ -482,16 +676,17 @@ var lastTab = '1';
 function render(){
   var d = calc();
   var tab = lastTab;
+  var hasDisc = d.discAmt > 0;
 
   /* LCD */
   if(tab === '1'){
     $('lcdLabel').textContent = '공헌이익';
-    $('lcdUnit').textContent  = '1개 팔 때';
+    $('lcdUnit').textContent  = ST.ret > 0 ? '반품 반영 기대값' : '1개 팔 때';
     $('lcdSym').textContent   = '원';
     $('lcdMain').className    = 'lcd-main' + (d.cm < 0 ? ' neg' : '');
     $('lcdValue').textContent = won(d.cm);
     if(d.net <= 0){
-      $('lcdSub').textContent='판매가를 입력해 주세요';
+      $('lcdSub').textContent = hasDisc ? '할인 후 결제금액이 0원이에요' : '판매가를 입력해 주세요';
       $('lcdSub').className='lcd-sub';
     } else if(d.cm < 0){
       $('lcdSub').textContent='팔수록 손해예요 · 원가율 '+pct(d.costR);
@@ -506,14 +701,14 @@ function render(){
     $('lcdSym').textContent   = isFinite(d.bepRoas) ? '%' : '';
     $('lcdMain').className    = 'lcd-main' + (isFinite(d.bepRoas) ? '' : ' neg');
     $('lcdValue').textContent = isFinite(d.bepRoas) ? won(d.bepRoas) : '불가';
-    var spend = ST.roas > 0 ? d.cons/(ST.roas/100) : 0;
-    var np = Math.round(d.cm) - Math.round(spend);
+    var spend0 = ST.roas > 0 ? d.cons/(ST.roas/100) : 0;
+    var np0 = Math.round(d.cm) - Math.round(spend0);
     if(!isFinite(d.bepRoas)){
       $('lcdSub').textContent='공헌이익이 0원 이하예요 · 광고로 회복 안 됩니다';
       $('lcdSub').className='lcd-sub warn';
     } else if(ST.roas > 0){
-      $('lcdSub').textContent='목표 '+won(ST.roas)+'%면 건당 '+(np<0?'−':'')+won(Math.abs(np))+'원 '+(np<0?'손해':'이익');
-      $('lcdSub').className='lcd-sub' + (np<0?' warn':'');
+      $('lcdSub').textContent='목표 '+won(ST.roas)+'%면 건당 '+(np0<0?'−':'')+won(Math.abs(np0))+'원 '+(np0<0?'손해':'이익');
+      $('lcdSub').className='lcd-sub' + (np0<0?' warn':'');
     } else {
       $('lcdSub').textContent='목표 ROAS를 넣으면 건당 순이익이 나옵니다';
       $('lcdSub').className='lcd-sub';
@@ -522,19 +717,26 @@ function render(){
 
   /* 입력 표시 */
   if(document.activeElement !== $('price')) $('price').value = won(d.P);
-  if(document.activeElement !== $('cost'))  $('cost').value  = won(d.C);
-  if(document.activeElement !== $('fee'))   $('fee').value   = String(d.F);
-  if(document.activeElement !== $('ship'))  $('ship').value  = won(d.SH);
+  if(document.activeElement !== $('cost'))  $('cost').value  = won(ST.cost);
+  if(document.activeElement !== $('fee'))   $('fee').value   = String(ST.fee);
+  if(document.activeElement !== $('ship'))  $('ship').value  = won(ST.ship);
   if(document.activeElement !== $('target'))$('target').value= String(ST.target);
   if(document.activeElement !== $('roas'))  $('roas').value  = won(ST.roas);
   if(document.activeElement !== $('daily')) $('daily').value = won(ST.daily);
+  if(document.activeElement !== $('disc'))  $('disc').value  = ST.discMode === 'pct' ? String(ST.disc) : won(ST.disc);
+  if(document.activeElement !== $('pack'))  $('pack').value  = won(ST.pack);
+  if(document.activeElement !== $('gift'))  $('gift').value  = won(ST.gift);
+  if(document.activeElement !== $('ret'))   $('ret').value   = String(ST.ret);
+  if(document.activeElement !== $('retLoss'))$('retLoss').value = won(ST.retLoss);
+  $('discUnit').textContent = ST.discMode === 'pct' ? '%' : '원';
   $('priceHint').textContent = d.incl ? '부가세 포함' : '부가세 별도';
 
   /* 구간·칩 상태 */
   each('[data-vat]', function(b){ b.classList.toggle('on', b.getAttribute('data-vat') === ST.vat); });
   each('[data-tmode]', function(b){ b.classList.toggle('on', b.getAttribute('data-tmode') === ST.tmode); });
+  each('[data-disc]', function(b){ b.classList.toggle('on', b.getAttribute('data-disc') === ST.discMode); });
   each('[data-fee]', function(b){
-    var same = Math.abs(num(b.getAttribute('data-fee')) - d.F) < 0.0001;
+    var same = Math.abs(num(b.getAttribute('data-fee')) - ST.fee) < 0.0001;
     b.classList.toggle('on', same);
   });
   each('[data-target]', function(b){
@@ -544,16 +746,40 @@ function render(){
     b.classList.toggle('on', Math.abs(num(b.getAttribute('data-roas')) - ST.roas) < 0.0001);
   });
 
+  /* 추가 옵션 적용 배지 */
+  var optCount = (ST.disc > 0 ? 1 : 0) + (ST.pack > 0 ? 1 : 0) + (ST.gift > 0 ? 1 : 0) + (ST.ret > 0 ? 1 : 0);
+  $('optBadge').hidden = optCount === 0;
+  $('optBadge').textContent = optCount + '개 적용';
+
   /* 영수증 */
+  $('bdNetLbl').textContent = hasDisc ? '부가세 별도 · 할인 후' : '부가세 별도';
   $('bdNet').textContent  = won(d.net)+'원';
-  $('bdCost').textContent = '−'+won(d.C)+'원';
-  $('bdFeePct').textContent = String(d.F)+'%';
+  $('bdCost').textContent = '−'+won(ST.cost)+'원';
+  $('bdFeePct').textContent = String(ST.fee)+'%';
   $('bdFee').textContent  = '−'+won(d.fee)+'원';
-  $('bdShip').textContent = '−'+won(d.SH)+'원';
+  $('bdShip').textContent = '−'+won(ST.ship)+'원';
+  $('rowPack').hidden = !(ST.pack > 0);
+  if(ST.pack > 0) $('bdPack').textContent = '−'+won(ST.pack)+'원';
+  $('rowGift').hidden = !(ST.gift > 0);
+  if(ST.gift > 0) $('bdGift').textContent = '−'+won(ST.gift)+'원';
+  $('rowRet').hidden = !(ST.ret > 0);
+  if(ST.ret > 0){
+    $('bdRetPct').textContent = String(ST.ret)+'%';
+    $('bdRet').textContent = (d.retCost >= 0 ? '−' : '+') + won(Math.abs(d.retCost)) + '원';
+    $('bdRet').className = 'v ' + (d.retCost >= 0 ? 'neg' : 'pos');
+  }
+  $('bdCmLabel').innerHTML = ST.ret > 0 ? '공헌이익 <small>반품 반영 기대값</small>' : '공헌이익';
   var cmEl = $('bdCm');
   cmEl.textContent = won(d.cm)+'원';
   cmEl.className = 'v ' + (d.cm < 0 ? 'neg' : 'pos');
-  $('bdCons').textContent = won(d.cons)+'원';
+  $('rowDisc').hidden = !hasDisc;
+  $('rowPay').hidden = !hasDisc;
+  $('bdConsLbl').innerHTML = hasDisc ? '소비자가 <small>정가 · 부가세 포함</small>' : '소비자가 <small>부가세 포함</small>';
+  $('bdCons').textContent = won(d.consList)+'원';
+  if(hasDisc){
+    $('bdDisc').textContent = '−'+won(d.discAmt)+'원';
+    $('bdPay').textContent = won(d.cons)+'원';
+  }
   $('bdVat').textContent  = won(d.vat)+'원';
 
   /* 권장 판매가 */
@@ -562,32 +788,26 @@ function render(){
     $('recLabel').textContent = '목표 판매가';
     $('recVal').textContent = '계산 불가';
     $('recVal').className = 'v neg';
-    $('recNote').textContent = ST.tmode === 'cm'
-      ? '수수료율과 목표 공헌이익률의 합이 100%를 넘어 계산할 수 없습니다.'
-      : '목표 원가율을 0보다 크게 넣어 주세요.';
+    $('recNote').textContent = recErr();
   } else {
-    var shownCons, shownNet;
-    if(d.incl){
-      shownCons = Math.round(r.net*1.1/100)*100;
-      shownNet  = shownCons/1.1;
-    } else {
-      shownNet  = Math.round(r.net/100)*100;
-      shownCons = shownNet*1.1;
-    }
-    var diff = shownCons - d.cons;
+    var diff = r.shown - d.P;
+    var tail;
+    if(diff === 0) tail = '지금 판매가가 목표 가격입니다';
+    else if(diff > 0) tail = '지금보다 '+won(diff)+'원 올려야 목표 달성';
+    else tail = '지금 가격은 여유 있음 · '+won(-diff)+'원까지 내려도 목표 유지';
     $('recLabel').textContent = ST.tmode === 'cm'
       ? '목표 판매가 · 공헌이익률 '+pct(ST.target,0)
       : '목표 판매가 · 원가율 '+pct(ST.target,0);
-    $('recVal').textContent = won(d.incl ? shownCons : shownNet)+'원';
+    $('recVal').textContent = won(r.shown)+'원';
     $('recVal').className = 'v pos';
-    var tail;
-    if(Math.abs(diff) < 50) tail = '지금 판매가가 꼭 이 가격입니다';
-    else if(diff > 0) tail = '지금보다 '+won(diff)+'원 올려야 목표 달성';
-    else tail = '지금 가격은 여유 있음 · '+won(-diff)+'원까지 내려도 목표 유지';
-    $('recNote').textContent = (d.incl
-        ? '공급가(부가세 별도) '+won(shownNet)+'원'
-        : '소비자가(부가세 포함) '+won(shownCons)+'원') + ' · ' + tail
+    var pfx = hasDisc ? '정가 ' : '';
+    var note = d.incl
+      ? pfx+'공급가(부가세 별도) '+won(r.shown/1.1)+'원'
+      : pfx+'소비자가(부가세 포함) '+won(r.shown*1.1)+'원';
+    if(hasDisc) note += ' · 할인 후 결제금액 '+won(r.effCons)+'원';
+    note += ' · ' + tail
       + (ST.tmode === 'cost' ? ' · 그때 공헌이익률 '+pct(r.cmR) : '');
+    $('recNote').textContent = note;
   }
 
   /* 광고 ROAS */
@@ -604,6 +824,37 @@ function render(){
   $('adMonth').textContent = won(month)+'원';
   $('adMonth').className = 'v ' + (month < 0 ? 'neg' : 'pos');
 
+  /* BEP ROAS 강조 블록 */
+  var bv = $('bepVal'), bb = $('bepBadge'), bg = $('bepGap'), bs = $('bepSub');
+  if(!isFinite(d.bepRoas)){
+    bv.textContent = '불가'; bv.className = 'bep-val neg';
+    bb.textContent = '불가'; bb.className = 'bep-badge neg';
+    bg.textContent = ''; bg.className = 'bep-gap neu';
+    bs.textContent = '공헌이익이 0원 이하라 어떤 ROAS로도 본전이 안 돼요';
+  } else {
+    bv.innerHTML = won(d.bepRoas)+'<small>%</small>'; bv.className = 'bep-val';
+    if(ST.roas > 0){
+      var gap = ST.roas - d.bepRoas;
+      if(Math.abs(gap) < 0.05){
+        bb.textContent = '본전'; bb.className = 'bep-badge neu';
+        bg.textContent = '안전 여유 0.0%p'; bg.className = 'bep-gap neu';
+        bs.textContent = '목표 ROAS가 딱 BEP예요 (본전)';
+      } else if(gap > 0){
+        bb.textContent = '흑자'; bb.className = 'bep-badge pos';
+        bg.textContent = '안전 여유 +'+Math.abs(gap).toFixed(1)+'%p'; bg.className = 'bep-gap pos';
+        bs.textContent = '목표 ROAS가 BEP보다 높아 광고하고도 흑자예요';
+      } else {
+        bb.textContent = '적자'; bb.className = 'bep-badge neg';
+        bg.textContent = '안전 여유 −'+Math.abs(gap).toFixed(1)+'%p'; bg.className = 'bep-gap neg';
+        bs.textContent = '목표 ROAS가 BEP보다 낮아 건당 손해예요';
+      }
+    } else {
+      bb.textContent = '목표 미입력'; bb.className = 'bep-badge neu';
+      bg.textContent = ''; bg.className = 'bep-gap neu';
+      bs.textContent = '목표 ROAS를 넣으면 안전 여유를 계산합니다';
+    }
+  }
+
   /* 게이지 */
   var g = $('gauge');
   if(isFinite(d.bepRoas) && ST.roas > 0){
@@ -616,6 +867,7 @@ function render(){
     $('gBep').style.left  = bp+'%';
     $('gLbl').style.left  = mp+'%';
     $('gLblBep').style.left = bp+'%';
+    $('gLbl').style.opacity = '';
     $('gLbl').textContent = '목표 '+won(ST.roas)+'%';
     $('gLblBep').textContent = 'BEP '+won(d.bepRoas)+'%';
   } else if(isFinite(d.bepRoas) && !(ST.roas > 0)){
@@ -675,6 +927,14 @@ function getSlot(i){
   if(!raw) return null;
   try{ var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; }
 }
+function slotExtra(o){
+  var ex = [];
+  if(num(o.disc) > 0) ex.push((o.discMode === 'pct' ? String(o.disc)+'%' : won(num(o.disc))+'원') + ' 할인');
+  if(num(o.pack) > 0) ex.push('포장 '+won(num(o.pack))+'원');
+  if(num(o.gift) > 0) ex.push('사은품 '+won(num(o.gift))+'원');
+  if(num(o.ret) > 0) ex.push('반품 '+String(o.ret)+'%' + (num(o.retLoss) > 0 ? '·'+won(num(o.retLoss))+'원' : ''));
+  return ex.length ? ' · ' + ex.join(' · ') : '';
+}
 function paintSlots(){
   each('.slot', function(row){
     var i = row.getAttribute('data-slot');
@@ -693,7 +953,7 @@ function paintSlots(){
     } else {
       n.className = 'n';
       n.innerHTML = '<span>'+esc(o.name || '이름 없음')+'</span><small>'
-        + won(o.price)+'원 · 원가 '+won(o.cost)+'원 · '+String(o.fee)+'% · 배송 '+won(o.ship)+'원</small>';
+        + won(o.price)+'원 · 원가 '+won(o.cost)+'원 · '+String(o.fee)+'% · 배송 '+won(o.ship)+'원'+esc(slotExtra(o))+'</small>';
       load.hidden = false; del.hidden = false;
       save.textContent = '덮어쓰기';
     }
@@ -710,7 +970,8 @@ function saveSlot(i){
     var o = getSlot(i);
     nm = o && o.name ? o.name : (won(ST.price)+'원 · 원가 '+won(ST.cost));
   }
-  var obj = {name:nm, price:ST.price, cost:ST.cost, fee:ST.fee, ship:ST.ship, vat:ST.vat};
+  var obj = {name:nm, price:ST.price, cost:ST.cost, fee:ST.fee, ship:ST.ship, vat:ST.vat,
+             disc:ST.disc, discMode:ST.discMode, pack:ST.pack, gift:ST.gift, ret:ST.ret, retLoss:ST.retLoss};
   lsSet(K.slot + i, JSON.stringify(obj));
   lsSet(K.name, nm);
   paintSlots();
@@ -721,7 +982,15 @@ function loadSlot(i){
   if(!o) return;
   ST.price = num(o.price); ST.cost = num(o.cost); ST.fee = num(o.fee);
   ST.ship = num(o.ship); ST.vat = (o.vat === 'ex') ? 'ex' : 'in';
-  saveNum('price'); saveNum('cost'); saveNum('fee'); saveNum('ship'); lsSet(K.vat, ST.vat);
+  ST.disc = Math.max(0, num(o.disc));
+  ST.discMode = (o.discMode === 'pct') ? 'pct' : 'amt';
+  if(ST.discMode === 'pct' && ST.disc > 100) ST.disc = 100;
+  ST.pack = Math.max(0, num(o.pack)); ST.gift = Math.max(0, num(o.gift));
+  ST.ret = Math.min(100, Math.max(0, num(o.ret))); ST.retLoss = Math.max(0, num(o.retLoss));
+  ['price','cost','fee','ship','disc','pack','gift','ret','retLoss'].forEach(saveNum);
+  lsSet(K.vat, ST.vat); lsSet(K.discMode, ST.discMode);
+  syncDiscInput();
+  if(ST.disc > 0 || ST.pack > 0 || ST.gift > 0 || ST.ret > 0 || ST.retLoss > 0) $('moreOpts').open = true;
   render();
   toast((o.name || i + '번 칸') + ' 불러왔어요');
 }
@@ -758,7 +1027,9 @@ document.addEventListener('input', function(e){
   var v = el.value === '' ? 0 : num(el.value);
   if(key === 'roas' || key === 'daily') v = Math.max(0, Math.round(v));
   if(key === 'fee' || key === 'target'){ if(v < 0) v = 0; }
-  if(key === 'price' || key === 'cost' || key === 'ship'){ if(v < 0) v = 0; }
+  if(key === 'price' || key === 'cost' || key === 'ship' || key === 'pack' || key === 'gift' || key === 'retLoss'){ if(v < 0) v = 0; }
+  if(key === 'ret'){ if(v < 0) v = 0; if(v > 100) v = 100; }
+  if(key === 'disc'){ if(v < 0) v = 0; if(ST.discMode === 'pct' && v > 100) v = 100; }
   ST[key] = v;
   saveNum(key);
   render();
@@ -782,6 +1053,26 @@ document.addEventListener('click', function(e){
 
   var tm = t.closest('[data-tmode]');
   if(tm){ ST.tmode = tm.getAttribute('data-tmode'); lsSet(K.tmode, ST.tmode); render(); return; }
+
+  var dm = t.closest('[data-disc]');
+  if(dm){
+    var to = dm.getAttribute('data-disc');
+    if(ST.discMode !== to){
+      var listCons = ST.vat === 'in' ? ST.price : ST.price*1.1;
+      if(to === 'pct'){
+        var p = listCons > 0 ? ST.disc/listCons*100 : 0;
+        ST.disc = Math.min(100, Math.round(p*10)/10);
+      } else {
+        ST.disc = Math.round(listCons*ST.disc/100);
+      }
+      ST.discMode = to;
+      lsSet(K.discMode, to);
+      saveNum('disc');
+      syncDiscInput();
+      render();
+    }
+    return;
+  }
 
   var fc = t.closest('[data-fee]');
   if(fc){ ST.fee = num(fc.getAttribute('data-fee')); saveNum('fee'); render(); return; }
@@ -814,8 +1105,12 @@ document.addEventListener('click', function(e){
     ST.price = DEF.price; ST.cost = DEF.cost; ST.fee = DEF.fee; ST.ship = DEF.ship;
     ST.vat = DEF.vat; ST.tmode = DEF.tmode; ST.target = DEF.target;
     ST.roas = DEF.roas; ST.daily = DEF.daily;
-    ['price','cost','fee','ship','roas','daily','target'].forEach(saveNum);
-    lsSet(K.vat, ST.vat); lsSet(K.tmode, ST.tmode);
+    ST.disc = DEF.disc; ST.discMode = DEF.discMode; ST.pack = DEF.pack;
+    ST.gift = DEF.gift; ST.ret = DEF.ret; ST.retLoss = DEF.retLoss;
+    ['price','cost','fee','ship','roas','daily','target','disc','pack','gift','ret','retLoss'].forEach(saveNum);
+    lsSet(K.vat, ST.vat); lsSet(K.tmode, ST.tmode); lsSet(K.discMode, ST.discMode);
+    syncDiscInput();
+    $('moreOpts').open = false;
     $('saveName').value = ''; lsSet(K.name,'');
     render();
     toast('처음 값으로 돌렸어요');
@@ -825,6 +1120,7 @@ document.addEventListener('click', function(e){
 /* ── 시작 ────────────────────────────────── */
 loadState();
 paintSlots();
+if(ST.disc > 0 || ST.pack > 0 || ST.gift > 0 || ST.ret > 0 || ST.retLoss > 0) $('moreOpts').open = true;
 setTab(ssGet(K.tab) === '2' ? '2' : '1');
 render();
 })();
